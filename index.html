@@ -279,8 +279,30 @@
   .cp { margin: 30px 0 0; text-align: center; font: 700 12px var(--font-body); color: rgba(226, 185, 211, .55); }
   .cp b { color: rgba(226, 185, 211, .8); }
 
+  /* ---------- PC(마우스): 화면 크기에 맞춰 사이트 전체를 크게 (소식 사이트와 같은 배율: 보통 1.15배 · 큰 모니터일수록 더 크게 · 최대 1.6배) ----------
+     · --pcz 사이트 배율 · --pcs 자세히 보기 창 배율 (사이트의 절반만큼 더 커짐) — 아래 스크립트가 화면 크기를 재서 넣음 */
+  html.pc main { zoom: var(--pcz, 1.15); max-width: min(var(--maxw), calc(100vw / var(--pcz, 1.15) - 2px)); }
+  html.pc .mdl { zoom: var(--pcs, 1.2); max-width: min(640px, calc((100vw - 48px) / var(--pcs, 1.2))); max-height: calc((100vh - 48px) / var(--pcs, 1.2)); max-height: calc((100dvh - 48px) / var(--pcs, 1.2)); }
+  html.pc #gate > * { zoom: var(--pcz, 1.15); }
+
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 </style>
+<script>
+  // PC 배율: 가로 1600px · 세로 780px 기준 (둘 중 작은 쪽) · 1.15 ~ 1.6배 · 마우스 쓰는 600px 이상 화면만 (소식 사이트 pcZoom 과 같은 계산)
+  (function () {
+    var root = document.documentElement, mq = window.matchMedia ? matchMedia("(hover: hover) and (pointer: fine)") : { matches: false }, last = "";
+    function fit() {
+      var w = root.clientWidth, h = root.clientHeight || window.innerHeight, pc = mq.matches && w >= 600;
+      var z = Math.round(Math.max(1.15, Math.min(1.6, w / 1600, h / 780)) * 100) / 100, k = pc + "|" + z;
+      if (k === last) return; last = k;
+      root.classList.toggle("pc", pc);
+      root.style.setProperty("--pcz", z); root.style.setProperty("--pcs", (1.2 + (z - 1.15) * .5).toFixed(3));
+    }
+    fit();
+    window.addEventListener("resize", function () { clearTimeout(fit.t); fit.t = setTimeout(fit, 120); });
+    if (mq.addEventListener) mq.addEventListener("change", fit);
+  })();
+</script>
 </head>
 <body>
   <div id="gate" hidden></div>
