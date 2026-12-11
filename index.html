@@ -35,15 +35,16 @@
 
   /* =============================================================
      JIHANG PORTFOLIO — 한 화면 · 좌우로 넘기는 로드맵
-     · 맨 위: 소식 사이트와 같은 띠 (왼쪽 판 = for 받는 사람 · 가운데 = 딕스 심볼 · 오른쪽 = 공연장) · 그 아래 제목
+     · 맨 위: 소식 사이트와 같은 띠 (로고 · 시계만 뺌) · 그 아래 제목
      · 가운데: START ── 카드 ── ◆ ── 카드 ── … ── NEXT (선이 카드 양옆 반원 홈을 꿰뚫고 이어짐)
-     · 아래: ← 딕스 로고 + 진행 막대 →
+     · 아래: 왼쪽 = 받는 사람 (Prepared for) · 가운데 = 작은 지도(점) · 오른쪽 = 딕스 로고
      ============================================================= */
   :root {
     --font-exo: 'Exo 2', 'S-CoreDream', sans-serif;
     --font-title: 'SebangGothic', 'S-CoreDream', sans-serif;
     --font-body: 'S-CoreDream', 'Apple SD Gothic Neo', sans-serif;
     --bg: #3b1a3a; --hot: #ff6fa8; --sub: #e2b9d3;
+    --bandSh: rgba(251, 226, 241, .32);   /* 띠 아래 옅은 흰 분홍 그림자 (소식 사이트와 같음) */
     --panel: #64305c; --panel2: #552950;
     /* 로드맵 치수: 카드 폭 · 카드 위 STEP 글자 칸 · 선 높이(= 카드 반원 홈 높이, 그림 16:9 기준으로 계산) */
     --cw: clamp(226px, calc((100vw - 108px) * .9), 306px); --lh: 32px; --nd: 42px; --pad: 16px;   /* 휴대폰: 첫 카드가 화면에 통째로 보이게 (예전의 90%) */
@@ -110,12 +111,6 @@
     .band .br > div { padding-right: 78px; }   /* 늘린 만큼 안쪽 여백 → 시계 버튼은 원래 자리 */
     .band .bm { flex-basis: 150px; }   /* 넓게 보기(화면 가득)일 때만 가운데 칸을 조금 넓게 · 모양은 그대로 */
   }
-  /* 띠 왼쪽 판: for 받는 사람 (사무적인 이름표) */
-  .who { display: inline-flex; align-items: center; gap: 8px; height: 30px; max-width: 46vw; padding: 0 12px 0 4px; border-radius: 8px; background: rgba(255, 255, 255, .94);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 3px 8px rgba(60, 12, 50, .28); animation: whoIn .5s .2s ease-out both; }
-  @keyframes whoIn { from { opacity: 0; transform: translateY(-4px); } }
-  .who .wl { flex: none; height: 22px; padding: 0 7px; border-radius: 5px; background: #4a1a43; color: #fff; font: 800 10px/22px var(--font-exo); letter-spacing: 1.4px; }
-  .who .wn { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 1px; font: 700 13.5px/1 var(--font-body); color: #3b1a3a; letter-spacing: -.1px; }
   /* 제목 */
   .ttl { flex: none; margin: 16px 0 0; text-align: center; font: 400 clamp(20px, 5.6vw, 30px)/1 'Bungee', var(--font-title); letter-spacing: .5px; white-space: nowrap; color: #fff;
     -webkit-text-stroke: 1.5px #3a0f33; paint-order: stroke fill; text-shadow: 0 4px 0 rgba(50, 10, 42, .8); animation: ttlIn .6s cubic-bezier(.3, 1.4, .5, 1) both; }
@@ -205,27 +200,30 @@
     background: #fff; color: var(--c2); box-shadow: 0 3px 0 rgba(40, 6, 34, .35); transition: background .45s, color .45s; }
   .wk .go svg { width: 18px; height: 18px; transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
 
-  /* ---------- 아래: ← [딕스 로고 · 진행 막대] → ---------- */
-  .bot { flex: none; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 6px 18px calc(18px + env(safe-area-inset-bottom)); }
-  /* 로고: 원래 흰 그림을 모양 틀로만 쓰고 사이트 분홍 그라데이션으로 칠함 */
-  .bot .lg { display: block; width: 52px; aspect-ratio: 488 / 326; background: linear-gradient(180deg, #ffd0e4 0%, #ff8cbb 48%, #e24f90 100%);
-    -webkit-mask: url(img/logo.svg) center / contain no-repeat; mask: url(img/logo.svg) center / contain no-repeat; }
-  .bot .lgw { filter: drop-shadow(0 2px 0 rgba(30, 4, 26, .75)) drop-shadow(0 0 10px rgba(255, 111, 168, .25)); }
-  .bot .mid { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .bot .prog { position: relative; width: 70px; height: 3px; border-radius: 2px; background: rgba(255, 158, 200, .18); overflow: hidden; }
-  .bot .prog i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: inherit; background: linear-gradient(90deg, #ff9ec8, var(--hot)); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); transition: transform .2s linear; }
-  .nv { position: relative; width: 54px; height: 40px; padding: 0; border: 0; border-radius: 13px; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #ffc2dc;
-    background: linear-gradient(180deg, #5e2a58, #47193f); box-shadow: inset 0 0 0 1.5px rgba(255, 158, 200, .32), inset 0 1.5px 0 rgba(255, 255, 255, .12), 0 3px 0 rgba(20, 2, 18, .55);
-    transition: color .35s, box-shadow .35s, opacity .3s, transform .15s; }
-  .nv::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #ff86b8, #d6427f); opacity: 0; transition: opacity .35s; }
-  .nv svg { position: relative; width: 22px; height: 22px; transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
-  @media (hover: hover) {
-    .nv:hover { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .35), 0 3px 0 #8a2457, 0 0 18px rgba(255, 111, 168, .45); }
-    .nv:hover::before { opacity: 1; }
-    #goL:hover svg { transform: translateX(-3px); } #goR:hover svg { transform: translateX(3px); }
+  /* ---------- 아래: [받는 사람] · [작은 지도] · [로고] ---------- */
+  .bot { flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 6px 24px calc(20px + env(safe-area-inset-bottom)); min-height: 64px; }
+  /* 받는 사람: 서류 머리말처럼 (왼쪽 가는 선 + 작은 제목 + 이름) */
+  .who { justify-self: start; min-width: 0; max-width: 100%; display: flex; flex-direction: column; gap: 5px; padding: 1px 0 1px 11px; border-left: 2px solid var(--hot); animation: whoIn .6s .3s ease-out both; }
+  @keyframes whoIn { from { opacity: 0; transform: translateX(-6px); } }
+  .who .wl { font: 700 9.5px/1 var(--font-exo); letter-spacing: 2.2px; text-transform: uppercase; color: rgba(226, 185, 211, .6); white-space: nowrap; }
+  .who .wn { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 700 14.5px/1.15 var(--font-body); color: #fff; letter-spacing: -.1px; }
+  /* 작은 지도: 작업마다 점 하나 · 지금 보는 작업은 길게 · 누르면 그 작업으로 */
+  .mm { position: relative; grid-column: 2; display: flex; align-items: center; gap: 12px; padding: 10px 4px; }
+  .mm::before { content: ''; position: absolute; left: 6px; right: 6px; top: 50%; height: 1.5px; margin-top: -.75px; background: rgba(255, 158, 200, .22); }
+  .mm button { position: relative; flex: none; width: 7px; height: 7px; padding: 0; border: 0; border-radius: 4px; background: #8c5583;
+    box-shadow: 0 0 0 3px var(--bg); transition: width .5s cubic-bezier(.22, 1, .36, 1), background .35s, box-shadow .35s; }
+  .mm button::after { content: ''; position: absolute; inset: -9px -6px; }
+  .mm button.on { width: 24px; background: var(--hot); box-shadow: 0 0 0 3px var(--bg), 0 0 10px rgba(255, 111, 168, .55); }
+  @media (hover: hover) { .mm button:not(.on):hover { background: #ffc2dc; } }
+  .mm button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  /* 로고: 튀지 않게 바탕에 스민 옅은 분홍 한 색 */
+  .bot .lg { justify-self: end; display: block; width: 40px; aspect-ratio: 488 / 326; background: rgba(226, 185, 211, .38);
+    -webkit-mask: url(img/logo.svg) center / contain no-repeat; mask: url(img/logo.svg) center / contain no-repeat; transition: background .4s; }
+  @media (hover: hover) { .bot .lg:hover { background: rgba(226, 185, 211, .7); } }
+  @media (max-width: 560px) {
+    .bot { grid-template-columns: 1fr auto; row-gap: 12px; padding-left: 18px; padding-right: 18px; }
+    .mm { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
   }
-  .nv:active { transform: translateY(2px); }
-  .nv:disabled { opacity: .28; pointer-events: none; }
 
   /* ---------- 불러오는 중 · 빈 목록 · 막힘 ---------- */
   .chr { display: block; margin: 0 auto 10px; height: auto; -webkit-user-drag: none; user-select: none; }
@@ -331,16 +329,16 @@
   <div id="gate" hidden></div>
   <main id="main">
     <div class="bandWrap"><div id="bandBox"><div class="bnsh" aria-hidden="true"><i></i></div><div class="band">
-      <div class="bl"><div><div class="who" id="who" hidden><span class="wl">FOR</span><span class="wn" id="whoN"></span></div></div></div>
+      <div class="bl"><div></div></div>
       <div class="bm"><span class="bc"><img class="sym" src="img/symbol.svg" alt=""></span></div>
       <div class="br"><div></div></div>
     </div></div></div>
     <h1 class="ttl"><em>JIHANG</em> PORTFOLIO</h1>
     <div class="roadW"><div class="road" id="road"><div class="loading"><img class="chr" src="img/face.webp" alt="">불러오는 중…</div></div></div>
     <footer class="bot">
-      <button type="button" class="nv" id="goL" aria-label="이전 작업" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M10.5 6 4.5 12l6 6"/></svg></button>
-      <div class="mid"><span class="lgw"><span class="lg" role="img" aria-label="딕스Dix"></span></span><span class="prog" aria-hidden="true"><i id="prog"></i></span></div>
-      <button type="button" class="nv" id="goR" aria-label="다음 작업" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="m13.5 6 6 6-6 6"/></svg></button>
+      <div class="who" id="who" hidden><span class="wl">Prepared for</span><span class="wn" id="whoN"></span></div>
+      <nav class="mm" id="mm" aria-label="작업 바로가기"></nav>
+      <span class="lg" role="img" aria-label="딕스Dix"></span>
     </footer>
   </main>
 
@@ -478,7 +476,7 @@
 
   // ---------- 그리기: START ── 카드 ◆ 카드 ◆ … ── NEXT ----------
   function stepOf(w, i) { return w.step || "STEP " + two(i + 1); }   // 시트 STEP 칸 1줄 (비우면 STEP 01 …)
-  function tagOf(w) { return w.tag || "#" + w.id; }                    // 시트 STEP 칸 2줄 (비우면 #번호)
+  function tagOf(w) { return w.tag || ""; }                            // 시트 STEP 칸 2줄 (비우면 꼬리표 없음)
   function capHtml(t) { return t ? '<span class="cap"><i></i><span>' + esc(t) + "</span></span>" : ""; }
   function cardHtml(w, i) {
     var sum = plain(w.sum);
@@ -486,7 +484,7 @@
       '<button type="button" class="wk" data-id="' + esc(w.id) + '" style="' + colorsOf(w, i) + ";--i:" + i + '">' +
       '<span class="wkImg"><img class="nop" src="img/symbol.svg" alt="">' + (w.img ? '<img class="ph" alt="" decoding="async" src="' + esc(w.img) + '">' : "") + capHtml(w.cap) + "</span>" +
       '<span class="perf" aria-hidden="true"><i></i><i></i></span>' +
-      '<span class="wkTx"><span class="no">' + esc(tagOf(w)) + '</span><span class="t chunky">' + esc(w.title) + "</span>" + (sum ? '<span class="s">' + esc(sum) + "</span>" : "") +
+      '<span class="wkTx">' + (tagOf(w) ? '<span class="no">' + esc(tagOf(w)) + "</span>" : "") + '<span class="t chunky">' + esc(w.title) + "</span>" + (sum ? '<span class="s">' + esc(sum) + "</span>" : "") +
       '<span class="go" aria-hidden="true">' + ICON_GO + "</span></span></button></div>";
   }
   var drawn = "", calmT = 0;
@@ -496,7 +494,8 @@
     if (sig === drawn) { watchShut(); return; }                           // 다시 불러와도 바뀐 게 없으면 그대로 둠 (목록이 깜빡이지 않게)
     var again = !!drawn; drawn = sig;
     $("whoN").textContent = data.user || ""; $("who").hidden = !data.user;   // KEYS 의 USER(COMPANY) 칸 · 비우면 이름표 없음
-    if (!ws.length) { road.innerHTML = '<div class="empty"><img class="chr" src="img/face.webp" alt="">아직 올라온 작업이 없어요</div>'; arrows(); watchShut(); return; }
+    drawMap(ws);
+    if (!ws.length) { road.innerHTML = '<div class="empty"><img class="chr" src="img/face.webp" alt="">아직 올라온 작업이 없어요</div>'; watchShut(); return; }
     var keep = road.scrollLeft, h = '<div class="trk' + (again ? " calm" : "") + '" id="trk"><i class="ln"></i><div class="node"><small>START</small><b>' + ws.length + "</b></div>";
     ws.forEach(function (w, i) { h += '<i class="gap' + (i === 0 ? " first" : "") + '" style="--i:' + i + '"></i>' + cardHtml(w, i); });
     h += '<i class="gap last"></i><div class="node end"><small>NEXT</small><b>···</b></div></div>';
@@ -523,11 +522,20 @@
       road.scrollLeft += d * .2; raf = requestAnimationFrame(step);
     })();
   }
+  // 작은 지도: 화면 가운데에 가장 가까운 작업의 점을 길게
   function arrows() {
-    var l = road.scrollLeft, m = maxL();
-    $("goL").disabled = l <= 4; $("goR").disabled = l >= m - 4;
-    $("prog").style.setProperty("--p", m > 0 ? Math.min(1, Math.max(.06, l / m)).toFixed(3) : 1);
+    var xs = stops(), l = road.scrollLeft, best = 0, bd = Infinity;
+    if (l >= maxL() - 4 && xs.length) best = xs.length - 1;
+    else xs.forEach(function (x, i) { var d = Math.abs(x - l); if (d < bd) { bd = d; best = i; } });
+    Array.prototype.forEach.call($("mm").children, function (b, i) { var on = i === best; if (b.classList.contains("on") !== on) { b.classList.toggle("on", on); b.setAttribute("aria-current", on ? "true" : "false"); } });
   }
+  function drawMap(ws) {
+    $("mm").innerHTML = ws.map(function (w, i) { return '<button type="button" data-i="' + i + '" title="' + esc(stepOf(w, i) + " · " + w.title) + '" aria-label="' + esc(w.title) + '"></button>'; }).join("");
+  }
+  $("mm").addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button"); if (!b) return;
+    var x = stops()[Number(b.getAttribute("data-i"))]; if (x != null) glide(x);
+  });
   road.addEventListener("scroll", arrows, { passive: true });
   window.addEventListener("resize", arrows);
   window.addEventListener("wheel", function (e) {
@@ -544,8 +552,6 @@
     else { for (var j = xs.length - 1; j >= 0; j--) if (xs[j] < at - 8) { t = xs[j]; break; } if (t == null) t = 0; }
     glide(t);
   }
-  $("goL").onclick = function () { stepTo(-1); };
-  $("goR").onclick = function () { stepTo(1); };
   // 마우스로 끌어서 넘기기 (조금이라도 끌면 카드가 눌리지 않게)
   (function () {
     var sx = 0, sl = 0, on = false, moved = false;
@@ -571,7 +577,7 @@
   function fillModal(w) {
     var ws = list(), i = ws.indexOf(w);
     $("mdl").setAttribute("style", colorsOf(w, i));
-    $("mNo").textContent = tagOf(w);
+    $("mNo").textContent = tagOf(w); $("mNo").hidden = !tagOf(w);
     $("mCnt").textContent = stepOf(w, i) + "  ·  " + (i + 1) + " / " + ws.length;
     var body = w.body && w.body.trim() ? w.body : w.sum;
     var h = (w.img ? '<figure class="mImg" id="mImg"><img alt="" src="' + esc(w.img) + '">' + capHtml(w.cap) + "</figure>" : "") +
