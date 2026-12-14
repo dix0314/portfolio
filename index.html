@@ -109,19 +109,20 @@
     .band .br > div { padding-right: 78px; }   /* 늘린 만큼 안쪽 여백 → 시계 버튼은 원래 자리 */
     .band .bm { flex-basis: 150px; }   /* 넓게 보기(화면 가득)일 때만 가운데 칸을 조금 넓게 · 모양은 그대로 */
   }
-  /* 띠 안 제목 · 받는 사람 (소식 사이트의 로고 · 시계 자리) — 튀지 않게 작고 차분하게 */
-  .band h1.bt { margin: 0; font: 400 19px/1 'Bungee', var(--font-title); letter-spacing: .5px; white-space: nowrap; color: #fff;
-    -webkit-text-stroke: 1.2px #3a0f33; paint-order: stroke fill; text-shadow: 0 2px 0 rgba(50, 10, 42, .7); }
-  .band h1.bt em { font-style: normal; color: var(--hot); }
-  .band .who { min-width: 0; max-width: 34vw; display: flex; flex-direction: column; gap: 4px; padding: 1px 0 1px 9px; border-left: 2px solid var(--hot); animation: whoIn .6s .3s ease-out both; }
-  @keyframes whoIn { from { opacity: 0; transform: translateX(6px); } }
-  .band .who .wl { font: 700 8.5px/1 var(--font-exo); letter-spacing: 2px; text-transform: uppercase; color: rgba(226, 185, 211, .62); white-space: nowrap; }
-  .band .who .wn { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 700 13.5px/1.15 var(--font-body); color: #fff; letter-spacing: -.1px; text-shadow: 0 1px 3px rgba(10, 2, 12, .9); }
-  @media (max-width: 560px) {
-    .band h1.bt { font-size: 13.5px; line-height: 1.05; text-align: center; -webkit-text-stroke-width: 1px; }
-    .band h1.bt em, .band h1.bt span { display: block; }
-    .band .who .wn { font-size: 12.5px; }
-  }
+  /* 띠 아래 제목: 게임 타이틀처럼 두툼한 글자 + 아래로 '받는 사람' 입장권 한 장 */
+  .hd { flex: none; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 20px 0; text-align: center; }
+  .bt { margin: 0; font: 400 30px/1 'Bungee', var(--font-title); letter-spacing: 1px; white-space: nowrap; color: #fff;
+    -webkit-text-stroke: 1.5px #3a0f33; paint-order: stroke fill; text-shadow: 0 3px 0 #3a0f33, 0 6px 14px rgba(255, 111, 168, .28); animation: ttlIn .6s .1s ease-out both; }
+  .bt em { font-style: normal; color: var(--hot); }
+  @keyframes ttlIn { from { opacity: 0; transform: translateY(-8px); } }
+  /* 입장권: [PREPARED FOR ┊ 이름] · 가운데 톱니 점선 */
+  .who { position: relative; min-width: 0; max-width: 100%; display: inline-flex; align-items: stretch; height: 28px; border-radius: 8px; overflow: hidden;
+    box-shadow: 0 0 0 1.5px rgba(255, 111, 168, .55), 0 3px 0 rgba(30, 4, 26, .45); animation: ttlIn .6s .25s ease-out both; }
+  .who .wl { flex: none; display: flex; align-items: center; padding: 1px 10px 0 11px; background: var(--hot); color: #3a0f33; font: 800 9.5px/1 var(--font-exo); letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; }
+  .who .wn { min-width: 0; display: flex; align-items: center; padding: 1px 12px 0 12px; background: #2a0d28; color: #fff; font: 700 13px/1 var(--font-body); letter-spacing: -.1px;
+    border-left: 2px dashed rgba(255, 111, 168, .7); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  @media (max-width: 560px) { .hd { padding-top: 14px; gap: 9px; } .bt { font-size: 23px; } }
+  .who[hidden] { display: inline-flex; visibility: hidden; }   /* 불러오기 전에도 자리는 잡아 둠 (카드가 밀리지 않게) */
 
   /* ---------- 가운데: 좌우로 넘기는 로드맵 ---------- */
   .roadW { position: relative; flex: 1 1 auto; min-height: 0; display: flex; }
@@ -133,17 +134,15 @@
   @media (pointer: coarse) { .road { scroll-snap-type: x proximity; scroll-padding-inline: 50%; } .stp { scroll-snap-align: center; } }
   .road.drag { cursor: grabbing; user-select: none; }
   .road.drag .wk { pointer-events: none; }
-  .trk { position: relative; isolation: isolate; display: flex; align-items: stretch; width: max-content; padding: 10px var(--pad) 24px; margin: auto 0; }
+  .trk { position: relative; isolation: isolate; display: flex; align-items: stretch; width: max-content; padding: 10px var(--pad) 24px; margin: auto; }   /* 화면보다 좁으면 가운데 */
   @media (min-width: 760px) { :root { --pad: 26px; --pin: 34px; } }
-  /* 로드맵 선: 카드 아래 끝에서 끝까지 · 왼쪽부터 그어지듯 나타남 · 흐르는 빛 */
-  .lw { position: absolute; z-index: 0; pointer-events: none; left: 0; right: 0; bottom: calc(24px - 15px); height: 30px; }   /* 선 가운데 = 정거장 점 가운데 (트랙 아래 여백 24px) */
-  .ln { position: absolute; left: 0; right: 0; top: 13px; height: 4px; border-radius: 2px;
-    background: linear-gradient(90deg, rgba(255, 111, 168, .25), var(--hot) 6%, var(--hot) 94%, rgba(255, 111, 168, .25)); box-shadow: 0 0 10px rgba(255, 111, 168, .55);
+  /* 로드맵 선: 카드 아래 끝에서 끝까지 · 한 색으로 단정하게 · 양 끝은 스르르 사라짐 · 왼쪽부터 그어지듯 나타남 */
+  .lw { position: absolute; z-index: 0; pointer-events: none; left: 0; right: 0; bottom: calc(24px - 15px); height: 30px;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 60px, #000 calc(100% - 60px), transparent); mask: linear-gradient(90deg, transparent, #000 60px, #000 calc(100% - 60px), transparent); }   /* 선 가운데 = 정거장 점 가운데 (트랙 아래 여백 24px) */
+  .ln { position: absolute; left: 0; right: 0; top: 13px; height: 4px; border-radius: 2px; background: var(--hot); box-shadow: 0 0 8px rgba(255, 111, 168, .4);
     transform-origin: 0 50%; animation: lnIn 1.2s .1s cubic-bezier(.6, 0, .2, 1) both; overflow: hidden; }
-  .ln::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60px; right: 0; background: repeating-linear-gradient(90deg, transparent 0 22px, rgba(255, 255, 255, .6) 22px 30px, transparent 30px 60px); animation: lnFlow 2.4s linear infinite; will-change: transform; }
   @keyframes lnIn { from { transform: scaleX(0); } }
-  @keyframes lnFlow { to { transform: translateX(60px); } }
-  /* 흰 빛 한 줄기: 왼쪽 끝 → 오른쪽 끝으로 달리고, 지나가는 정거장 점마다 하얗게 반짝 (시간은 그린 뒤 스크립트가 맞춤 · --P 한 바퀴 · --lw 달리는 거리) */
+  /* 흰 빛 한 줄기: 왼쪽 끝 → 오른쪽 끝으로 달리고, 지나가는 정거장마다 하얗게 반짝 (시간은 그린 뒤 스크립트가 맞춤 · --P 한 바퀴 · --lw 달리는 거리) */
   .cm { position: absolute; left: -70px; top: 13px; width: 70px; height: 4px; border-radius: 2px; opacity: 0;
     background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff 85%, #fff); box-shadow: 18px 0 12px -2px rgba(255, 255, 255, .8); }
   .trk.run .cm { animation: cmRun var(--P, 4s) linear 1.4s infinite; }
@@ -152,7 +151,7 @@
   @keyframes nodeIn { from { opacity: 0; transform: scale(.3); } }
   /* 카드 사이 여백 */
   .gap { flex: none; width: 46px; }
-  .gap.first, .gap.last { width: 28px; }
+  .gap.first, .gap.last { width: max(28px, calc((100vw - var(--cw)) / 2 - var(--pad))); }
   @media (min-width: 760px) { .gap { width: 56px; } .gap.first, .gap.last { width: 48px; } }
   .trk.calm .wk, .trk.calm .sl, .trk.calm .pin, .trk.calm .ln { animation: none; }
   /* 정거장 하나 = 날짜 + 카드 + 기둥 · 정거장 점 (모두 같은 높이로 늘어나 점이 한 줄 위에 섬) */
@@ -161,12 +160,18 @@
     animation: wkIn .55s calc(var(--i, 0) * 90ms + 200ms) cubic-bezier(.3, 1.35, .5, 1) both; }
   .stp .sl span { overflow: hidden; text-overflow: ellipsis; padding-top: 1px; }
   .stp .sl::after { content: ''; flex: 1; height: 2px; background: linear-gradient(90deg, rgba(255, 111, 168, .5), transparent); }
-  .pin { position: relative; flex: 1 0 var(--pin); min-height: var(--pin); animation: nodeIn .45s calc(var(--i, 0) * 90ms + 500ms) cubic-bezier(.3, 1.6, .5, 1) both; }
-  .pin::before { content: ''; position: absolute; left: 50%; top: 10px; bottom: 8px; width: 2.5px; margin-left: -1.25px; border-radius: 2px; background: linear-gradient(180deg, var(--c3), var(--hot)); opacity: .85; }
-  .pin > i { position: absolute; left: 50%; bottom: 0; width: 16px; height: 16px; margin: 0 0 0 -8px; border-radius: 50%; background: var(--c); transform: translateY(50%);
-    box-shadow: 0 0 0 3px #fbeef6, 0 0 0 5.5px var(--bg), 0 0 12px 3px rgba(255, 111, 168, .55); }
-  .pin > i::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; opacity: 0; background: #fff; box-shadow: 0 0 14px 5px rgba(255, 255, 255, .85); }
-  .trk.run .pin > i::after { animation: rgFl var(--P, 4s) linear var(--dl, 0s) infinite; }
+  /* 정거장: 로드맵 선이 카드 밑에서 불쑥 솟아오른 턱 (양옆 둥근 이음) + 턱에서 카드까지 기둥 */
+  .pin { position: relative; flex: 1 0 var(--pin); min-height: var(--pin); animation: pinUp .5s calc(var(--i, 0) * 90ms + 600ms) cubic-bezier(.3, 1.5, .5, 1) both; }
+  @keyframes pinUp { from { opacity: 0; transform: translateY(10px) scaleY(.4); transform-origin: 50% 100%; } }
+  .pin::before { content: ''; position: absolute; left: 50%; top: 9px; bottom: 16px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: linear-gradient(180deg, rgba(255, 111, 168, .15), var(--hot)); }
+  .pin > i { position: absolute; left: 50%; bottom: 0; width: 32px; height: 19px; margin-left: -16px; transform: translateY(2px); }   /* 선 가운데(바닥에서 2px 위)부터 솟음 */
+  .pin > i::before { content: ''; position: absolute; inset: 0; border-radius: 11px 11px 0 0; background: var(--hot); box-shadow: 0 -3px 12px rgba(255, 111, 168, .5); }
+  .pin > i b { position: absolute; bottom: 0; width: 8px; height: 8px; }   /* 턱과 선 사이 오목하게 이어지는 곳 */
+  .pin > i b:first-child { left: -8px; background: radial-gradient(circle at 0 0, transparent 8px, var(--hot) 8.5px); }
+  .pin > i b:last-child { right: -8px; background: radial-gradient(circle at 100% 0, transparent 8px, var(--hot) 8.5px); }
+  .pin > i::after { content: ''; position: absolute; left: 50%; top: 7px; width: 7px; height: 7px; margin-left: -3.5px; border: solid #fff; border-width: 2.5px 0 0 2.5px; border-radius: 1px; transform: rotate(45deg); opacity: .95; }   /* 카드를 가리키는 ^ */
+  .pin > em { position: absolute; left: 50%; bottom: 0; width: 32px; height: 21px; margin-left: -16px; border-radius: 11px 11px 2px 2px; opacity: 0; background: #fff; box-shadow: 0 0 16px 5px rgba(255, 255, 255, .8); transform: translateY(2px); }
+  .trk.run .pin > em { animation: rgFl var(--P, 4s) linear var(--dl, 0s) infinite; }
 
   /* ---------- 작업 카드: [그림 + 영문 이름표] ── 떼는 선 ── [키워드 · 제목 · 자세히] ---------- */
   .wk { position: relative; isolation: isolate; flex: none; display: flex; flex-direction: column; width: 100%; padding: 10px; border: 0; border-radius: 22px; text-align: left; color: #fff;
@@ -193,11 +198,11 @@
   .perf > i:first-child { left: -11px; } .perf > i:last-child { right: -11px; }
   .wkTx { position: relative; display: block; padding: 0 52px 6px 6px; min-height: 64px; }
   /* 키워드: 시트 KEYWORD 칸을 쉼표로 나눈 꼬리표 · 카드에선 한 줄(넘치면 흐려짐) · 창에선 여러 줄 */
-  .kws { display: flex; gap: 5px; margin-bottom: 8px; overflow: hidden; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 18px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 18px), transparent); }
+  .kws { display: flex; gap: 5px; margin-top: 10px; overflow: hidden; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 18px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 18px), transparent); }
   .kw { flex: none; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 4px 7px 3px; border-radius: 7px; background: rgba(30, 4, 26, .32);
     font: 400 11px/1.1 'Bungee', var(--font-title); letter-spacing: .5px; color: rgba(255, 255, 255, .92); }
   .wk .t { display: block; font-size: 21px; line-height: 1.22; word-break: keep-all; overflow-wrap: anywhere; }
-  .wk .t::after { content: ''; display: block; width: min(100%, 150px); margin-top: 8px; border-top: 2px dashed rgba(255, 255, 255, .55); }
+  .wk .t::after { content: ''; display: block; width: 100%; margin-top: 9px; border-top: 2px dashed rgba(255, 255, 255, .5); }
   .wk .go { position: absolute; right: 4px; bottom: 6px; width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center;
     background: #fff; color: var(--c2); box-shadow: 0 3px 0 rgba(40, 6, 34, .35); }
   .wk .go svg { width: 19px; height: 19px; }
@@ -205,9 +210,8 @@
   /* ---------- 아래: [받는 사람] · [작은 지도] · [로고] ---------- */
   .bot { flex: none; display: flex; align-items: center; justify-content: center; padding: 8px 24px calc(20px + env(safe-area-inset-bottom)); }
   /* 로고: 튀지 않게 바탕에 스민 옅은 분홍 한 색 */
-  .bot .lg { display: block; width: 40px; aspect-ratio: 488 / 326; background: rgba(226, 185, 211, .38);
+  .bot .lg { display: block; width: 60px; aspect-ratio: 488 / 326; background: rgba(226, 185, 211, .38);
     -webkit-mask: url(img/logo.svg) center / contain no-repeat; mask: url(img/logo.svg) center / contain no-repeat; transition: background .4s; }
-  @media (hover: hover) { .bot .lg:hover { background: rgba(226, 185, 211, .7); } }
 
   /* ---------- 스켈레톤: 진짜 카드와 같은 그리기 함수(cardHtml)로 그린 빈 카드 → 카드 디자인을 바꿔도 모양 · 크기를 저절로 따라감 ---------- */
   .trk.sk .wk, .trk.sk .sl, .trk.sk .pin, .trk.sk .ln { animation: none; }
@@ -215,7 +219,8 @@
   .trk.sk .ln::after, .trk.sk .cm { display: none; }
   .trk.sk .stp { --c: #4e2449 !important; --c3: #64305e !important; --c2: #3a1838 !important; }
   .trk.sk .pin::before { background: rgba(255, 158, 200, .14); }
-  .trk.sk .pin > i { box-shadow: 0 0 0 3px #6a3864, 0 0 0 5.5px var(--bg); }
+  .trk.sk .pin > i::before { background: #5a2a54; box-shadow: none; } .trk.sk .pin > i::after { display: none; }
+  .trk.sk .pin > i b:first-child { background: radial-gradient(circle at 0 0, transparent 8px, #5a2a54 8.5px); } .trk.sk .pin > i b:last-child { background: radial-gradient(circle at 100% 0, transparent 8px, #5a2a54 8.5px); }
   .trk.sk .wk { cursor: default; background: #4e2449; box-shadow: 0 0 0 3px #5e2d58, 0 7px 0 3px #3a1838, 0 18px 30px rgba(15, 2, 14, .35); }
   .trk.sk .wk::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
     background: linear-gradient(100deg, transparent 35%, rgba(255, 210, 235, .09) 50%, transparent 65%) 0 0 / 300% 100%; animation: skSh 1.5s linear infinite; }
@@ -305,7 +310,7 @@
   /* 컴퓨터에서 '애니메이션 효과'를 꺼 둬도 흰 빛 · 고리 반짝임은 돌게 (아래 줄이 다른 움직임은 끔) */
   @media (prefers-reduced-motion: reduce) {
     .trk.run .cm { animation: cmRun var(--P, 4s) linear 1.4s infinite !important; }
-    .trk.run .pin > i::after { animation: rgFl var(--P, 4s) linear var(--dl, 0s) infinite !important; }
+    .trk.run .pin > em { animation: rgFl var(--P, 4s) linear var(--dl, 0s) infinite !important; }
   }
   html.pc main { zoom: var(--pcz, 1.15); height: calc(100vh / var(--pcz, 1.15)); height: calc(100dvh / var(--pcz, 1.15)); min-height: calc(560px / var(--pcz, 1.15)); }
   html.pc .mdl { zoom: var(--pcs, 1.2); height: min(560px, calc((100vh - 44px) / var(--pcs, 1.2))); height: min(560px, calc((100dvh - 44px) / var(--pcs, 1.2))); }
@@ -322,8 +327,9 @@
       var z = Math.round(Math.max(1.15, Math.min(1.6, w / 1600, h / 780)) * 100) / 100, k = pc + "|" + z;
       if (k === last) return; last = k;
       root.classList.toggle("pc", pc);
-      // PC: 카드 크기를 화면 높이에 맞춤 (위 제목 · 아래 로고 자리를 빼고 남는 높이 · 300 ~ 420px)
-      if (pc) root.style.setProperty("--cw", Math.round(.9 * Math.max(300, Math.min(420, ((h / z) - 430) / .5625))) + "px"); else root.style.removeProperty("--cw");
+      // PC: 카드 크기 = 화면 높이에 맞춘 크기와 '카드 3장이 가로로 다 들어가는 크기' 중 작은 쪽 (3장이면 가운데 정렬 · 더 많으면 넘겨 보기)
+      //     가로 여백 = 양옆 26 + 끝 여백 48 × 2 + 카드 사이 56 × 2 = 260
+      if (pc) root.style.setProperty("--cw", Math.round(Math.max(250, Math.min(.9 * Math.max(300, Math.min(420, ((h / z) - 500) / .5625)), ((w / z) - 260) / 3))) + "px"); else root.style.removeProperty("--cw");
       root.style.setProperty("--pcz", z); root.style.setProperty("--pcs", (1.2 + (z - 1.15) * .5).toFixed(3));
     }
     fit();
@@ -336,10 +342,14 @@
   <div id="gate" hidden></div>
   <main id="main">
     <div class="bandWrap"><div id="bandBox"><div class="bnsh" aria-hidden="true"><i></i></div><div class="band">
-      <div class="bl"><div><h1 class="bt"><em>JIHANG</em> <span>PORTFOLIO</span></h1></div></div>
+      <div class="bl"><div></div></div>
       <div class="bm"><span class="bc"><img class="sym" src="img/symbol.svg" alt=""></span></div>
-      <div class="br"><div><div class="who" id="who" hidden><span class="wl">Prepared for</span><span class="wn" id="whoN"></span></div></div></div>
+      <div class="br"><div></div></div>
     </div></div></div>
+    <header class="hd">
+      <h1 class="bt"><em>JIHANG</em> PORTFOLIO</h1>
+      <div class="who" id="who" hidden><span class="wl">Prepared for</span><span class="wn" id="whoN"></span></div>
+    </header>
     <div class="roadW"><div class="road" id="road"></div></div>
     <footer class="bot">
       <span class="lg" role="img" aria-label="딕스Dix"></span>
@@ -495,9 +505,9 @@
       '<button type="button" class="wk" data-id="' + esc(w.id) + '">' +
       '<span class="wkImg"><img class="nop" src="img/symbol.svg" alt="">' + (w.img ? '<img class="ph" alt="" decoding="async" src="' + esc(w.img) + '">' : "") + capHtml(w.cap) + "</span>" +
       '<span class="perf" aria-hidden="true"><i></i><i></i></span>' +
-      '<span class="wkTx">' + (kw ? '<span class="kws">' + kw + "</span>" : "") + '<span class="t chunky">' + esc(w.title) + "</span>" +
+      '<span class="wkTx"><span class="t chunky">' + esc(w.title) + "</span>" + (kw ? '<span class="kws">' + kw + "</span>" : "") +
       '<span class="go" aria-hidden="true">' + ICON_GO + "</span></span></button>" +
-      '<span class="pin" aria-hidden="true"><i></i></span></div>';
+      '<span class="pin" aria-hidden="true"><i><b></b><b></b></i><em></em></span></div>';
   }
   var drawn = "", calmT = 0;
   function render() {
@@ -539,7 +549,7 @@
     t.classList.remove("run");
     t.style.setProperty("--lw", (W + 70) + "px"); t.style.setProperty("--P", P.toFixed(3) + "s");
     Array.prototype.forEach.call(t.querySelectorAll(".stp"), function (s) {
-      var dot = s.querySelector(".pin > i"); if (!dot) return;
+      var dot = s.querySelector(".pin > em"); if (!dot) return;
       dot.style.setProperty("--dl", (1.4 + (s.offsetLeft + s.offsetWidth / 2) / BEAM_SPEED - .015 * P).toFixed(3) + "s");
     });
     void t.offsetWidth; t.classList.add("run");                            // 빛과 점들이 같은 순간에 출발하게 한꺼번에 시작
