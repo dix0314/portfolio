@@ -183,7 +183,7 @@
   .stp .sl::after { content: ''; flex: 1; height: 2px; background: linear-gradient(90deg, rgba(255, 111, 168, .5), transparent); }
   @media (max-width: 899px) { .stp .sl::after { background: linear-gradient(90deg, rgba(255, 196, 220, .65), transparent); } }
   /* 정거장: 로드맵 선이 카드 밑에서 불쑥 솟아오른 턱 (양옆 둥근 이음) + 턱에서 카드까지 기둥 */
-  .pin { position: relative; flex: 1 0 var(--pin); min-height: var(--pin); animation: pinUp .5s calc(var(--i, 0) * 90ms + 600ms) cubic-bezier(.3, 1.5, .5, 1) both; }
+  .pin { position: relative; isolation: isolate; flex: 1 0 var(--pin); min-height: var(--pin); animation: pinUp .5s calc(var(--i, 0) * 90ms + 600ms) cubic-bezier(.3, 1.5, .5, 1) both; }
   @keyframes pinUp { from { opacity: 0; transform: translateY(10px) scaleY(.4); transform-origin: 50% 100%; } }
   .pin::before { content: ''; position: absolute; left: 50%; top: 9px; bottom: 16px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: linear-gradient(180deg, rgba(255, 111, 168, .15), var(--hot)); }
   .pin > i { position: absolute; left: 50%; bottom: 0; width: 32px; height: 19px; margin-left: -16px; transform: translateY(2px); }   /* 선 가운데(바닥에서 2px 위)부터 솟음 */
@@ -192,7 +192,9 @@
   .pin > i b:first-child { left: -8px; background: radial-gradient(circle at 0 0, transparent 8px, var(--hot) 8.5px); }
   .pin > i b:last-child { right: -8px; background: radial-gradient(circle at 100% 0, transparent 8px, var(--hot) 8.5px); }
   .pin > i::after { content: ''; position: absolute; left: 50%; top: 7px; width: 7px; height: 7px; margin-left: -3.5px; border: solid #fff; border-width: 2.5px 0 0 2.5px; border-radius: 1px; transform: rotate(45deg); opacity: .95; }   /* 카드를 가리키는 ^ */
-  .pin > em { position: absolute; left: 50%; bottom: 0; width: 32px; height: 21px; margin-left: -16px; border-radius: 11px 11px 2px 2px; opacity: 0; background: #fff; box-shadow: 0 0 16px 5px rgba(255, 255, 255, .8); transform: translateY(2px); }
+  /* 빛이 닿는 순간: 정거장과 똑같은 모양이 바로 뒤(z-index -1)에서 흰 오라로 번짐 → 정거장과 ^ 는 가려지지 않음 */
+  .pin > em { position: absolute; z-index: -1; left: 50%; bottom: 0; width: 32px; height: 19px; margin-left: -16px; border-radius: 11px 11px 0 0; opacity: 0; background: #fff; transform: translateY(2px);
+    box-shadow: 0 0 5px 1.5px rgba(255, 255, 255, .95), 0 0 14px 4px rgba(255, 255, 255, .6), 0 0 28px 8px rgba(255, 225, 239, .3); }
   .trk.run .pin > em { animation: rgFl var(--P, 4s) linear var(--dl, 0s) infinite; }
 
   /* ---------- 작업 카드: [그림 + 영문 이름표] ── 떼는 선 ── [키워드 · 제목 · 자세히] ---------- */
@@ -355,13 +357,14 @@
   .mBody a { color: #ffd0e6; font-weight: 700; word-break: break-all; }
   mark.hl { font: inherit; color: inherit; padding: 0 0 2px; margin: 0; border-radius: 0; text-shadow: none; background: linear-gradient(#ff9ec4, #ff9ec4) 0 calc(100% - 1px) / 100% 1.5px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   mark.hl > span { color: #ffc96b; -webkit-text-fill-color: transparent; background: linear-gradient(90deg, #ffd36b, #ff9ec4 50%, #ffd36b) 0 0 / 5em 100% repeat-x; -webkit-background-clip: text; background-clip: text; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-  strong.em { font-weight: 700; color: #ffe08f; padding-bottom: 2px; background: linear-gradient(rgba(255, 224, 143, .75), rgba(255, 224, 143, .75)) 0 100% / 100% 1.5px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }   /* <강조>내용> : 부드러운 노랑 + 밑줄 */
+  strong.em { font-weight: 600; color: #ffe08f; padding-bottom: 2px; background: linear-gradient(rgba(255, 224, 143, .75), rgba(255, 224, 143, .75)) 0 100% / 100% 1.5px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }   /* <강조>내용> : 부드러운 노랑 + 밑줄 */
   b.sub { font-weight: 500; font-size: 1.22em; line-height: 1.5; color: #fff; letter-spacing: -.2px; }
   .dim { position: relative; top: -2.5px; font-size: calc(1em - 1.3px); color: rgba(255, 234, 245, .4); }
   .num { display: inline-flex; align-items: center; justify-content: center; min-width: 1.45em; height: 1.45em; padding: .09em .22em 0; margin: 0 .12em; border-radius: .38em; vertical-align: .14em;
     background: linear-gradient(180deg, #ec6ba5, #cc3a7c); color: #fff; font: 800 .8em/1 var(--font-body); letter-spacing: 0; box-shadow: 0 1.5px 0 #861c4f; }
   /* ---------- PC(마우스): 화면 크기에 맞춰 크게 (소식 사이트와 같은 배율 1.15 ~ 1.6배) ---------- */
   html.pc main { zoom: var(--pcz, 1.15); height: calc(100vh / var(--pcz, 1.15)); height: calc(100dvh / var(--pcz, 1.15)); min-height: calc(560px / var(--pcz, 1.15)); }
+  @media (min-width: 900px) { html.pc .mbg { padding-right: clamp(60px, 19vw, 430px); } html.pc .mdl { width: 480px; } }   /* PC 창: 고정 폭 · 오른쪽에서 안쪽으로 */
   html.pc .mdl { --mz: var(--pcs, 1.2); zoom: var(--pcs, 1.2); max-width: calc((100vw - 120px) / var(--pcs, 1.2)); max-height: min(664px, calc((100vh - 20px) / var(--pcs, 1.2))); max-height: min(664px, calc((100dvh - 20px) / var(--pcs, 1.2))); }
   html.pc #gate > * { zoom: var(--pcz, 1.15); }
 
