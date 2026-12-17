@@ -25,13 +25,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Exo+2:ital,wght@0,600;0,700&display=swap" crossorigin="anonymous">
 <style>
   /* 글꼴: 본문 · 키워드 에스코어드림 / 머리 제목 번지 / 카드 · 창 제목 스마일라식체 / Prepared for @ 이름 Exo 2 (한글은 에스코어드림)
-     카드 · 창 제목: 밝은성모 스마일라식체 (눈누) · 파일은 고치지 않고 그대로 씀
+     카드 · 창 제목: 밝은성모 스마일라식체 (눈누 · 저작권 BSM 밝은성모안과 · 웹사이트 사용 · 임베딩 무료)
      안내: https://noonnu.cc/font_page/364 · 문의: bxdesign@devsisters.com */
   @font-face { font-family: 'S-CoreDream'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-4Regular.woff') format('woff'); font-weight: 400 500; font-display: swap; size-adjust: 93%; }
   @font-face { font-family: 'S-CoreDream'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-5Medium.woff') format('woff'); font-weight: 600; font-display: swap; size-adjust: 93%; }
   @font-face { font-family: 'S-CoreDream'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-6Bold.woff') format('woff'); font-weight: 700; font-display: swap; size-adjust: 93%; }
   @font-face { font-family: 'S-CoreDream'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-7ExtraBold.woff') format('woff'); font-weight: 800 900; font-display: swap; size-adjust: 93%; }
   @font-face { font-family: 'BrightSungmoSmileLasik'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611101345@bsmsmilelasik-regular/bsmsmilelasik-regular/BSMSmileLasik-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+  @font-face { font-family: 'Exo Num'; src: url('https://cdn.jsdelivr.net/npm/@fontsource-variable/exo-2@5.3.1/files/exo-2-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+30-39; }   /* 본문 글꼴 속 숫자만 Exo 2 */
 
   /* =============================================================
      JIHANG PORTFOLIO — 한 화면 · 좌우로 넘기는 로드맵
@@ -42,7 +43,7 @@
   :root {
     --font-exo: 'Exo 2', 'S-CoreDream', sans-serif;
     --font-title: 'BrightSungmoSmileLasik', 'S-CoreDream', sans-serif;
-    --font-body: 'S-CoreDream', 'Apple SD Gothic Neo', sans-serif;
+    --font-body: 'Exo Num', 'S-CoreDream', 'Apple SD Gothic Neo', sans-serif;
     --bg: #3b1a3a; --hot: #ff6fa8; --sub: #e2b9d3;
     --bandSh: rgba(251, 226, 241, .32);   /* 띠 아래 옅은 흰 분홍 그림자 (소식 사이트와 같음) */
     --panel: #64305c; --panel2: #552950;
@@ -123,7 +124,7 @@
   .who::after { transform: scaleX(-1); }
   .who .wl, .who .at { flex: none; font: 600 14px/1 var(--font-exo); letter-spacing: .07em; color: #ff9ec8; white-space: nowrap; }
   .who .wn { min-width: 0; font: 700 15px/1.4 var(--font-exo); color: #fff; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .who .at { font-size: 15px; font-weight: 700; letter-spacing: 0; margin-right: .04em; }
+  .who .at { font: inherit; letter-spacing: 0; }
   @media (max-width: 560px) { .hd { padding-top: 18px; gap: 10px; } .bt { font-size: 23px; } .who::before, .who::after { width: 22px; } }
   .who[hidden] { display: inline-flex; visibility: hidden; }   /* 불러오기 전에도 자리는 잡아 둠 (카드가 밀리지 않게) */
 
@@ -136,28 +137,29 @@
   .road.drag .wk { pointer-events: none; }
   .trk { position: relative; isolation: isolate; display: flex; align-items: stretch; width: max-content; padding: 10px var(--pad) 24px; margin: auto; }   /* 화면보다 좁으면 가운데 */
   @media (min-width: 760px) { :root { --pad: 26px; --pin: 34px; } }
-  /* 로드맵 선: 왼쪽(현재)은 점선으로 화면 밖까지 흘러가고 · 오른쪽(시작)은 빗금으로 딱 끝남
+  /* 로드맵 선: 왼쪽(현재)은 점선으로 화면 밖까지 흘러가고 · 오른쪽(시작)은 커지는 빗금으로 딱 끝남
      --x0 = 굵은 선이 시작되는 곳 · --lf = 목록 왼쪽에 남는 화면 폭 (스크립트가 맞춤) · --ex = 오른쪽 끝 여백 */
   .trk { --x0: calc(var(--pad) + var(--g1) + var(--cw) * .3); --ex: calc(var(--pad) + 6px); --g1: max(28px, calc((100vw - var(--cw)) / 2 - var(--pad))); }
   @media (min-width: 760px) { .trk { --g1: 48px; } }
-  .lw { position: absolute; z-index: 0; pointer-events: none; left: 0; right: calc(var(--ex) + 26px); bottom: calc(24px - 15px); height: 30px; overflow: hidden; }   /* 선 가운데 = 정거장 점 가운데 (트랙 아래 여백 24px) */
-  .ln { position: absolute; left: var(--x0); right: 0; top: 13px; height: 4px; background: var(--hot); box-shadow: 0 0 8px rgba(255, 111, 168, .4);
-    transform-origin: 0 50%; animation: lnIn 1.2s .1s cubic-bezier(.6, 0, .2, 1) both; }
-  /* 왼쪽: 선과 같은 굵기의 점선이 바깥으로 흘러감 (옮기기만 해서 가벼움) */
-  .lx { position: absolute; z-index: 0; pointer-events: none; left: calc(var(--lf, 0px) * -1); width: calc(var(--lf, 0px) + var(--x0)); bottom: 22px; height: 4px; overflow: hidden; animation: lxIn .8s .9s ease-out both; }
+  /* 한 줄 띠(.lw, 4px) 안에 점선 · 굵은 선 · 흰 빛을 모두 넣고 띠가 잘라 줌 → 화면 배율이 달라도 굵기가 늘 똑같음 (--s = 띠 안에서 굵은 선이 시작되는 곳) */
+  .lw { --s: calc(var(--lf, 0px) + var(--x0)); position: absolute; z-index: 0; pointer-events: none; left: calc(var(--lf, 0px) * -1); right: calc(var(--ex) + 35px); bottom: 22px; height: 4px; overflow: hidden; }
+  .ln { position: absolute; left: var(--s); right: 0; top: -4px; bottom: -4px; background: var(--hot); transform-origin: 0 50%; animation: lnIn 1.2s .1s cubic-bezier(.6, 0, .2, 1) both; }
+  /* 왼쪽: 바깥으로 흘러가는 점선 · 굵은 선과 만나는 곳은 틈이 서서히 벌어지게 이어 줌 (.lx::after) */
+  .lx { position: absolute; left: 0; width: var(--s); top: -4px; bottom: -4px; overflow: hidden; animation: lxIn .6s .1s ease-out both; }
   .lx::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; right: -24px; background: linear-gradient(90deg, transparent 0 10px, var(--hot) 10px 24px) 100% 0 / 24px 100% repeat-x; animation: lxGo 1.2s linear infinite; }
+  .lx::after { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: min(110px, 75%); background: linear-gradient(270deg, var(--hot) 4%, rgba(255, 111, 168, .55) 45%, rgba(255, 111, 168, 0)); }
   @keyframes lxGo { to { transform: translateX(-24px); } }
   @keyframes lxIn { from { opacity: 0; } }
-  /* 오른쪽: 빗금 세 줄이 점점 작아지며 끝남 (맨 위 띠 양 끝의 빗금과 같은 모양) */
-  .le { position: absolute; z-index: 1; right: var(--ex); bottom: 14px; width: 29px; height: 20px; pointer-events: none; animation: lxIn .5s 1.2s ease-out both; }
-  .le::before, .le > em { content: ''; position: absolute; inset: 0; transform: skewX(-22deg);
-    background: linear-gradient(var(--lc, var(--hot)) 0 0) 0 50% / 5px 20px no-repeat, linear-gradient(var(--lc, var(--hot)) 0 0) 12px 50% / 5px 13px no-repeat, linear-gradient(var(--lc, var(--hot)) 0 0) 24px 50% / 5px 6px no-repeat; }
+  /* 오른쪽: 빗금 네 줄이 점점 커지며 끝남 */
+  .le { position: absolute; z-index: 1; right: var(--ex); bottom: 12px; width: 38px; height: 24px; pointer-events: none; animation: lxIn .5s 1.2s ease-out both; }
+  .le::before, .le > em { content: ''; position: absolute; inset: 0; transform: skewX(-22deg); --g: linear-gradient(var(--lc, var(--hot)) 0 0);
+    background: var(--g) 0 50% / 5px 8px no-repeat, var(--g) 11px 50% / 5px 13px no-repeat, var(--g) 22px 50% / 5px 18px no-repeat, var(--g) 33px 50% / 5px 24px no-repeat; }
   .le > em { --lc: #fff; opacity: 0; }
   .trk.run .le > em { animation: rgFl var(--P, 4s) linear var(--dl, 0s) infinite; }
   @keyframes lnIn { from { transform: scaleX(0); } }
-  /* 흰 빛 한 줄기: 왼쪽 끝 → 오른쪽 끝으로 달리고, 지나가는 정거장마다 하얗게 반짝 (시간은 그린 뒤 스크립트가 맞춤 · --P 한 바퀴 · --lw 달리는 거리) */
-  .cm { position: absolute; left: -70px; top: 13px; width: 70px; height: 4px; border-radius: 2px; opacity: 0;
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff 85%, #fff); box-shadow: 18px 0 12px -2px rgba(255, 255, 255, .8); }
+  /* 흰 빛 한 줄기: 굵은 선이 시작되는 곳 → 오른쪽 끝으로 (점선 위로는 지나가지 않음) 달리고, 지나가는 정거장마다 하얗게 반짝 (시간은 그린 뒤 스크립트가 맞춤 · --P 한 바퀴 · --lw 달리는 거리) */
+  .cw { position: absolute; left: var(--s); right: 0; top: -4px; bottom: -4px; overflow: hidden; }
+  .cm { position: absolute; left: -90px; top: 0; bottom: 0; width: 90px; opacity: 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff 88%); }
   .trk.run .cm { animation: cmRun var(--P, 4s) linear 1.4s infinite; }
   @keyframes cmRun { 0% { opacity: 1; transform: translateX(0); } 70% { opacity: 1; transform: translateX(var(--lw, 0px)); } 71%, 100% { opacity: 0; transform: translateX(var(--lw, 0px)); } }
   @keyframes rgFl { 0% { opacity: 0; } 1.5% { opacity: 1; } 16% { opacity: 0; } 100% { opacity: 0; } }
@@ -201,7 +203,7 @@
   .wkImg img.ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .35s; opacity: 0; -webkit-user-drag: none; }
   .wkImg img.ph.on { opacity: 1; }
   .wkImg .nop { position: absolute; left: 50%; top: 50%; width: 28%; max-width: 86px; translate: -50% -55%; opacity: .5; -webkit-user-drag: none; }
-  .wkImg::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 4px var(--c3); background: linear-gradient(180deg, transparent 55%, rgba(20, 3, 18, .45)); pointer-events: none; }
+  .wkImg::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .22); background: linear-gradient(180deg, transparent 55%, rgba(20, 3, 18, .45)); pointer-events: none; }
   .cap { position: absolute; z-index: 1; left: 12px; bottom: 12px; max-width: calc(100% - 24px); display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px 0 8px; border-radius: 7px;
     background: rgba(18, 3, 16, .78); box-shadow: inset 0 0 0 1px rgba(255, 211, 107, .35); font: 400 11px/1 'Bungee', var(--font-body); letter-spacing: .6px; color: #ffd36b; text-shadow: 0 0 6px rgba(255, 190, 80, .55); }
   .cap > i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #ff4f7a; box-shadow: 0 0 6px #ff4f7a; animation: led 2.4s ease-in-out infinite; }
@@ -267,36 +269,50 @@
   #gate .chr + .msg { margin-top: 2px; font-size: 18px; color: #ffeaf5; }
   #gate button { margin-top: 26px; height: 50px; padding: 0 28px; border: 0; border-radius: 16px; background: linear-gradient(#ffd75a, #ffb21e); color: #4a2a00; font: 800 16px var(--font-body); box-shadow: inset 0 -3px 0 rgba(160, 80, 0, .35), 0 4px 0 #b36d00; }
 
-  /* ---------- 자세히 보기 창: 프로그램 창 모양 (넓은 화면: 오른쪽에서 조금 안쪽 · 휴대폰: 화면 가득 뜬 창) ---------- */
-  .mbg { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: calc(10px + env(safe-area-inset-top)) 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(20, 3, 18, .62);
-    opacity: 0; transition: opacity .22s; }
-  .mbg.open { opacity: 1; }
-  .mdl { --c: #d9558f; --c2: #8a2f5c; --c3: #f3a9c9; position: relative; width: 100%; max-width: 580px; height: min(500px, 100%); display: flex; flex-direction: column; overflow: hidden;
-    border-radius: 12px; background: linear-gradient(180deg, var(--panel), var(--panel2) 60%); box-shadow: 0 0 0 2px var(--c3), 0 0 0 5px #1d0a1b, 0 26px 60px rgba(8, 1, 7, .6);
-    transform: translateY(28px) scale(.97); transition: transform .3s cubic-bezier(.2, .9, .25, 1); outline: none; }
-  .mbg.open .mdl { transform: none; }
+  /* ---------- 자세히 보기 창: 맥 창 모양 · 화면 아래에서 올라와 바닥에 붙음 (넓은 화면: 오른쪽에서 조금 안쪽 · 휴대폰: 가로 가득) ---------- */
+  .mbg { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; padding: 0; }
+  .mbg::before { content: ''; position: absolute; inset: 0; background: rgba(20, 3, 18, .62); opacity: 0; transition: opacity .3s; }   /* 뒤 어둡게: 창은 비치지 않고 배경만 서서히 */
+  .mbg.open::before { opacity: 1; }
+  .mdl { --c: #d9558f; --c2: #8a2f5c; --c3: #f3a9c9; position: relative; width: 100%; max-width: 580px; height: min(740px, calc(100vh - 44px)); height: min(740px, calc(100dvh - 44px)); display: flex; flex-direction: column; overflow: hidden;
+    border-radius: 14px 14px 0 0; background: linear-gradient(180deg, var(--panel), var(--panel2) 60%); box-shadow: 0 0 0 1px rgba(12, 2, 11, .7), 0 -8px 60px rgba(8, 1, 7, .65);
+    transform: translateY(102%); transition: transform .34s cubic-bezier(.5, 0, .8, .4); outline: none; }
+  .mdl::after { content: ''; position: absolute; inset: 0 0 -2px; z-index: 3; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .17), inset 0 1px 0 rgba(255, 255, 255, .2); pointer-events: none; }   /* 맥 창의 얇고 밝은 가장자리 */
+  .mbg.open .mdl { transform: none; transition: transform .48s cubic-bezier(.16, 1, .3, 1); }
   @media (min-width: 720px) and (min-height: 560px) {
-    .mbg { align-items: center; justify-content: flex-end; padding: 0 clamp(36px, 7vw, 150px) 0 24px; background: linear-gradient(270deg, rgba(20, 3, 18, .72), rgba(20, 3, 18, .3) 85%); }
-    .mdl { width: 580px; height: min(484px, calc(100dvh - 56px)); transform: translateX(36px) scale(.98); }
+    .mbg { justify-content: flex-end; padding: 0 clamp(36px, 7vw, 150px) 0 24px; }
+    .mbg::before { background: linear-gradient(270deg, rgba(20, 3, 18, .72), rgba(20, 3, 18, .3) 85%); }
+    .mdl { width: 580px; height: min(726px, calc(100dvh - 20px)); }
   }
-  .mTop { position: relative; flex: none; display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 7px 0 16px; background: linear-gradient(100deg, var(--c), var(--c2)); box-shadow: inset 0 -2px 0 rgba(30, 4, 26, .3); }
-  .mTop .no { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 2px 0; font: 400 20px/1.25 var(--font-title); letter-spacing: .3px; text-shadow: 0 2px 0 rgba(30, 4, 26, .45); }
-  .mTop .cnt { flex: none; margin-left: auto; font: 600 12px/1 var(--font-body); color: rgba(255, 255, 255, .92); white-space: nowrap; }
-  .mTop .x { flex: none; width: 38px; height: 30px; padding: 0; border: 0; border-radius: 7px; background: rgba(30, 4, 26, .38); color: #fff; display: flex; align-items: center; justify-content: center; transition: background .15s; }
-  .mTop .x::before { content: ''; position: absolute; right: 0; top: 0; width: 50px; height: 44px; }   /* 손가락으로 누르기 쉽게 넓힌 자리 */
-  .mTop .x:hover, .mTop .x:active { background: #e5376f; }
+  /* 제목 줄: [● ● ●] [표 아이콘] 제목 … 날짜 */
+  .mTop { position: relative; flex: none; display: flex; align-items: center; gap: 9px; height: 46px; padding: 0 16px; background: linear-gradient(180deg, #6f4468, #5a3354); box-shadow: inset 0 -1px 0 rgba(20, 3, 18, .5); }
+  .tl { flex: none; display: flex; gap: 8px; margin-right: 8px; }
+  .tl button { position: relative; width: 13px; height: 13px; padding: 0; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: rgba(40, 4, 10, .75); box-shadow: inset 0 0 0 .75px rgba(0, 0, 0, .22); }
+  .tl button::before { content: ''; position: absolute; inset: -14px -4px; }   /* 누르는 자리는 더 넓게 */
+  .tl svg { width: 9px; height: 9px; opacity: 0; transition: opacity .12s; }
+  .tl:hover svg, .tl button:focus-visible svg { opacity: 1; }
+  .tl button:active { filter: brightness(.8); }
+  #mX { background: #ff5f57; } #mMin { background: #febc2e; } #mMax { background: #28c840; }
+  .mIc { flex: none; width: 25px; height: 25px; border-radius: 7px; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, var(--c3), var(--c) 60%, var(--c2)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), 0 1px 3px rgba(20, 3, 18, .45); }
+  .mIc svg { width: 17px; height: 17px; transform: rotate(-14deg); }
+  .mTop .no { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 2px 0; font: 400 19px/1.25 var(--font-title); letter-spacing: .3px; }
+  .mTop .cnt { flex: none; margin-left: auto; font: 600 13px/1 var(--font-body); color: rgba(255, 234, 245, .78); white-space: nowrap; }
+  @media (max-width: 719px) { #mMin, #mMax { pointer-events: none; } #mX::before { inset: -17px -52px -17px -16px; } }   /* 휴대폰: 동그라미 셋 어디를 눌러도 닫힘 */
   .mdl button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   .mIn { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: auto; overscroll-behavior: contain; padding: 16px; scrollbar-width: thin; scrollbar-color: #d96aa8 transparent; }
-  /* 창 위쪽: [이미지 | 맡은 일 · 키워드] 나란히 → 아래로 설명 */
-  .mHd { flex: none; display: flex; align-items: center; gap: 16px; }
-  .mHt { flex: 1 1 0; min-width: 0; }
-  .mImg { position: relative; flex: none; width: 56%; max-width: 310px; margin: 0; border-radius: 12px; overflow: hidden; background: #1f0a1d; }
-  .mImg::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 3px var(--c3); pointer-events: none; }
-  .mImg img { display: block; width: 100%; height: auto; max-height: 190px; object-fit: contain; }
-  .mRole { margin: 0; font: 400 19px/1.2 'Bungee', var(--font-body); letter-spacing: .4px; color: var(--c3); overflow-wrap: anywhere; }   /* 맡은 일 (STAFF …) */
-  .mKw { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 0 0; }
+  /* 이미지 (가로 가득) → 맡은 일 | 키워드 한 줄 → 설명 */
+  .mHd { flex: none; }
+  .mImg { position: relative; margin: 0 0 14px; border-radius: 11px; overflow: hidden; background: #1f0a1d; }
+  .mImg::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .22); pointer-events: none; }
+  .mImg img { display: block; width: 100%; height: auto; max-height: calc(44vh / var(--mz, 1)); object-fit: contain; }
+  .mImg img:not(.bl) { position: relative; }
+  .mImg .bl { position: absolute; inset: 0; height: 100%; max-height: none; object-fit: cover; filter: blur(16px) brightness(.6); transform: scale(1.15); }   /* 낮은 화면에서 이미지 양옆이 비면 같은 그림을 흐리게 깔아 채움 */
+  .mHt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 0 2px; }
+  .mRole { margin: 0; font: 400 20px/1.2 'Bungee', var(--font-body); letter-spacing: .4px; color: var(--c3); overflow-wrap: anywhere; }   /* 맡은 일 (STAFF …) */
+  .mRole + .mKw { position: relative; padding-left: 13px; }
+  .mRole + .mKw::before { content: ''; position: absolute; left: 0; top: 50%; width: 1.5px; height: 16px; margin-top: -8px; background: rgba(255, 255, 255, .25); }
+  .mKw { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
   .mKw .kw { background: rgba(255, 158, 200, .14); box-shadow: inset 0 0 0 1px rgba(255, 158, 200, .28); color: #ffd0e6; }
-  .mBody { flex: 1 0 auto; margin-top: 14px; padding: 13px 15px 14px; border-radius: 12px; background: rgba(30, 6, 26, .35); box-shadow: inset 0 0 0 1.5px rgba(255, 158, 200, .18);
+  .mBody { flex: 1 0 auto; margin-top: 13px; padding: 13px 15px 14px; border-radius: 12px; background: rgba(30, 6, 26, .35); box-shadow: inset 0 0 0 1.5px rgba(255, 158, 200, .18);
     font: 500 15px/1.7 var(--font-body); color: #ffeaf5; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
   /* 줄마다 앞에 작은 빗금 (로드맵 끝 · 맨 위 띠와 같은 모양) · 줄이 넘쳐 내려가도 글자끼리 줄 맞춤 · <부제> 줄은 표시 없음 */
   .mBody .li { position: relative; display: block; padding-left: 17px; }
@@ -312,7 +328,7 @@
   .dim { position: relative; top: -2.5px; font-size: calc(1em - 1.3px); color: rgba(255, 234, 245, .4); }
   .num { display: inline-flex; align-items: center; justify-content: center; min-width: 1.45em; height: 1.45em; padding: .09em .22em 0; margin: 0 .12em; border-radius: .38em; vertical-align: .14em;
     background: linear-gradient(180deg, #ec6ba5, #cc3a7c); color: #fff; font: 800 .8em/1 var(--font-body); letter-spacing: 0; box-shadow: 0 1.5px 0 #861c4f; }
-  .mNav { flex: none; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 12px 6px; background: var(--panel2); box-shadow: 0 -1px 0 rgba(255, 158, 200, .16); }
+  .mNav { flex: none; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 12px calc(6px + env(safe-area-inset-bottom)); background: var(--panel2); box-shadow: 0 -1px 0 rgba(255, 158, 200, .16); }
   .mNav .pg { min-width: 58px; text-align: center; font: 600 13px/1 var(--font-body); color: var(--sub); }
   .mNav button { flex: none; width: 52px; height: 40px; padding: 0; border: 0; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: none; color: #ffd0e6; transition: background .15s, transform .15s; }
   .mNav button svg { width: 22px; height: 22px; }
@@ -329,7 +345,8 @@
     .trk.run .lx::before { animation: lxGo 2s linear infinite !important; }
   }
   html.pc main { zoom: var(--pcz, 1.15); height: calc(100vh / var(--pcz, 1.15)); height: calc(100dvh / var(--pcz, 1.15)); min-height: calc(560px / var(--pcz, 1.15)); }
-  html.pc .mdl { zoom: var(--pcs, 1.2); max-width: calc((100vw - 120px) / var(--pcs, 1.2)); height: min(484px, calc((100vh - 56px) / var(--pcs, 1.2))); height: min(484px, calc((100dvh - 56px) / var(--pcs, 1.2))); }
+  html.pc .mdl { --mz: var(--pcs, 1.2); zoom: var(--pcs, 1.2); max-width: calc((100vw - 120px) / var(--pcs, 1.2)); height: min(726px, calc((100vh - 20px) / var(--pcs, 1.2))); height: min(726px, calc((100dvh - 20px) / var(--pcs, 1.2))); }
+  html.pc .mdl.max { width: 860px; height: calc((100vh - 12px) / var(--pcs, 1.2)); height: calc((100dvh - 12px) / var(--pcs, 1.2)); }   /* 초록 동그라미: 크게 보기 */
   html.pc #gate > * { zoom: var(--pcz, 1.15); }
 
   /* 낮은 화면(노트북): 머리 · 바닥을 줄여 카드와 로드맵 선이 잘리지 않게 */
@@ -383,8 +400,14 @@
   <!-- 작업을 눌렀을 때: 자세히 보기 -->
   <div class="mbg" id="mbg" hidden>
     <div class="mdl" id="mdl" role="dialog" aria-modal="true" aria-labelledby="mT" tabindex="-1">
-      <div class="mTop"><span class="no" id="mT"></span><span class="cnt" id="mCnt"></span>
-        <button class="x" id="mX" aria-label="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+      <div class="mTop">
+        <div class="tl">
+          <button id="mX" aria-label="닫기" title="닫기"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m2.4 2.4 5.2 5.2M7.6 2.4 2.4 7.6"/></svg></button>
+          <button id="mMin" aria-label="내리기" title="내리기"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 5h6"/></svg></button>
+          <button id="mMax" aria-label="크게 보기" title="크게 보기" aria-pressed="false"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M2.2 6.9V2.8c0-.3.3-.6.6-.6h4.1zM7.8 3.1v4.1c0 .3-.3.6-.6.6H3.1z"/></svg></button>
+        </div>
+        <span class="mIc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 6h17c.6 0 1 .4 1 1v2.6a2.4 2.4 0 0 0 0 4.8V17c0 .6-.4 1-1 1h-17c-.6 0-1-.4-1-1v-2.6a2.4 2.4 0 0 0 0-4.8V7c0-.6.4-1 1-1z" fill="#fff"/><path d="M15.2 8.4v7.2" stroke="var(--c)" stroke-width="1.8" stroke-dasharray="1.8 1.6"/></svg></span>
+        <span class="no" id="mT"></span><span class="cnt" id="mCnt"></span></div>
       <div class="mIn" id="mIn"></div>
       <div class="mNav">
         <button id="mPrev" aria-label="이전" title="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5.5 8.5 12l6.5 6.5"/></svg></button>
@@ -535,14 +558,14 @@
       '<span class="go" aria-hidden="true">' + ICON_GO + "</span></span></button>" +
       '<span class="pin" aria-hidden="true"><i><b></b><b></b></i><em></em></span></div>';
   }
-  var LINE = '<i class="lx" aria-hidden="true"></i><div class="lw"><i class="ln"></i><i class="cm"></i></div><i class="le" aria-hidden="true"><em></em></i>';   // 왼쪽 흐르는 점선 · 선 · 오른쪽 빗금
+  var LINE = '<div class="lw" aria-hidden="true"><i class="lx"></i><i class="ln"></i><i class="cw"><i class="cm"></i></i></div><i class="le" aria-hidden="true"><em></em></i>';   // 왼쪽 흐르는 점선 · 선 · 흰 빛 · 오른쪽 빗금
   var drawn = "", calmT = 0;
   function render() {
     var ws = data.works || [], road = $("road");
     var sig = JSON.stringify([data.user, ws]);
     if (sig === drawn) { watchShut(); return; }                           // 다시 불러와도 바뀐 게 없으면 그대로 둠 (목록이 깜빡이지 않게)
     var again = !!drawn; drawn = sig;
-    $("whoN").innerHTML = esc(data.user).replace(/@/g, '<span class="at">@</span>'); $("who").hidden = !data.user;   // KEYS 의 USER(COMPANY) 칸 · 비우면 이름표 없음
+    $("whoN").innerHTML = esc(data.user).replace(/@.*$/, '<span class="at">$&</span>'); $("who").hidden = !data.user;   // KEYS 의 USER(COMPANY) 칸 · 비우면 이름표 없음
     if (!ws.length) { road.innerHTML = '<div class="empty"><img class="chr" src="img/face.webp" alt="">아직 올라온 작업이 없어요</div>'; watchShut(); return; }
     var keep = road.scrollLeft, h = '<div class="trk' + (again ? " calm" : "") + '" id="trk">' + LINE;
     ws.forEach(function (w, i) { h += '<i class="gap' + (i === 0 ? " first" : "") + '" style="--i:' + i + '"></i>' + cardHtml(w, i); });
@@ -608,13 +631,13 @@
   function beam() {
     tail();
     var t = $("trk"); if (!t || t.classList.contains("sk")) return;
-    var W = t.querySelector(".lw").offsetWidth; if (!W) return;
-    var run = (W + 70) / BEAM_SPEED, P = run / .7;                         // 한 바퀴 = 달리는 시간 70% + 쉬는 시간 30% (cmRun 과 같은 비율)
+    var cw = t.querySelector(".cw"), W = cw.offsetWidth, X0 = cw.offsetLeft - Math.max(0, t.offsetLeft); if (!W) return;   // W 빛이 달리는 거리 · X0 굵은 선이 시작되는 곳
+    var run = (W + 90) / BEAM_SPEED, P = run / .7;                         // 한 바퀴 = 달리는 시간 70% + 쉬는 시간 30% (cmRun 과 같은 비율)
     t.classList.remove("run");
-    t.style.setProperty("--lw", (W + 70) + "px"); t.style.setProperty("--P", P.toFixed(3) + "s");
+    t.style.setProperty("--lw", (W + 90) + "px"); t.style.setProperty("--P", P.toFixed(3) + "s");
     Array.prototype.forEach.call(t.querySelectorAll(".stp"), function (s) {
       var dot = s.querySelector(".pin > em"); if (!dot) return;
-      dot.style.setProperty("--dl", (1.4 + (s.offsetLeft + s.offsetWidth / 2) / BEAM_SPEED - .015 * P).toFixed(3) + "s");
+      dot.style.setProperty("--dl", (1.4 + (s.offsetLeft + s.offsetWidth / 2 - X0) / BEAM_SPEED - .015 * P).toFixed(3) + "s");
     });
     var end = t.querySelector(".le > em"); if (end) end.style.setProperty("--dl", (1.4 + W / BEAM_SPEED - .015 * P).toFixed(3) + "s");
     void t.offsetWidth; t.classList.add("run");                            // 빛과 점들이 같은 순간에 출발하게 한꺼번에 시작
@@ -676,11 +699,11 @@
     $("mT").textContent = w.title || "";
     $("mCnt").textContent = stepOf(w, i); $("mPg").textContent = (i + 1) + " / " + ws.length;
     var body = w.body && w.body.trim() ? w.body : w.sum, kw = kwHtml(w);
-    var h = '<div class="mHd">' + (w.img ? '<figure class="mImg" id="mImg"><img alt="" src="' + esc(w.img) + '"></figure>' : "") +
+    var h = '<div class="mHd">' + (w.img ? '<figure class="mImg" id="mImg"><img class="bl" alt="" aria-hidden="true" src="' + esc(w.img) + '"><img alt="" src="' + esc(w.img) + '"></figure>' : "") +
       '<div class="mHt">' + (w.cap ? '<p class="mRole">' + esc(w.cap) + "</p>" : "") + (kw ? '<div class="mKw">' + kw + "</div>" : "") + "</div></div>" +
       (body ? '<div class="mBody">' + lines(body) + "</div>" : '<div class="mBody none">아직 설명이 없어요</div>');
     $("mIn").innerHTML = h; $("mIn").scrollTop = 0;
-    var mi = $("mImg"); if (mi) { mi.querySelector("img").onerror = function () { mi.remove(); }; }
+    var mi = $("mImg"); if (mi) { mi.querySelector("img:not(.bl)").onerror = function () { mi.remove(); }; }
     $("mPrev").disabled = i <= 0; $("mNext").disabled = i < 0 || i >= ws.length - 1;
   }
   function openModal(id) {
@@ -699,7 +722,7 @@
     var id = cur; cur = null;
     var bg = $("mbg"); bg.classList.remove("open");
     document.documentElement.classList.remove("lock"); document.dispatchEvent(new Event("stage:on"));
-    setTimeout(function () { if (cur == null) bg.hidden = true; }, quiet === true ? 0 : 380);
+    setTimeout(function () { if (cur == null) { bg.hidden = true; $("mdl").classList.remove("max"); $("mMax").setAttribute("aria-pressed", "false"); } }, quiet === true ? 0 : 380);
     if (pushed) { pushed = false; if (quiet !== "pop") try { history.back(); } catch (e) {} }
     // 창에서 다른 작업으로 넘겨 봤으면, 닫을 때 로드맵도 그 카드로 옮겨 둠
     var card = road.querySelector('.wk[data-id="' + id + '"]');
@@ -708,7 +731,8 @@
   }
   function step(d) { var ws = list(), i = ws.indexOf(find(cur)) + d; if (i >= 0 && i < ws.length) { cur = ws[i].id; fillModal(ws[i]); } }
   window.addEventListener("popstate", function () { if (cur != null) closeModal("pop"); });
-  $("mX").onclick = function () { closeModal(); };
+  $("mX").onclick = $("mMin").onclick = function () { closeModal(); };
+  $("mMax").onclick = function () { this.setAttribute("aria-pressed", $("mdl").classList.toggle("max")); };
   $("mPrev").onclick = function () { step(-1); };
   $("mNext").onclick = function () { step(1); };
   $("mbg").addEventListener("click", function (e) { if (e.target === this) closeModal(); });
