@@ -292,11 +292,11 @@
     .mbg::before { background: linear-gradient(270deg, rgba(20, 3, 18, .72), rgba(20, 3, 18, .3) 85%); }
     .mdl { width: 523px; max-height: min(664px, calc(100dvh - 20px)); }
   }
-  /* 펼친 폴더블 · 작은 태블릿처럼 넓은 모바일: PC 처럼 고정 폭으로 오른쪽에 (화면 폭만큼 늘어나지 않게) */
+  /* 펼친 폴더블 · 작은 태블릿처럼 넓은 모바일: 고정 폭 430px 로 오른쪽 끝에 여백 14px 만 남기고 붙임 (화면 폭만큼 늘어나지 않게) */
   @media (min-width: 600px) and (max-width: 899px) and (min-height: 480px) {
-    .mbg { justify-content: flex-end; padding: 0 clamp(36px, 8vw, 72px) 0 24px; }
+    .mbg { justify-content: flex-end; padding: 0 14px 0 24px; }
     .mbg::before { background: linear-gradient(270deg, rgba(20, 3, 18, .72), rgba(20, 3, 18, .4) 85%); }
-    .mdl { width: 460px; max-height: min(664px, calc(100vh - 20px)); max-height: min(664px, calc(100dvh - 20px)); }
+    .mdl { width: 430px; max-height: min(664px, calc(100vh - 20px)); max-height: min(664px, calc(100dvh - 20px)); }
   }
   /* 제목 줄: | 날짜 제목 … [‹] [›] [×] */
   .mTop { position: relative; flex: none; display: flex; align-items: center; gap: 10px; height: 58px; padding: 0 11px 0 18px; background: linear-gradient(180deg, #67395f, #613459); box-shadow: inset 0 -1px 0 rgba(20, 3, 18, .45); }
@@ -317,7 +317,7 @@
   @media (hover: none) { .mBt button svg { opacity: 1; } }   /* 손가락으로 쓰는 기기: 올려 볼 수 없으니 기호를 늘 보여 줌 */
   .mBt:has(#mPrev:disabled + #mNext:disabled) #mPrev, .mBt #mPrev:disabled + #mNext:disabled { display: none; }   /* 작업이 하나뿐이면 닫기만 */
   @media (max-width: 719px) { .mBt { gap: 18px; } .mBt button { width: 18px; height: 18px; } .mBt button::before { inset: -18px -9px; } .mBt button svg { width: 13px; height: 13px; } }
-  @media (max-width: 519px) {   /* 휴대폰: 날짜 아래에 제목 (한 줄에 넣으면 제목이 잘림) */
+  @media (max-width: 519px), (min-width: 600px) and (max-width: 899px) and (min-height: 480px) {   /* 휴대폰 · 430px 창: 날짜 아래에 제목 (한 줄에 넣으면 제목이 잘림) */
     .mTop { height: 70px; } .mTi { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 10px; } .mTi::before { grid-row: 1 / 3; height: 36px; } .mTop .no { padding: 0; }
   }
   .mdl button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
