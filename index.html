@@ -175,7 +175,7 @@
   @media (min-width: 760px) { .gap { width: 56px; } .gap.first, .gap.last { width: var(--g1, 48px); } }   /* 넓은 화면: 카드가 화면을 넘치면 양 끝도 가운데까지 올 수 있게 (스크립트가 --g1 을 맞춤) */
   .trk.calm .wk, .trk.calm .sl, .trk.calm .pin, .trk.calm .ln, .trk.calm .lx, .trk.calm .le { animation: none; }
   /* 정거장 하나 = 날짜 + 카드 + 기둥 · 정거장 점 (모두 같은 높이로 늘어나 점이 한 줄 위에 섬) */
-  .stp { --c: #d9558f; --c2: #8a2f5c; --c3: #f3a9c9; position: relative; z-index: 1; flex: none; width: var(--cw); display: flex; flex-direction: column; }
+  .stp { --c: #d9558f; --c2: #8a2f5c; --c3: #f3a9c9; position: relative; flex: none; width: var(--cw); display: flex; flex-direction: column; }
   .stp .sl { flex: none; display: flex; align-items: center; gap: 8px; height: var(--lh); padding: 0 4px 10px; font: 400 11px/1 'Bungee', var(--font-title); letter-spacing: 1.2px; color: var(--hot); white-space: nowrap;
     animation: wkIn .55s calc(var(--i, 0) * 90ms + 200ms) cubic-bezier(.3, 1.35, .5, 1) both; }
   @media (max-width: 899px) { .stp .sl { color: #ffc4dc; text-shadow: 0 1px 0 #2c0d2b, 0 0 5px rgba(44, 13, 43, .95), 0 0 10px rgba(44, 13, 43, .8); }}   /* 좁은 화면: 조명이 바로 뒤에 겹치므로 더 밝은 글자 + 어두운 테두리 */
@@ -183,7 +183,7 @@
   .stp .sl::after { content: ''; flex: 1; height: 2px; background: linear-gradient(90deg, rgba(255, 111, 168, .5), transparent); }
   @media (max-width: 899px) { .stp .sl::after { background: linear-gradient(90deg, rgba(255, 196, 220, .65), transparent); } }
   /* 정거장: 로드맵 선이 카드 밑에서 불쑥 솟아오른 턱 (양옆 둥근 이음) + 턱에서 카드까지 기둥 */
-  .pin { position: relative; isolation: isolate; flex: 1 0 var(--pin); min-height: var(--pin); animation: pinUp .5s calc(var(--i, 0) * 90ms + 600ms) cubic-bezier(.3, 1.5, .5, 1) both; }
+  .pin { position: relative; flex: 1 0 var(--pin); min-height: var(--pin); animation: pinUp .5s calc(var(--i, 0) * 90ms + 600ms) cubic-bezier(.3, 1.5, .5, 1) both; }
   @keyframes pinUp { from { opacity: 0; transform: translateY(10px) scaleY(.4); transform-origin: 50% 100%; } }
   .pin::before { content: ''; position: absolute; left: 50%; top: 9px; bottom: 16px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: linear-gradient(180deg, rgba(255, 111, 168, .15), var(--hot)); }
   .pin > i { position: absolute; left: 50%; bottom: 0; width: 32px; height: 19px; margin-left: -16px; transform: translateY(2px); }   /* 선 가운데(바닥에서 2px 위)부터 솟음 */
@@ -192,9 +192,9 @@
   .pin > i b:first-child { left: -8px; background: radial-gradient(circle at 0 0, transparent 8px, var(--hot) 8.5px); }
   .pin > i b:last-child { right: -8px; background: radial-gradient(circle at 100% 0, transparent 8px, var(--hot) 8.5px); }
   .pin > i::after { content: ''; position: absolute; left: 50%; top: 7px; width: 7px; height: 7px; margin-left: -3.5px; border: solid #fff; border-width: 2.5px 0 0 2.5px; border-radius: 1px; transform: rotate(45deg); opacity: .95; }   /* 카드를 가리키는 ^ */
-  /* 빛이 닿는 순간: 정거장과 똑같은 모양이 바로 뒤(z-index -1)에서 흰 오라로 번짐 → 정거장과 ^ 는 가려지지 않음 */
-  .pin > em { position: absolute; z-index: -1; left: 50%; bottom: 0; width: 32px; height: 19px; margin-left: -16px; border-radius: 11px 11px 0 0; opacity: 0; background: #fff; transform: translateY(2px); clip-path: inset(-40px -40px 5px -40px);   /* 선(바닥 4px)은 번쩍이지 않게 아래를 잘라냄 */
-    box-shadow: 0 0 5px 1.5px rgba(255, 255, 255, .95), 0 0 14px 4px rgba(255, 255, 255, .6), 0 0 28px 8px rgba(255, 225, 239, .3); }
+  /* 빛이 닿는 순간: 정거장을 감싸는 둥근 흰 빛이 선 위아래로 번짐 · 선(.lw)이 빛보다 위에 그려져 선은 분홍 그대로 */
+  .pin > em { position: absolute; z-index: -1; left: 50%; bottom: 2px; width: 96px; height: 70px; margin: 0 0 -35px -48px; border-radius: 50%; opacity: 0; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(255, 255, 255, .95) 30%, rgba(255, 236, 245, .6) 52%, rgba(255, 190, 220, .22) 74%, rgba(255, 190, 220, 0)); }
   .trk.run .pin > em { animation: rgFl var(--P, 4s) linear var(--dl, 0s) infinite; }
 
   /* ---------- 작업 카드: [그림 + 영문 이름표] ── 떼는 선 ── [키워드 · 제목 · 자세히] ---------- */
@@ -352,12 +352,41 @@
   .mBody .li + .li { margin-top: 5px; }
   .mBody .li::before { content: ''; position: absolute; left: 2px; top: calc(.85em - 7px); width: 4px; height: 12px; border-radius: 1px; background: var(--c3); transform: skewX(-22deg); }
   .mBody .li.h { padding-left: 0; } .mBody .li.h::before { display: none; }
-  .mLs { min-height: calc(1.7em * 5 + 20px); }   /* 설명이 짧아도 기본 다섯 줄 높이 */
+  .mLs:empty { display: none; }
   /* 맨 아래 워터마크: PREPARED FOR @이름 */
   .mWm { margin-top: auto; padding-top: 24px; display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; font: 600 11px/1.3 var(--font-exo); letter-spacing: .2em; color: #ffc3dc; opacity: .34; user-select: none; -webkit-user-select: none; }
   .mWm b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 700; letter-spacing: .04em; } .mWm .at { font-family: 'S-CoreDream', sans-serif; }
   .mWm::before, .mWm::after { content: ''; flex: none; width: 34px; height: 9px; margin: 0 4px; background: repeating-linear-gradient(90deg, currentColor 0 2.5px, transparent 2.5px 7px); transform: skewX(-22deg); -webkit-mask: linear-gradient(90deg, transparent, #000); mask: linear-gradient(90deg, transparent, #000); }
   .mWm::after { -webkit-mask: linear-gradient(270deg, transparent, #000); mask: linear-gradient(270deg, transparent, #000); }
+  /* ---------- 세부 메뉴: 접힌 줄 (번호표 · 제목 · ⌄) → 누르면 그림 틀 + 글이 아래로 열림 ---------- */
+  .mDt { margin-top: 20px; }
+  .mLs:empty + .mDt { margin-top: 2px; }
+  .dtH { margin: 0 0 10px; display: flex; align-items: center; gap: 10px; font: 400 11px/1 'Bungee', var(--font-body); letter-spacing: .12em; color: var(--c3); }
+  .dtH i { flex: 1; height: 7px; background: repeating-linear-gradient(90deg, var(--c3) 0 2px, transparent 2px 6px); transform: skewX(-22deg); opacity: .35; -webkit-mask: linear-gradient(90deg, #000, transparent); mask: linear-gradient(90deg, #000, transparent); }
+  .dtH span { font-family: 'Exo 2', sans-serif; font-weight: 700; letter-spacing: .04em; opacity: .7; }
+  .dt { position: relative; border-radius: 12px; background: rgba(255, 255, 255, .045); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); transition: background .25s, box-shadow .25s; }
+  .dt + .dt { margin-top: 8px; }
+  .dt::before { content: ''; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 0 3px 3px 0; background: var(--c3); opacity: .45; transition: opacity .25s, top .3s, bottom .3s; }
+  .dt.on { background: rgba(255, 255, 255, .075); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c3) 55%, transparent), 0 8px 22px rgba(12, 2, 11, .28); }
+  .dt.on::before { opacity: 1; top: 0; bottom: 0; border-radius: 12px 0 0 12px; }
+  .dtB { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 16px; border: 0; background: none; color: #fff; font: inherit; text-align: left; cursor: pointer; border-radius: inherit; }
+  .dtB:disabled { cursor: default; opacity: 1; }
+  .dtB:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .dtN { flex: none; min-width: 32px; padding: 5px 7px 4px; border-radius: 4px; transform: skewX(-12deg); background: var(--c3); color: #2b0a26; font: 400 11px/1 'Bungee', var(--font-body); letter-spacing: .04em; text-align: center; box-shadow: 2px 2px 0 rgba(20, 3, 18, .45); }
+  .dtT { flex: 1; min-width: 0; font-weight: 700; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .dtC { flex: none; width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, .08); position: relative; transition: transform .3s cubic-bezier(.3, 1.4, .5, 1), background .2s; }
+  .dtC::before { content: ''; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -5.5px 0 0 -3.5px; border: solid #ffd0e6; border-width: 0 2.2px 2.2px 0; border-radius: 1px; transform: rotate(45deg); }
+  .dtB:hover .dtC { background: rgba(255, 255, 255, .16); }
+  .dt.on .dtC { transform: rotate(180deg); background: var(--c3); } .dt.on .dtC::before { border-color: #2b0a26; }
+  .dtP { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s cubic-bezier(.2, .8, .2, 1); }
+  .dt.on .dtP { grid-template-rows: 1fr; }
+  .dtI { min-height: 0; overflow: hidden; padding: 0 14px 0 16px; opacity: 0; transform: translateY(-6px); transition: opacity .25s, transform .3s, padding .32s; }
+  .dt.on .dtI { padding-bottom: 15px; opacity: 1; transform: none; transition-delay: .06s; }
+  .dtI::before { content: ''; display: block; height: 0; border-top: 1.5px dashed rgba(255, 208, 230, .22); margin: 0 0 14px; }   /* 카드 절취선 같은 점선 */
+  .dtImg { position: relative; margin: 0 0 12px; border-radius: 9px; overflow: hidden; background: #1f0a1d; }
+  .dtImg::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .22); pointer-events: none; }   /* 바깥 카드 · 창 이미지와 같은 틀 */
+  .dtImg img { display: block; width: 100%; height: auto; max-height: calc(36vh / var(--mz, 1)); object-fit: cover; }
+  .dtL { font-size: .94em; color: rgba(255, 240, 247, .9); }
   .mBody .gp { display: block; height: 8px; }
   .mBody.none { color: rgba(255, 234, 245, .45); text-align: center; }
   .mBody a { color: #ffd0e6; font-weight: 700; word-break: break-all; }
@@ -387,7 +416,7 @@
   @media (max-width: 560px) {
     .wk .t { font-size: 18px; } .kw { font-size: 11px; } .stp .sl { font-size: 10px; }
     .mTop .no { font-size: 16px; } .mTop .cnt { font-size: 10px; } .mRole { font-size: 17px; }
-    .mBody { font-size: 14px; } .mWm { font-size: 10px; } .mKw .kw { font-size: 11px; }
+    .mBody { font-size: 14px; } .mWm { font-size: 10px; } .mKw .kw { font-size: 11px; } .dtB { padding: 11px 12px 11px 14px; gap: 10px; } .dtI { padding-left: 14px; padding-right: 12px; }
   }
   @media (max-width: 899px) {
     .mHt { flex-direction: column; align-items: flex-start; gap: 9px; }
@@ -750,14 +779,29 @@
     $("mdl").setAttribute("style", colorsOf(w, i));
     $("mT").innerHTML = titleHtml(w.title);
     $("mCnt").textContent = stepOf(w, i);
-    var body = w.body && w.body.trim() ? w.body : w.sum, kw = kwHtml(w);
+    var body = w.body && w.body.trim() ? w.body : w.sum, kw = kwHtml(w), subs = subsHtml(w);
     var h = '<div class="mHd">' + (w.img ? '<figure class="mImg" id="mImg"><img class="bl" alt="" aria-hidden="true" src="' + esc(w.img) + '"><img alt="" src="' + esc(w.img) + '"></figure>' : "") +
       '<div class="mHt">' + (w.cap ? '<p class="mRole">' + esc(w.cap) + "</p>" : "") + (kw ? '<div class="mKw">' + kw + "</div>" : "") + "</div></div>" +
-      (body ? '<div class="mBody"><div class="mLs">' + lines(body) + "</div>" : '<div class="mBody none"><div class="mLs">아직 설명이 없어요</div>') +
+      (body ? '<div class="mBody"><div class="mLs">' + lines(body) + "</div>" : '<div class="mBody' + (subs ? "" : " none") + '"><div class="mLs">' + (subs ? "" : "아직 설명이 없어요") + "</div>") + subs +
       (data.user ? '<div class="mWm" aria-hidden="true"><span>PREPARED FOR</span><b>' + whoHtml() + "</b></div>" : "") + "</div>";
     $("mIn").innerHTML = h; $("mIn").scrollTop = 0;
+    Array.prototype.forEach.call($("mIn").querySelectorAll(".dtImg img"), function (im) { im.onerror = function () { im.parentNode.remove(); }; });
     var mi = $("mImg"); if (mi) { mi.querySelector("img:not(.bl)").onerror = function () { mi.remove(); }; }
     fitTitle(); $("mPrev").disabled = i <= 0; $("mNext").disabled = i < 0 || i >= ws.length - 1;
+  }
+  // 세부 메뉴 (시트 NO 1a · 1b …): 첫 줄 = 접힌 제목 · 나머지 줄과 그림 = 펼친 내용
+  function subsHtml(w) {
+    var ss = (w.subs || []).filter(function (x) { return x && (x.body || x.img); }); if (!ss.length) return "";
+    return '<section class="mDt"><p class="dtH"><b>DETAIL</b><i></i><span>' + two(ss.length) + "</span></p>" + ss.map(function (x, k) {
+      var L = String(x.body || "").replace(/\r/g, "").split("\n"), head = "", rest;
+      while (L.length && !L[0].trim()) L.shift();
+      head = (L.shift() || "").replace(/^\s*<부제>/, "").replace(/^\s*[-–—•·*]\s*/, "").trim(); rest = L.join("\n").trim();
+      if (!head) head = "세부 " + (k + 1);
+      var id = "dt" + k, more = !!(rest || x.img);
+      return '<div class="dt"><button type="button" class="dtB"' + (more ? ' aria-expanded="false" aria-controls="' + id + '"' : " disabled") + '><span class="dtN">' + esc(String(x.no || k + 1).toUpperCase()) + "</span>" +
+        '<span class="dtT">' + linkify(head) + "</span>" + (more ? '<span class="dtC" aria-hidden="true"></span>' : "") + "</button>" +
+        (more ? '<div class="dtP" id="' + id + '"><div class="dtI">' + (x.img ? '<figure class="dtImg"><img alt="" loading="lazy" src="' + esc(x.img) + '"></figure>' : "") + (rest ? '<div class="dtL">' + lines(rest) + "</div>" : "") + "</div></div>" : "") + "</div>";
+    }).join("") + "</section>";
   }
   function fitTitle() {                                                    // 제목이 길면 잘리지 않을 만큼만 글자를 줄임 (최소 13px)
     var t = $("mT"), f; t.style.fontSize = ""; if (!t.clientWidth) return;
@@ -799,6 +843,12 @@
     if (!mine) return closeModal("pop");                                   // 사람이 누른 뒤로 가기
     if (!(e.state && e.state.pf != null)) try { history.pushState({ pf: cur }, ""); pushed = true; } catch (x) {}   // 닫자마자 다른 카드를 연 경우: 늦게 온 신호가 새 창을 닫지 않게
   });
+  $("mIn").addEventListener("click", function (e) {                       // 세부 메뉴 펼치기 · 접기
+    var b = e.target.closest(".dtB"); if (!b || b.disabled) return;
+    var d = b.parentNode, on = !d.classList.contains("on");
+    d.classList.toggle("on", on); b.setAttribute("aria-expanded", on ? "true" : "false");
+    if (on) setTimeout(function () { var q = $("mIn"), r = d.getBoundingClientRect(), o = q.getBoundingClientRect(); if (r.bottom > o.bottom - 8) q.scrollBy({ top: Math.min(r.bottom - o.bottom + 16, r.top - o.top - 12), behavior: "smooth" }); }, 330);
+  });
   $("mX").onclick = function () { closeModal(); };
   $("mPrev").onclick = function () { step(-1); };
   $("mNext").onclick = function () { step(1); };
@@ -833,7 +883,7 @@
     var sw = document.createElement("i"); sw.className = "mSw"; sw.setAttribute("aria-hidden", "true");
     sw.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5.5 6.5 6.5L9 18.5"/></svg>';
     m.appendChild(sw);
-    function parts() { return $("mIn").querySelectorAll(".mHd, .mLs"); }      // 움직이는 건 이미지 · 제목줄 · 설명 글만 (설명 상자 · 워터마크는 제자리)
+    function parts() { return $("mIn").querySelectorAll(".mHd, .mLs, .mDt"); }      // 움직이는 건 이미지 · 제목줄 · 설명 글만 (설명 상자 · 워터마크는 제자리)
     function can(x) { var i = list().indexOf(find(cur)) + (x < 0 ? 1 : -1); return i >= 0 && i < list().length; }
     function drag(x) {
       var ok = can(x), k = ok ? 1 : .35, a = Math.abs(x);
