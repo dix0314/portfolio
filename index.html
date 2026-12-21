@@ -271,7 +271,13 @@
   .chr { display: block; margin: 0 auto 10px; height: auto; -webkit-user-drag: none; user-select: none; }
   /* ---------- 세로 타임라인 목록: [날짜 | 점 · 세로선 | 카드] · 모든 줄 같은 크기 ---------- */
   .tl { --dc: 0px; position: relative; width: 100%; max-width: 680px; margin: 0 auto; padding: 34px 28px 40px; list-style: none; }
-  .tl::before { content: ''; position: absolute; left: calc(28px + 14px); top: 50px; bottom: 56px; width: 2px; border-radius: 1px; background: linear-gradient(rgba(255, 158, 200, .32), rgba(255, 158, 200, .08)); }   /* 세로선 */
+  .tl { --lx: 41.5px; }
+  .tl::before { content: ''; position: absolute; left: var(--lx); top: 50px; bottom: 20px; width: 3px; border-radius: 2px; background: linear-gradient(rgba(255, 158, 200, .4), rgba(255, 158, 200, .2));
+    -webkit-mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - 60px) no-repeat, repeating-linear-gradient(#000 0 3px, transparent 3px 8px) 0 100% / 100% 60px no-repeat;
+    mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - 60px) no-repeat, repeating-linear-gradient(#000 0 3px, transparent 3px 8px) 0 100% / 100% 60px no-repeat; }   /* 세로선 · 끝은 점선으로 끊김 */
+  .tl::after { content: ''; position: absolute; left: var(--lx); top: 50px; width: 3px; height: 90px; border-radius: 2px; background: linear-gradient(transparent, #ffd6e8 55%, transparent); box-shadow: 0 0 10px rgba(255, 158, 200, .5); pointer-events: none; animation: tlRun 4.2s cubic-bezier(.45, 0, .55, 1) infinite; }   /* 선 따라 미끄러지는 빛 */
+  @keyframes tlRun { 0% { top: 30px; opacity: 0; } 12% { opacity: 1; } 80% { opacity: 1; } 100% { top: calc(100% - 150px); opacity: 0; } }
+  .tl.sk::after { display: none; }   /* 세로선 */
   .tlH { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 22px; padding-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, .08); }
   .tlH b { font: 400 15px/1 'Bungee', var(--font-body); letter-spacing: .06em; color: #fff; }
   .tlH span { font: 400 10.5px/1 'Bungee', var(--font-body); letter-spacing: .14em; color: rgba(226, 185, 211, .6); }
@@ -302,8 +308,8 @@
   .rcT { display: flex; align-items: baseline; gap: 10px; }
   .rcT .t { flex: 1; min-width: 0; font: 400 21px/1.25 var(--font-title); word-break: keep-all; overflow-wrap: anywhere; }
   .rcT .cp { flex: none; font: 400 10px/1 'Bungee', var(--font-body); letter-spacing: .1em; color: var(--c3); white-space: nowrap; }
-  .rcK { display: block; margin-top: 7px; font-size: 13px; line-height: 1.5; color: rgba(240, 210, 228, .78); }
-  .rcK i { font-style: normal; margin: 0 6px; opacity: .45; }
+  .rcK { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; padding-right: 34px; }
+  .rcK .kw { background: rgba(255, 158, 200, .13); box-shadow: inset 0 0 0 1px rgba(255, 158, 200, .26); color: #ffd0e6; }
   .rcG { position: absolute; right: 14px; bottom: 14px; width: 22px; height: 22px; opacity: .45; transition: opacity .2s, transform .25s; }   /* 열기 표시 (오른쪽 아래 ↗) */
   .rc:hover .rcG { opacity: 1; transform: scale(1.12); }
   .tl.sk .rc { pointer-events: none; } .tl.sk .rcI, .tl.sk .rcT .t, .tl.sk .rcK, .tl.sk .rd span { background: linear-gradient(90deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .11), rgba(255, 255, 255, .05)) 0 0 / 200% 100%; animation: skSh 1.4s linear infinite; color: transparent; border-radius: 6px; }
@@ -311,11 +317,11 @@
   @keyframes skSh { to { background-position: -200% 0; } }
   @media (max-width: 759px) {   /* 휴대폰: [점 · 선 | 날짜 + 카드] */
     .tl { --dc: 0px; padding: 22px 16px 30px; }
-    .tl::before { left: 26px; top: 44px; }
+    .tl { --lx: 25.5px; } .tl::before { top: 44px; }
     .row { grid-template-columns: 22px minmax(0, 1fr); column-gap: 12px; row-gap: 7px; } .row + .row { margin-top: 20px; }
     .rd { font-size: 11px; } .rd span::first-line { font-size: 14px; }
     .rp { width: 12px; height: 12px; margin-top: 4px; }
-    .rcI { aspect-ratio: 2.6 / 1; } .rcT .t { font-size: 18px; } .rcK { font-size: 12px; }
+    .rcI { aspect-ratio: 2.6 / 1; } .rcT .t { font-size: 18px; } .rcK .kw { font-size: 11px; }
   }
   .empty { margin: auto; text-align: center; color: var(--sub); font: 600 15px var(--font-body); padding: 0 24px; }
   .empty .chr { width: 64px; }
@@ -381,8 +387,8 @@
   .mSw svg { width: 22px; height: 22px; filter: drop-shadow(0 0 6px rgba(255, 158, 200, .9)); transition: transform .18s cubic-bezier(.3, 1.6, .5, 1); }
   .mSw.l svg { transform: scaleX(-1); } .mSw.go svg { transform: scale(1.35); } .mSw.l.go svg { transform: scaleX(-1) scale(1.35); }
   /* 아래에 내용이 더 있을 때: 바닥이 흐려지며 ⌄ 화살표가 통통 · 누르면 아래로 */
-  .mMore { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: 84px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: calc(10px + env(safe-area-inset-bottom)); pointer-events: none; opacity: 0; transition: opacity .25s;
-    background: linear-gradient(rgba(62, 26, 58, 0), rgba(62, 26, 58, .82) 62%, rgba(58, 24, 54, .96)); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  .mMore { position: absolute; z-index: 2; left: 2.5px; right: 2.5px; bottom: 0; height: 84px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: calc(10px + env(safe-area-inset-bottom)); pointer-events: none; opacity: 0; transition: opacity .25s;
+    background: linear-gradient(rgba(47, 16, 41, 0), rgba(47, 16, 41, .85) 62%, rgba(47, 16, 41, .97)); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
     -webkit-mask: linear-gradient(transparent, #000 45%); mask: linear-gradient(transparent, #000 45%); }
   .mdl.more .mMore { opacity: 1; }
   .mMore button { pointer-events: auto; width: 46px; height: 30px; padding: 0; border: 0; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, .1); color: #ffd0e6; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c3) 45%, transparent); animation: moreBob 1.6s ease-in-out infinite; }
@@ -396,7 +402,7 @@
   .mdl { --font-body: 'SMM2', 'S-CoreDream', 'Apple SD Gothic Neo', sans-serif; --font-exo: var(--font-body); }
   .mTop .no { font: 400 13px/1.3 var(--font-body); letter-spacing: .06em; color: rgba(255, 230, 242, .8); }
   .mIn { display: block; }
-  .cH { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 16px; align-items: center; }
+  .cH { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 16px; align-items: center; }
   .cH.big { grid-template-columns: 1fr; }
   .cH:not(:has(.cTh)) { grid-template-columns: 1fr; }
   .cTh { margin: 0; border-radius: 12px; }
@@ -427,24 +433,28 @@
   .cNone { margin: 22px 0 0; color: var(--sub); }
   /* ---------- 주요 업무: 왼쪽 줄기에서 줄마다 둥글게 갈라져 빗금으로 이어짐 (유튜브 답글 줄 · JS 로 그림) · 펼친 내용은 안쪽 어두운 판 ---------- */
   .mdl .cBox { background: none; box-shadow: none; padding: 0 2px; margin-top: 22px; }
-  .mdl .cBox .mLs { position: relative; padding-left: 22px; }
-  .mdl .cBox .tree { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; fill: none; stroke: color-mix(in srgb, var(--c3) 55%, transparent); stroke-width: 1.5; stroke-linecap: round; }
-  .mdl .cBox .li + .li, .mdl .cBox .xl + .li, .mdl .cBox .li + .xl, .mdl .cBox .xl + .xl { margin-top: 8px; }
+  .mdl .cBox .mLs { position: relative; padding-left: 24px; }
+  .mdl .cBox .mLs > .li { padding-top: 4px; padding-bottom: 4px; }   /* 펼치는 줄과 같은 높이 → 줄 간격이 모두 같음 */
+  .mdl .cBox .tree { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; fill: none; stroke: color-mix(in srgb, var(--c3) 55%, transparent); stroke-width: 1.6; stroke-linecap: round; }
+  .mdl .cBox .li + .li, .mdl .cBox .xl + .li, .mdl .cBox .li + .xl, .mdl .cBox .xl + .xl { margin-top: 6px; }
   .mdl .cBox .xl::after { display: none; }
   .mdl .cBox .xl.on { background: color-mix(in srgb, var(--c) 16%, #1e071b); }
   .mdl .cBox .dtI { padding-left: 27px; }
   .mdl .cBox .xl.on .dtI { padding-bottom: 12px; }
   .mdl .cBox .dtIn { padding: 10px; border-radius: 12px; background: rgba(10, 1, 9, .42); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); }
-  .mdl .cBox .dtIn .dtImg { margin-bottom: 10px; } .mdl .cBox .dtIn .dtL { padding: 0 4px 2px; }
-  .cKw { margin-top: 10px; }
+  .mdl .cBox .dtIn .dtImg { width: min(100%, 290px); margin-bottom: 10px; } .mdl .cBox .dtIn .dtImg.big { width: 100%; } .mdl .cBox .dtIn .dtL { padding: 0 4px 2px; }
+  .mdl .mTop .no { flex: none; }
+  .tKw { flex: 1 1 0; min-width: 0; display: flex; gap: 5px; overflow: hidden; -webkit-mask: linear-gradient(90deg, #000 85%, transparent); mask: linear-gradient(90deg, #000 85%, transparent); }   /* 제목줄 태그 · 넘치면 끝이 흐려짐 */
+  .tKw .kw { font-size: 11px; padding: 3px 7px 2px; background: rgba(255, 158, 200, .14); box-shadow: inset 0 0 0 1px rgba(255, 158, 200, .28); color: #ffd0e6; }
+  @media (max-width: 519px) { .mdl .mTi { flex-wrap: wrap; row-gap: 5px; } .mdl .mTi::before { align-self: stretch; height: auto; } .tKw { flex-basis: 100%; order: 3; margin-left: 13px; } .mdl .mTop { height: 64px; } }
   .cFt { position: relative; z-index: 5; flex: none; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 11px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(14, 2, 12, .45); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07); }   /* 창 맨 아래 고정 · 가운데 */
   .cFt:empty { display: none; }
-  .cFt::before, .cFt::after { content: ''; flex: none; width: 30px; height: 8px; background: repeating-linear-gradient(90deg, rgba(255, 195, 220, .5) 0 2.5px, transparent 2.5px 7px); transform: skewX(-22deg); -webkit-mask: linear-gradient(90deg, transparent, #000); mask: linear-gradient(90deg, transparent, #000); }
+  .cFt::before, .cFt::after { content: ''; flex: none; width: 30px; height: 8px; background: repeating-linear-gradient(90deg, rgba(255, 214, 233, .5) 0 2.5px, transparent 2.5px 7px); transform: skewX(-22deg); -webkit-mask: linear-gradient(90deg, transparent, #000); mask: linear-gradient(90deg, transparent, #000); }
   .cFt::after { -webkit-mask: linear-gradient(270deg, transparent, #000); mask: linear-gradient(270deg, transparent, #000); }
   .mdl:has(.cFt:not(:empty)) .mMore { bottom: 40px; }
   .mIn > :last-child { margin-bottom: 26px; }
-  .cFor { flex: none; margin: 0; font: 400 12px/1 var(--font-body); letter-spacing: .08em; color: rgba(255, 214, 233, .75); }
-  .cFor .at { font-family: 'S-CoreDream', sans-serif; color: #ff9ec8; }
+  .cFor { flex: none; margin: 0; font: 600 12px/1 'S-CoreDream', sans-serif; letter-spacing: .04em; color: rgba(255, 214, 233, .5); }
+  .cFor .at { font-family: inherit; color: inherit; }
   @media (max-width: 519px) { .cH { grid-template-columns: 1fr; gap: 12px; } .cTh img { aspect-ratio: 2.3 / 1 !important; } .cTt { font-size: 22px; } }
   .mdl button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   .mIn { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: auto; overscroll-behavior: contain; padding: 20px 26px 0; scrollbar-width: none; }
@@ -497,11 +507,13 @@
   .xl::after { content: ''; position: absolute; left: 13.5px; top: 34px; bottom: 16px; width: 1.5px; border-radius: 1px; background: linear-gradient(var(--c3), transparent); opacity: 0; transition: opacity .3s; }   /* 펼친 동안: 표시에서 아래로 이어지는 가는 선 */
   .xl.on::after { opacity: .6; }
   /* 열기 표시: 글 바로 옆 작은 캡슐 속 점 세 개 (…) → 열리면 분홍으로 채워지며 점이 모여 한 줄(—) */
-  .dtC { display: inline-flex; align-items: center; justify-content: center; gap: 3px; height: 17px; padding: 0 6px; margin-left: 8px; vertical-align: -2px; border-radius: 9px; box-shadow: inset 0 0 0 1.3px color-mix(in srgb, var(--c3) 55%, transparent); transition: background .25s, box-shadow .25s; }
-  .dtC i { width: 3.5px; height: 3.5px; border-radius: 2px; background: #ffd0e6; transition: width .3s cubic-bezier(.3, 1.3, .5, 1), margin .3s, opacity .2s, background .25s; }
-  .xb:hover .dtC { box-shadow: inset 0 0 0 1.3px var(--c3); }
-  .xl.on .dtC { background: var(--c3); box-shadow: none; }
-  .xl.on .dtC i { background: #2b0a26; } .xl.on .dtC i:nth-child(2) { width: 13px; } .xl.on .dtC i:first-child, .xl.on .dtC i:last-child { width: 0; margin: 0 -1.5px; opacity: 0; }
+  .dtC { position: relative; display: inline-block; width: 18px; height: 18px; margin-left: 7px; vertical-align: -3px; border-radius: 50%; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c3) 40%, transparent); transition: background .25s, box-shadow .25s, transform .35s cubic-bezier(.3, 1.3, .5, 1); }
+  .dtC i { display: none; }
+  .dtC::before, .dtC::after { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 1.8px; margin: -.9px 0 0 -4px; border-radius: 1px; background: #ffd0e6; transition: transform .3s cubic-bezier(.3, 1.3, .5, 1), background .25s; }
+  .dtC::after { transform: rotate(90deg); }
+  .xb:hover .dtC { background: rgba(255, 255, 255, .14); box-shadow: inset 0 0 0 1px var(--c3); }
+  .xl.on .dtC { background: var(--c3); box-shadow: none; transform: rotate(180deg); }
+  .xl.on .dtC::before, .xl.on .dtC::after { background: #2b0a26; } .xl.on .dtC::after { transform: rotate(0); }
   .dtP { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s cubic-bezier(.2, .8, .2, 1); }
   .xl.on .dtP { grid-template-rows: 1fr; }
   .dtI { min-height: 0; overflow: hidden; padding: 0 10px 0 27px; opacity: 0; transform: translateY(-6px); transition: opacity .25s, transform .3s, padding .32s; }
@@ -555,6 +567,8 @@
     .trk.run .dl { animation: lxGo 2s linear infinite !important; } .trk.run .ck { animation: lxBk 2s linear infinite !important; }
     .who.in { animation: whoIn 1s cubic-bezier(.3, .6, .2, 1) both !important; }
     .tilt i { animation: tiltIn 1.5s .15s ease-out both !important; }
+    .rc, .rc::after { transition-duration: .45s !important; } .rcG { transition-duration: .25s !important; }   /* 카드에 마우스: 부드럽게 떠오름 */
+    .tl::after { animation-duration: 4.2s !important; animation-iteration-count: infinite !important; }
   }
 </style>
 <script>
@@ -601,7 +615,7 @@
   <div class="mbg" id="mbg" hidden>
     <div class="mdl" id="mdl" role="dialog" aria-modal="true" aria-labelledby="mT" tabindex="-1">
       <div class="mTop">
-        <div class="mTi"><span class="cnt" id="mCnt"></span><span class="no" id="mT"></span></div>
+        <div class="mTi"><span class="cnt" id="mCnt"></span><span class="no" id="mT"></span><span class="tKw" id="mTk"></span></div>
         <div class="mBt">
           <button id="mPrev" aria-label="이전" title="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5.5 8.5 12l6.5 6.5"/></svg></button>
           <button id="mNext" aria-label="다음" title="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5.5 6.5 6.5L9 18.5"/></svg></button>
@@ -761,7 +775,7 @@
     return '<li class="row" style="' + colorsOf(w, i) + ";--i:" + i + '"><span class="rd"><span>' + esc(stepOf(w, i)) + '</span></span><i class="rp" aria-hidden="true"></i>' +
       '<button type="button" class="rc" data-id="' + esc(w.id) + '"><span class="rcI"><img class="nop" src="img/symbol.svg" alt="">' + (w.img ? '<img class="ph" alt="" decoding="async" src="' + esc(w.img) + '">' : "") + "</span>" +
       '<span class="rcB"><span class="rcT"><span class="t chunky">' + titleHtml(w.title) + "</span>" + (w.cap ? '<span class="cp">' + esc(w.cap) + "</span>" : "") + "</span>" +
-      (k.length ? '<span class="rcK">' + k.map(esc).join("<i>·</i>") + "</span>" : "") + "</span>" + ICON_OUT + "</button></li>";
+      (k.length ? '<span class="rcK">' + k.map(function (x) { return '<span class="kw">' + esc(x) + "</span>"; }).join("") + "</span>" : "") + "</span>" + ICON_OUT + "</button></li>";
   }
   var LINE = '<div class="lw" aria-hidden="true"><i class="lx"><i class="dl"><i class="ck"><i class="cm"></i></i></i><i class="df"><i class="cm"></i></i></i><i class="ln"></i><i class="cw"><i class="cm"></i></i></div><i class="le" aria-hidden="true"><em></em></i>';   // 왼쪽 흐르는 점선 · 선 · 흰 빛 · 오른쪽 빗금
   function whoHtml() { return esc(data.user).replace(/@.*$/, '<span class="at">$&</span>'); }
@@ -904,6 +918,7 @@
     $("mCnt").textContent = "";
     $("mT").textContent = w.cap || "";
     var body = w.body && w.body.trim() ? w.body : w.sum, kw = kwHtml(w), subs = (w.subs || []).filter(function (x) { return x && (x.body || x.img); });
+    $("mTk").innerHTML = kw;
     var tl = 0 && subs.length ? '<section class="cTl"><p class="cLb">타임라인</p><ol>' + subs.map(function (x, k) {
       var L = String(x.body || "").replace(/\r/g, "").trim().split("\n"), d = (L.shift() || "").trim(), t = L.join("\n").trim(), id = "tp" + k;
       return '<li class="ti">' + (d ? '<b class="td">' + esc(d) + "</b>" : "") + (t ? '<p class="tx">' + para(t) + "</p>" : "") +
@@ -911,8 +926,8 @@
           '<div class="dtP" id="' + id + '"><div class="dtI"><figure class="dtImg"><img alt="" loading="lazy" src="' + esc(x.img) + '">' + ZM + "</figure></div></div>" : "") + "</li>";
     }).join("") + "</ol></section>" : "";
     var h = '<header class="cH">' + (w.img ? '<figure class="mImg cTh" id="mImg"><img alt="" src="' + esc(w.img) + '">' + ZM + "</figure>" : "") +
-      '<div class="cHt"><h2 class="cTt chunky">' + titleHtml(w.title) + "</h2>" + (w.cap ? '<p class="cCp">' + esc(w.cap) + "</p>" : "") + '<p class="cSt">' + esc(stepOf(w, i)) + "</p>" + (kw ? '<div class="mKw cKw">' + kw + "</div>" : "") + "</div></header>" +
-      (body || subs.length ? '<section class="cBox"><p class="cLb">주요 업무</p><div class="mLs">' + bodyHtml(body || "", subs) + "</div></section>" : "") +
+      '<div class="cHt"><h2 class="cTt chunky">' + titleHtml(w.title) + "</h2>" + (w.cap ? '<p class="cCp">' + esc(w.cap) + "</p>" : "") + '<p class="cSt">' + esc(stepOf(w, i)) + "</p>" + "</div></header>" +
+      (body || subs.length ? '<section class="cBox"><div class="mLs">' + bodyHtml(body || "", subs) + "</div></section>" : "") +
       (!body && !subs.length ? '<p class="cNone">아직 설명이 없어요</p>' : "") +
       "";
     $("mFt").innerHTML = data.user ? '<p class="cFor"><span>for</span> ' + whoHtml() + "</p>" : "";
@@ -962,14 +977,14 @@
   var ZM = '<span class="zm" aria-hidden="true"><svg class="a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg><svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10h-6V4M4 14h6v6M14 10l6-6M10 14l-6 6"/></svg></span>';
   function tree() {                                                          // 주요 업무 왼쪽 줄기 + 줄마다 둥근 갈래
     var L = $("mIn").querySelector(".cBox .mLs"); if (!L) return;
-    var g = L.querySelector(".tree"), o = L.getBoundingClientRect(), z = o.width / (L.offsetWidth || 1) || 1, d = "", last = -1, R = 8, X = 6;
+    var g = L.querySelector(".tree"), o = L.getBoundingClientRect(), z = o.width / (L.offsetWidth || 1) || 1, d = "", last = -1, first = -1e9, R = 9, X = 6;
     Array.prototype.forEach.call(L.children, function (e) {
       var t = e.classList.contains("xl") ? e.querySelector(".xb") : e; if (!t.classList || !t.classList.contains("li") || t.classList.contains("h")) return;
-      var b = t.getBoundingClientRect(), y = (b.top - o.top) / z + parseFloat(getComputedStyle(t).paddingTop) + 12.5, x = (b.left - o.left) / z + (t.classList.contains("xb") ? 9 : -1);
-      d += "M" + X + " " + (y - R) + "Q" + X + " " + y + " " + (X + R) + " " + y + "H" + x; last = y;
+      var b = t.getBoundingClientRect(), y = (b.top - o.top) / z + parseFloat(getComputedStyle(t).paddingTop) + 12.5, x = (b.left - o.left) / z + (t.classList.contains("xb") ? 9 : -1) - 6;
+      if (first < -9e8) first = y; d += "M" + X + " " + (y - R) + "Q" + X + " " + y + " " + (X + R) + " " + y + "H" + x; last = y;
     });
     if (last < 0) { if (g) g.remove(); return; }
-    d = "M" + X + " -8V" + (last - R) + d;
+    d = "M" + X + " " + (first - 16) + "V" + (last - R) + d;
     if (!g) { g = document.createElementNS("http://www.w3.org/2000/svg", "svg"); g.setAttribute("class", "tree"); g.setAttribute("aria-hidden", "true"); g.innerHTML = "<path/>"; L.insertBefore(g, L.firstChild); }
     g.setAttribute("width", L.offsetWidth); g.setAttribute("height", L.offsetHeight); g.firstChild.setAttribute("d", d);
   }
