@@ -45,7 +45,7 @@
     --font-exo: 'Exo 2', 'S-CoreDream', sans-serif;
     --font-title: 'BrightSungmoSmileLasik', 'S-CoreDream', sans-serif;
     --font-body: 'Exo Num', 'S-CoreDream', 'Apple SD Gothic Neo', sans-serif;
-    --bg: #3b1a3a; --hot: #ff6fa8; --sub: #e2b9d3;
+    --bg: #1c0b1b; --hot: #ff6fa8; --sub: #e2b9d3;
     --bandSh: rgba(251, 226, 241, .32);   /* 띠 아래 옅은 흰 분홍 그림자 (소식 사이트와 같음) */
     /* 로드맵 치수: 카드 폭 · 카드 위 날짜 칸 · 카드 아래 ~ 선 사이 기둥 길이 */
     --cw: clamp(221px, calc((100vw - 108px) * .87), 296px); --lh: 32px; --pad: 16px;   /* 휴대폰: 첫 카드가 화면에 통째로 보이게 (예전의 87%) */
@@ -55,7 +55,7 @@
   html { background: var(--bg); color-scheme: dark; overflow-x: hidden; }
   html.lock { overflow: hidden; }
   body { margin: 0; font-family: var(--font-body); color: #fff; font-size: 16px; -webkit-text-size-adjust: 100%; overflow-x: hidden;
-    background: radial-gradient(80% 60% at 50% 52%, rgba(201, 85, 143, .16), transparent 70%), var(--bg); }
+    background: radial-gradient(80% 60% at 50% 40%, rgba(201, 85, 143, .09), transparent 70%), var(--bg); }
   button { font-family: inherit; cursor: pointer; color: inherit; }
   [hidden] { display: none !important; }
   .chunky { font-family: var(--font-title); font-weight: 400; color: #fff; -webkit-text-stroke: 1.4px #3a0f33; paint-order: stroke fill; text-shadow: 0 3px 0 rgba(50, 10, 42, .75); letter-spacing: .5px; }
@@ -63,7 +63,7 @@
   /* 공연장 조명 (WebGL): 카드 뒤에 깔리는 배경 한 장 · 못 쓰는 기기에선 저절로 빠지고 원래 바탕색만 보임 */
   #stage { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.2s; }
   #stage.on { opacity: 1; }
-  main { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100vh; height: 100dvh; min-height: 560px; }
+  main { position: relative; z-index: 1; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
 
   /* ---------- 맨 위 띠 (소식 사이트와 같은 그림 · 로고 · 시계 자리만 비움) ---------- */
   .bandWrap { flex: none; width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 12px; }
@@ -129,8 +129,8 @@
   .who[hidden] { display: inline-flex !important; visibility: hidden; }   /* 불러오기 전에도 자리는 잡아 둠 (카드가 밀리지 않게) */
 
   /* ---------- 가운데: 좌우로 넘기는 로드맵 ---------- */
-  .roadW { position: relative; flex: 1 1 auto; min-height: 0; display: flex; }
-  .road { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .roadW { position: relative; flex: 1 0 auto; display: flex; }
+  .road { position: relative; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
   .road::-webkit-scrollbar { display: none; }
   @media (pointer: coarse) { .road { scroll-snap-type: x mandatory; } .stp { scroll-snap-align: center; scroll-snap-stop: always; } }   /* 손가락으로 밀면 한 장씩 화면 가운데에 멈춤 */
   .road.drag { cursor: grabbing; user-select: none; }
@@ -266,6 +266,50 @@
 
   /* ---------- 불러오는 중 · 빈 목록 · 막힘 ---------- */
   .chr { display: block; margin: 0 auto 10px; height: auto; -webkit-user-drag: none; user-select: none; }
+  /* ---------- 세로 타임라인 목록: [날짜 | 점 · 세로선 | 카드] · 모든 줄 같은 크기 ---------- */
+  .tl { --dc: 150px; position: relative; width: 100%; max-width: 760px; margin: 0 auto; padding: 34px 28px 40px; list-style: none; }
+  .tl::before { content: ''; position: absolute; left: calc(28px + var(--dc) + 17px); top: 48px; bottom: 56px; width: 2px; border-radius: 1px; background: linear-gradient(rgba(255, 158, 200, .32), rgba(255, 158, 200, .08)); }   /* 세로선 */
+  .tlH { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 22px; padding-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+  .tlH b { font: 400 15px/1 'Bungee', var(--font-body); letter-spacing: .06em; color: #fff; }
+  .tlH span { font: 400 10.5px/1 'Bungee', var(--font-body); letter-spacing: .14em; color: rgba(226, 185, 211, .6); }
+  .row { --c: #d9558f; --c2: #8a2f5c; --c3: #f3a9c9; position: relative; display: grid; grid-template-columns: var(--dc) 36px minmax(0, 1fr); align-items: center; animation: rowIn .6s calc(.12s + var(--i, 0) * .09s) cubic-bezier(.2, .8, .2, 1) both; }
+  .row + .row { margin-top: 18px; }
+  @keyframes rowIn { from { opacity: 0; transform: translateY(14px); } }
+  .tl.calm .row { animation: none; }
+  .rd { text-align: right; padding-right: 6px; font: 400 11.5px/1.35 'Bungee', var(--font-body); letter-spacing: .03em; color: var(--c3); word-break: keep-all; }   /* STEP */
+  .rp { justify-self: center; position: relative; z-index: 1; width: 14px; height: 14px; border-radius: 50%; background: var(--c3); box-shadow: 0 0 0 4px var(--bg), 0 0 12px color-mix(in srgb, var(--c3) 60%, transparent); }
+  .row:first-child .rp::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--c3); animation: rpPing 2.2s ease-out infinite; }   /* 맨 위(최근) 점만 은은하게 퍼짐 */
+  @keyframes rpPing { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
+  /* 카드 (시안 5): 위 그림 띠 · 아래 제목 | 영문 이름 · 키워드 */
+  .rc { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 16px; overflow: hidden; text-align: left; color: #fff; font: inherit; cursor: pointer;
+    background: color-mix(in srgb, var(--c) 16%, #1b0c1d); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c3) 30%, transparent), 0 10px 26px rgba(6, 1, 6, .35); transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s; }
+  .rc:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c3) 75%, transparent), 0 16px 34px rgba(6, 1, 6, .45), 0 0 22px color-mix(in srgb, var(--c) 22%, transparent); }
+  .rc:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .rcI { position: relative; display: block; aspect-ratio: 4 / 1; overflow: hidden; background: radial-gradient(120% 120% at 30% 20%, var(--c), var(--c2)); }
+  .rcI .nop { position: absolute; left: 50%; top: 50%; width: 22%; transform: translate(-50%, -50%); opacity: .5; }
+  .rcI .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; opacity: 0; transition: opacity .4s, transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .rcI .ph.on { opacity: 1; } .rc:hover .rcI .ph { transform: scale(1.04); }
+  .rcI::after { content: ''; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, rgba(20, 6, 20, .35)); }
+  .rcB { display: block; padding: 13px 16px 14px; }
+  .rcT { display: flex; align-items: baseline; gap: 10px; }
+  .rcT .t { flex: 1; min-width: 0; font: 400 21px/1.25 var(--font-title); word-break: keep-all; overflow-wrap: anywhere; }
+  .rcT .cp { flex: none; font: 400 10px/1 'Bungee', var(--font-body); letter-spacing: .1em; color: var(--c3); white-space: nowrap; }
+  .rcK { display: block; margin-top: 7px; font-size: 13px; line-height: 1.5; color: rgba(240, 210, 228, .78); }
+  .rcK i { font-style: normal; margin: 0 6px; opacity: .45; }
+  .rcG { position: absolute; right: 14px; bottom: 14px; width: 22px; height: 22px; opacity: .45; transition: opacity .2s, transform .25s; }   /* 열기 표시 (오른쪽 아래 ↗) */
+  .rc:hover .rcG { opacity: 1; transform: translate(2px, -2px); }
+  .tl.sk .rc { pointer-events: none; } .tl.sk .rcI, .tl.sk .rcT .t, .tl.sk .rcK, .tl.sk .rd span { background: linear-gradient(90deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .11), rgba(255, 255, 255, .05)) 0 0 / 200% 100%; animation: skSh 1.4s linear infinite; color: transparent; border-radius: 6px; }
+  .tl.sk .rcI { border-radius: 0; } .tl.sk .rd span { display: inline-block; width: 92px; }
+  @keyframes skSh { to { background-position: -200% 0; } }
+  @media (max-width: 759px) {   /* 휴대폰: [점 · 선 | 날짜 + 카드] */
+    .tl { --dc: 0px; padding: 22px 16px 30px; }
+    .tl::before { left: 26px; top: 44px; }
+    .row { grid-template-columns: 22px minmax(0, 1fr); column-gap: 12px; row-gap: 7px; align-items: start; }
+    .rd { grid-column: 2; grid-row: 1; text-align: left; padding: 0; font-size: 10.5px; }
+    .rp { grid-column: 1; grid-row: 1; margin-top: 1px; width: 12px; height: 12px; }
+    .rc { grid-column: 2; grid-row: 2; }
+    .rcI { aspect-ratio: 2.6 / 1; } .rcT .t { font-size: 18px; } .rcK { font-size: 12px; }
+  }
   .empty { margin: auto; text-align: center; color: var(--sub); font: 600 15px var(--font-body); padding: 0 24px; }
   .empty .chr { width: 64px; }
   @keyframes chrBob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
@@ -339,6 +383,42 @@
   .mMore button:hover { background: rgba(255, 255, 255, .18); color: #fff; }
   .mMore svg { width: 18px; height: 18px; }
   @keyframes moreBob { 50% { transform: translateY(3px); } }
+  /* ---------- 창 (C): 머리 [작은 그림 | 제목 · 영문 이름 · 날짜] → 주요 업무 상자 → 타임라인 → 키워드 | for @이름 ---------- */
+  .mTop .cnt { font-family: 'Bungee', var(--font-body); }
+  .mTop .no { font: 600 13px/1.3 'Exo 2', var(--font-body); letter-spacing: .06em; color: rgba(255, 230, 242, .8); }
+  .mIn { display: block; }
+  .cH { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 16px; align-items: center; }
+  .cH.big { grid-template-columns: 1fr; }
+  .cH:not(:has(.cTh)) { grid-template-columns: 1fr; }
+  .cTh { margin: 0; border-radius: 12px; }
+  .cTh img { aspect-ratio: 4 / 3 !important; }
+  .cH.big .cTh img { aspect-ratio: auto !important; }
+  .cTt { margin: 0; font: 400 26px/1.2 var(--font-title); word-break: keep-all; overflow-wrap: anywhere; }
+  .cCp { margin: 6px 0 0; font: 700 13px/1.3 'Exo 2', var(--font-body); letter-spacing: .04em; color: var(--c3); }
+  .cSt { margin: 4px 0 0; font: 600 13px/1.3 var(--font-body); color: rgba(255, 236, 245, .72); }
+  .cLb { margin: 0 0 10px; font: 600 11px/1 var(--font-body); letter-spacing: .18em; color: rgba(255, 214, 233, .6); }
+  .cBox { margin-top: 18px; padding: 15px 16px 14px; border-radius: 14px; background: color-mix(in srgb, var(--c) 18%, rgba(255, 255, 255, .03)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+  .cBox .li + .li { margin-top: 6px; }
+  .cTl { margin-top: 20px; padding: 0 2px; }
+  .cTl ol { position: relative; margin: 0; padding: 0 0 0 26px; list-style: none; }
+  .cTl ol::before { content: ''; position: absolute; left: 6px; top: 8px; bottom: 10px; width: 2px; border-radius: 1px; background: color-mix(in srgb, var(--c3) 45%, transparent); }
+  .ti { position: relative; padding-bottom: 16px; }
+  .ti:last-child { padding-bottom: 2px; }
+  .ti::before { content: ''; position: absolute; left: -26px; top: 3px; width: 10px; height: 10px; border-radius: 50%; background: var(--c3); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 30%, #2a0d28); }
+  .ti:first-child::before, .ti:last-child::before { background: #2a0d28; box-shadow: inset 0 0 0 2.5px var(--c3), 0 0 0 3px color-mix(in srgb, var(--c) 30%, #2a0d28); }   /* 처음 · 끝은 빈 고리 */
+  .td { display: block; font: 700 14px/1.3 'Exo 2', var(--font-body); color: var(--c3); }
+  .tx { margin: 3px 0 0; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; color: rgba(255, 244, 249, .92); }
+  .tph { margin-top: 7px; display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px 0 8px; border: 0; border-radius: 13px; background: rgba(255, 255, 255, .07); color: #ffd6e8; font: 600 12px/1 var(--font-body); cursor: pointer; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c3) 35%, transparent); transition: background .2s, color .2s; }
+  .tph svg { width: 15px; height: 15px; }
+  .tph:hover { background: rgba(255, 255, 255, .13); }
+  .ti.on .tph { background: var(--c3); color: #2b0a26; box-shadow: none; }
+  .ti .dtI { padding: 0; } .ti.on .dtP { grid-template-rows: 1fr; } .ti.on .dtI { opacity: 1; transform: none; padding: 10px 0 2px; transition-delay: .06s; }
+  .cNone { margin: 22px 0 0; color: var(--sub); }
+  .cFt { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; padding: 14px 0 calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255, 255, 255, .08); }
+  .cFt .mKw { flex-wrap: wrap; }
+  .cFor { flex: none; margin: 0; font: 600 12px/1 'Exo 2', var(--font-body); color: rgba(255, 214, 233, .7); }
+  .cFor .at { font-family: 'S-CoreDream', sans-serif; color: #ff9ec8; }
+  @media (max-width: 519px) { .cH { grid-template-columns: 1fr; gap: 12px; } .cTh img { aspect-ratio: 2.3 / 1 !important; } .cTt { font-size: 22px; } .cFt { flex-wrap: wrap; } }
   .mdl button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   .mIn { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: auto; overscroll-behavior: contain; padding: 16px 16px 0; scrollbar-width: none; }
   .mIn::-webkit-scrollbar { display: none; }   /* 스크롤 바는 숨기고, 아래에 더 있으면 .mMore 로 알려 줌 */
@@ -362,13 +442,13 @@
   @media (max-width: 519px) { .mRole + .mKw { padding-left: 0; } .mRole + .mKw::before { display: none; } }
   .mKw .kw { background: rgba(255, 158, 200, .14); box-shadow: inset 0 0 0 1px rgba(255, 158, 200, .28); color: #ffd0e6; }
   /* 설명: 따로 뜬 상자가 아니라 창 아래쪽 면 전체 (양옆 · 바닥까지 이어져 빈 여백이 남지 않음) */
-  .mBody { flex: 1 0 auto; margin: 15px -16px 0; padding: 18px 20px calc(20px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; background: rgba(30, 6, 26, .35); box-shadow: inset 0 1px 0 rgba(255, 158, 200, .16);
+  .mBody, .cBox { flex: 1 0 auto; margin: 15px -16px 0; padding: 18px 20px calc(20px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; background: rgba(30, 6, 26, .35); box-shadow: inset 0 1px 0 rgba(255, 158, 200, .16);
     font: 500 15px/1.7 var(--font-body); color: #ffeaf5; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
   /* 줄마다 앞에 작은 빗금 (로드맵 끝 · 맨 위 띠와 같은 모양) · 줄이 넘쳐 내려가도 글자끼리 줄 맞춤 · <부제> 줄은 표시 없음 */
-  .mBody .li { position: relative; display: block; padding-left: 17px; }
-  .mBody .li + .li { margin-top: 5px; }
-  .mBody .li::before { content: ''; position: absolute; left: 2px; top: calc(.85em - 7px); width: 4px; height: 12px; border-radius: 1px; background: var(--c3); transform: skewX(-22deg); }
-  .mBody .li.h { padding-left: 0; } .mBody .li.h::before { display: none; }
+  .mBody .li, .cBox .li { position: relative; display: block; padding-left: 17px; }
+  .mBody .li + .li, .cBox .li + .li { margin-top: 5px; }
+  .mBody .li::before, .cBox .li::before { content: ''; position: absolute; left: 2px; top: calc(.85em - 7px); width: 4px; height: 12px; border-radius: 1px; background: var(--c3); transform: skewX(-22deg); }
+  .mBody .li.h, .cBox .li.h { padding-left: 0; } .mBody .li.h::before, .cBox .li.h::before { display: none; }
   .mLs:empty { display: none; }
   /* 맨 아래 워터마크: PREPARED FOR @이름 */
   .mWm { margin-top: auto; padding-top: 24px; display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; font: 600 11px/1.3 var(--font-exo); letter-spacing: .2em; color: #ffc3dc; opacity: .34; user-select: none; -webkit-user-select: none; }
@@ -378,8 +458,8 @@
   /* ---------- 펼치는 줄: 세부 내용이 있는 본문 줄은 누를 수 있고 (⌄) · 누르면 바로 아래로 그림 틀 + 글이 열림 ---------- */
   .xl { position: relative; margin: 2px -10px 0; border-radius: 10px; transition: background .25s, box-shadow .25s; }
   .xl + .li, .li + .xl, .xl + .xl { margin-top: 5px; }
-  .mBody .xb { width: 100%; display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 27px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: inherit; }
-  .mBody .xb::before { left: 12px; top: calc(6px + .85em - 7px); }
+  .mBody .xb, .cBox .xb { width: 100%; display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 27px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: inherit; }
+  .mBody .xb::before, .cBox .xb::before { left: 12px; top: calc(6px + .85em - 7px); }
   .xt { flex: 1; min-width: 0; }
   .xb { transition: background .2s, box-shadow .2s; }
   .xb:hover { background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c3) 30%, transparent); }   /* 마우스: 상자 색만 살짝 */
@@ -404,9 +484,9 @@
   .dtImg::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .22); pointer-events: none; }   /* 바깥 카드 · 창 이미지와 같은 틀 */
   .dtImg img { display: block; width: 100%; }
   .dtL { margin: 0; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; font-size: .94em; color: rgba(255, 240, 247, .9); }
-  .mBody .gp { display: block; height: 8px; }
+  .mBody .gp, .cBox .gp { display: block; height: 8px; }
   .mBody.none { color: rgba(255, 234, 245, .45); text-align: center; }
-  .mBody a { color: #ffd0e6; font-weight: 700; word-break: break-all; }
+  .mBody a, .cBox a { color: #ffd0e6; font-weight: 700; word-break: break-all; }
   mark.hl { font: inherit; color: inherit; padding: 0 0 2px; margin: 0; border-radius: 0; text-shadow: none; background: linear-gradient(#ff9ec4, #ff9ec4) 0 calc(100% - 1px) / 100% 1.5px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   mark.hl > span { color: #ffc96b; -webkit-text-fill-color: transparent; background: linear-gradient(90deg, #ffd36b, #ff9ec4 50%, #ffd36b) 0 0 / 5em 100% repeat-x; -webkit-background-clip: text; background-clip: text; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   strong.em { font-weight: 600; color: #ffe08f; padding-bottom: 2px; background: linear-gradient(rgba(255, 224, 143, .75), rgba(255, 224, 143, .75)) 0 100% / 100% 1.5px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }   /* <강조>내용> : 부드러운 노랑 + 밑줄 */
@@ -415,7 +495,7 @@
   .num { display: inline-flex; align-items: center; justify-content: center; min-width: 1.45em; height: 1.45em; padding: .09em .22em 0; margin: 0 .12em; border-radius: .38em; vertical-align: .14em;
     background: linear-gradient(180deg, #ec6ba5, #cc3a7c); color: #fff; font: 800 .8em/1 var(--font-body); letter-spacing: 0; box-shadow: 0 1.5px 0 #861c4f; }
   /* ---------- PC(마우스): 화면 크기에 맞춰 크게 (소식 사이트와 같은 배율 1.15 ~ 1.6배) ---------- */
-  html.pc main { zoom: var(--pcz, 1.15); height: calc(100vh / var(--pcz, 1.15)); height: calc(100dvh / var(--pcz, 1.15)); min-height: calc(560px / var(--pcz, 1.15)); }
+  html.pc main { zoom: var(--pcz, 1.15); min-height: calc(100vh / var(--pcz, 1.15)); min-height: calc(100dvh / var(--pcz, 1.15)); }
   @media (min-width: 900px) { html.pc .mbg { padding-right: clamp(60px, 19vw, 430px); } html.pc .mdl { width: 420px; } }   /* PC 창: 고정 폭 · 오른쪽에서 안쪽으로 */
   html.pc .mdl { --mz: var(--pcs, 1.2); zoom: var(--pcs, 1.2); max-width: calc((100vw - 120px) / var(--pcs, 1.2)); height: min(664px, calc((100vh - 20px) / var(--pcs, 1.2))); height: min(664px, calc((100dvh - 20px) / var(--pcs, 1.2))); }
   html.pc #gate > * { zoom: var(--pcz, 1.15); }
@@ -646,15 +726,13 @@
   }
   function kwHtml(w) { var k = kwOf(w); return k.length ? k.map(function (t) { return '<span class="kw">' + esc(t) + "</span>"; }).join("") : ""; }
   function capHtml(t) { return t ? '<span class="cap"><i></i><span>' + esc(t) + "</span></span>" : ""; }
+  var ICON_OUT = '<svg class="rcG" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg>';
   function cardHtml(w, i) {
-    var kw = kwHtml(w);
-    return '<div class="stp" style="' + colorsOf(w, i) + ";--i:" + i + '"><div class="sl"><span>' + esc(stepOf(w, i)) + "</span></div>" +
-      '<button type="button" class="wk" data-id="' + esc(w.id) + '">' +
-      '<span class="wkImg"><img class="nop" src="img/symbol.svg" alt="">' + (w.img ? '<img class="ph" alt="" decoding="async" src="' + esc(w.img) + '">' : "") + capHtml(w.cap) + "</span>" +
-      '<span class="perf" aria-hidden="true"><i></i><i></i></span>' +
-      '<span class="wkTx"><span class="t chunky">' + titleHtml(w.title) + "</span>" + (kw ? '<span class="kws">' + kw + "</span>" : "") +
-      '<span class="go" aria-hidden="true">' + ICON_GO + "</span></span></button>" +
-      '<span class="pin" aria-hidden="true"><i><b></b><b></b></i><em></em></span></div>';
+    var k = kwOf(w);
+    return '<li class="row" style="' + colorsOf(w, i) + ";--i:" + i + '"><span class="rd"><span>' + esc(stepOf(w, i)) + '</span></span><i class="rp" aria-hidden="true"></i>' +
+      '<button type="button" class="rc" data-id="' + esc(w.id) + '"><span class="rcI"><img class="nop" src="img/symbol.svg" alt="">' + (w.img ? '<img class="ph" alt="" decoding="async" src="' + esc(w.img) + '">' : "") + "</span>" +
+      '<span class="rcB"><span class="rcT"><span class="t chunky">' + titleHtml(w.title) + "</span>" + (w.cap ? '<span class="cp">' + esc(w.cap) + "</span>" : "") + "</span>" +
+      (k.length ? '<span class="rcK">' + k.map(esc).join("<i>·</i>") + "</span>" : "") + "</span>" + ICON_OUT + "</button></li>";
   }
   var LINE = '<div class="lw" aria-hidden="true"><i class="lx"><i class="dl"><i class="ck"><i class="cm"></i></i></i><i class="df"><i class="cm"></i></i></i><i class="ln"></i><i class="cw"><i class="cm"></i></i></div><i class="le" aria-hidden="true"><em></em></i>';   // 왼쪽 흐르는 점선 · 선 · 흰 빛 · 오른쪽 빗금
   function whoHtml() { return esc(data.user).replace(/@.*$/, '<span class="at">$&</span>'); }
@@ -672,27 +750,24 @@
     var again = !!drawn; drawn = sig; if (!again) setTimeout(whoShow, 0);
     $("whoN").innerHTML = whoHtml(); $("who").hidden = !data.user;   // KEYS 의 USER(COMPANY) 칸 · 비우면 이름표 없음
     if (!ws.length) { road.innerHTML = '<div class="empty"><img class="chr" src="img/face.webp" alt="">아직 올라온 작업이 없어요</div>'; watchShut(); return; }
-    var keep = road.scrollLeft, h = '<div class="trk' + (again ? " calm" : "") + '" id="trk">' + LINE;
-    ws.forEach(function (w, i) { h += '<i class="gap' + (i === 0 ? " first" : "") + '"></i>' + cardHtml(w, i); });
-    h += '<i class="gap last"></i></div>';
-    road.innerHTML = h; road.scrollLeft = keep;
-    Array.prototype.forEach.call(road.querySelectorAll(".wkImg img.ph"), function (im) {
+    var h = '<ol class="tl' + (again ? " calm" : "") + '" id="tl">';
+    ws.forEach(function (w, i) { h += cardHtml(w, i); });
+    road.innerHTML = h + "</ol>";
+    Array.prototype.forEach.call(road.querySelectorAll(".rcI img.ph"), function (im) {
       function ok() { im.classList.add("on"); }
       function no() { im.remove(); }
       if (im.complete) { if (im.naturalWidth) ok(); else no(); } else { im.onload = ok; im.onerror = no; }
     });
-    watchShut(); beam();
-    clearTimeout(calmT); calmT = setTimeout(function () { var t = $("trk"); if (t) t.classList.add("calm"); }, 2200);   // 처음 나타나는 효과는 한 번만
+    watchShut();
+    clearTimeout(calmT); calmT = setTimeout(function () { var t = $("tl"); if (t) t.classList.add("calm"); }, 2200);   // 처음 나타나는 효과는 한 번만
     if (cur != null) { var w = find(cur); if (w) fillModal(w); else closeModal(); }
   }
 
   // ---------- 스켈레톤: 처음 불러오는 동안 · 진짜 카드와 같은 cardHtml 로 빈 카드 3장 (카드 디자인을 바꾸면 저절로 따라감) ----------
   function skeleton() {
-    var blank = { title: "\u00a0", kw: ["\u00a0"], step: "\u00a0", color: "#7a4673" };
-    var h = '<div class="trk sk" aria-hidden="true" inert>' + LINE;
-    for (var i = 0; i < 3; i++) h += '<i class="gap' + (i === 0 ? " first" : "") + '"></i>' + cardHtml(blank, i);
-    h += '<i class="gap last"></i></div>';
-    $("road").innerHTML = h; tail();
+    var blank = { title: "\u00a0", kw: ["\u00a0"], step: "\u00a0", color: "#7a4673" }, h = '<ol class="tl sk" aria-hidden="true" inert>';
+    for (var i = 0; i < 3; i++) h += cardHtml(blank, i);
+    $("road").innerHTML = h + "</ol>";
   }
 
   // ---------- 흰 빛: 선 왼쪽 끝 → 오른쪽 끝을 일정한 빠르기로 달리고, 정거장 점마다 빛이 닿는 순간 반짝 ----------
@@ -767,7 +842,7 @@
   (function () {
     var sx = 0, sl = 0, on = false, moved = false;
     var vx = 0, lx = 0, lt = 0;
-    road.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse" || e.button !== 0) return; on = true; moved = false; sx = lx = e.clientX; lt = e.timeStamp; vx = 0; sl = road.scrollLeft; goal = null; clearTimeout(settle.t); settle.from = sl; });
+    road.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse" || e.button !== 0 || !$("trk")) return; on = true; moved = false; sx = lx = e.clientX; lt = e.timeStamp; vx = 0; sl = road.scrollLeft; goal = null; clearTimeout(settle.t); settle.from = sl; });
     window.addEventListener("pointermove", function (e) {
       if (!on) return;
       var dx = e.clientX - sx;
@@ -786,7 +861,7 @@
     road.addEventListener("click", function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
   })();
   road.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest(".wk");
+    var b = e.target.closest && e.target.closest(".rc");
     if (b) openModal(Number(b.getAttribute("data-id")));
   });
 
@@ -797,18 +872,25 @@
   function fillModal(w) {
     var ws = list(), i = ws.indexOf(w);
     $("mdl").setAttribute("style", colorsOf(w, i));
-    $("mT").innerHTML = titleHtml(w.title);
-    $("mCnt").textContent = stepOf(w, i);
+    $("mCnt").textContent = two(i + 1) + " / " + two(ws.length);
+    $("mT").textContent = w.cap || "";
     var body = w.body && w.body.trim() ? w.body : w.sum, kw = kwHtml(w), subs = (w.subs || []).filter(function (x) { return x && (x.body || x.img); });
-    var h = '<div class="mHd">' + (w.img ? '<figure class="mImg" id="mImg"><img class="bl" alt="" aria-hidden="true" src="' + esc(w.img) + '"><img alt="" src="' + esc(w.img) + '">' + ZM + "</figure>" : "") +
-      '<div class="mHt">' + (w.cap ? '<p class="mRole">' + esc(w.cap) + "</p>" : "") + (kw ? '<div class="mKw">' + kw + "</div>" : "") + "</div></div>" +
-      (body || subs.length ? '<div class="mBody"><div class="mLs">' + bodyHtml(body, subs) + "</div>" : '<div class="mBody none"><div class="mLs">아직 설명이 없어요</div>') +
-      (data.user ? '<div class="mWm" aria-hidden="true"><span>PREPARED FOR</span><b>' + whoHtml() + "</b></div>" : "") + "</div>";
+    var tl = subs.length ? '<section class="cTl"><p class="cLb">타임라인</p><ol>' + subs.map(function (x, k) {
+      var L = String(x.body || "").replace(/\r/g, "").trim().split("\n"), d = (L.shift() || "").trim(), t = L.join("\n").trim(), id = "tp" + k;
+      return '<li class="ti">' + (d ? '<b class="td">' + esc(d) + "</b>" : "") + (t ? '<p class="tx">' + para(t) + "</p>" : "") +
+        (x.img ? '<button type="button" class="tph" aria-expanded="false" aria-controls="' + id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m20.5 16-5-5-8 8"/></svg>사진</button>' +
+          '<div class="dtP" id="' + id + '"><div class="dtI"><figure class="dtImg"><img alt="" loading="lazy" src="' + esc(x.img) + '">' + ZM + "</figure></div></div>" : "") + "</li>";
+    }).join("") + "</ol></section>" : "";
+    var h = '<header class="cH">' + (w.img ? '<figure class="mImg cTh" id="mImg"><img alt="" src="' + esc(w.img) + '">' + ZM + "</figure>" : "") +
+      '<div class="cHt"><h2 class="cTt chunky">' + titleHtml(w.title) + "</h2>" + (w.cap ? '<p class="cCp">' + esc(w.cap) + "</p>" : "") + '<p class="cSt">' + esc(stepOf(w, i)) + "</p></div></header>" +
+      (body ? '<section class="cBox"><p class="cLb">주요 업무</p><div class="mLs">' + lines(body) + "</div></section>" : "") + tl +
+      (!body && !tl ? '<p class="cNone">아직 설명이 없어요</p>' : "") +
+      '<footer class="cFt">' + (kw ? '<div class="mKw">' + kw + "</div>" : "<i></i>") + (data.user ? '<p class="cFor"><span>for</span> ' + whoHtml() + "</p>" : "") + "</footer>";
     $("mIn").innerHTML = h; $("mIn").scrollTop = 0;
     Array.prototype.forEach.call($("mIn").querySelectorAll(".dtImg img"), function (im) { im.onerror = function () { im.parentNode.remove(); moreChk(); }; });
     Array.prototype.forEach.call($("mIn").querySelectorAll("img"), function (im) { if (!im.complete) im.addEventListener("load", moreChk); });
     requestAnimationFrame(moreChk);
-    var mi = $("mImg"); if (mi) { mi.querySelector("img:not(.bl)").onerror = function () { mi.remove(); }; }
+    var mi = $("mImg"); if (mi) { mi.querySelector("img").onerror = function () { mi.remove(); }; }
     fitTitle(); $("mPrev").disabled = i <= 0; $("mNext").disabled = i < 0 || i >= ws.length - 1;
   }
   // 세부 내용 (시트 NO 1a · 1b …): 1a = 본문 첫 줄 · 1b = 둘째 줄 … 그 줄을 누르면 바로 아래로 펼쳐짐
@@ -888,10 +970,10 @@
   });
   $("mIn").addEventListener("click", function (e) {                       // 그림 누르면 전체 보기 ↔ 띠
     var f = e.target.closest(".mImg, .dtImg"); if (!f) return;
-    f.classList.toggle("big"); for (var t = 50; t <= 300; t += 50) setTimeout(moreChk, t);
+    f.classList.toggle("big"); var hd = f.closest(".cH"); if (hd) hd.classList.toggle("big", f.classList.contains("big")); for (var t = 50; t <= 300; t += 50) setTimeout(moreChk, t);
   });
   $("mIn").addEventListener("click", function (e) {                       // 세부 메뉴 펼치기 · 접기
-    var b = e.target.closest(".xb"); if (!b) return;
+    var b = e.target.closest(".xb, .tph"); if (!b) return;
     var d = b.parentNode, on = !d.classList.contains("on");
     d.classList.toggle("on", on); b.setAttribute("aria-expanded", on ? "true" : "false");
     for (var t = 60; t <= 420; t += 60) setTimeout(moreChk, t);             // 펼치고 접는 동안 아래 표시를 맞춤
@@ -907,8 +989,6 @@
   document.addEventListener("keydown", function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey || $("main").hidden) return;    // Alt+← (뒤로 가기) 같은 브라우저 단축키는 그대로
     if (cur == null) {
-      if (e.key === "ArrowRight") { e.preventDefault(); stepTo(1); }
-      else if (e.key === "ArrowLeft") { e.preventDefault(); stepTo(-1); }
       return;
     }
     if (e.key === "Escape") closeModal();
@@ -934,7 +1014,7 @@
     var sw = document.createElement("i"); sw.className = "mSw"; sw.setAttribute("aria-hidden", "true");
     sw.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5.5 6.5 6.5L9 18.5"/></svg>';
     m.appendChild(sw);
-    function parts() { return $("mIn").querySelectorAll(".mHd, .mLs"); }      // 움직이는 건 이미지 · 제목줄 · 설명 글만 (설명 상자 · 워터마크는 제자리)
+    function parts() { return $("mIn").querySelectorAll(".cH, .cBox, .cTl, .cNone"); }      // 움직이는 건 이미지 · 제목줄 · 설명 글만 (설명 상자 · 워터마크는 제자리)
     function can(x) { var i = list().indexOf(find(cur)) + (x < 0 ? 1 : -1); return i >= 0 && i < list().length; }
     function drag(x) {
       var ok = can(x), k = ok ? 1 : .35, a = Math.abs(x);
@@ -965,7 +1045,7 @@
 <script>
 (function () {
   "use strict";
-  var LIGHT = 1.0, DUST = 110, FPS = 30, SOFT = 5;                           // 조명 세기 · 빛 입자 수 · 1초에 그리는 횟수 · 조명은 1/5 크기로 그려 부드럽게 늘림
+  var LIGHT = .55, DUST = 80, FPS = 30, SOFT = 5;                           // 조명 세기 · 빛 입자 수 · 1초에 그리는 횟수 · 조명은 1/5 크기로 그려 부드럽게 늘림
   var cv = document.getElementById("stage"), gl = null;
   try { gl = cv.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "low-power" }); } catch (e) {}
   if (!gl) return;
@@ -984,7 +1064,7 @@
     "float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}\n" +
     "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}\n" +
     "void main(){vec2 p=vec2(gl_FragCoord.x/uR.y,1.-gl_FragCoord.y/uR.y);\n" +
-    "vec3 c=vec3(.231,.102,.227);\n" +
+    "vec3 c=vec3(.110,.043,.106);\n" +
     "float fog=.55+.6*n(p*3.2+vec2(uT*.05,-uT*.03))*n(p*6.5-vec2(uT*.04,0.))+.25*n(p*1.6-vec2(uT*.02,0.));\n" +
     "c=mix(c*.80,c*1.04,exp(-2.2*pow(abs(p.y-.5),2.)*2.));\n" +
     "c+=tint(rig(p))*fog*.40*uL;\n" +
