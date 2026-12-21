@@ -128,7 +128,7 @@
   html { font-synthesis: none; }   /* 마리오 글꼴 굵게 흉내 안 냄 */
   .atM { font-family: 'SMM2', sans-serif; font-style: normal; font-weight: 400; font-size: 1.22em; line-height: 1; margin-right: .08em; } .atN { font-weight: inherit; }
   .at { display: inline-flex; align-items: baseline; }
-  .who .at { position: relative; top: -2.5px; }   /* PREPARED FOR 와 글자 가운데 높이 맞춤 */   /* @ 만 마리오 */
+  .who .at { position: relative; top: -2.5px; } .who .wn { margin-left: -9px; } .cFor > span { margin-right: 1px; }   /* @ 바로 뒤에 이름 */   /* PREPARED FOR 와 글자 가운데 높이 맞춤 */   /* @ 만 마리오 */
   .who .at { font-size: 13px !important; font-family: 'S-CoreDream', sans-serif !important; } .who .wl { font-family: 'SMM2', var(--font-exo) !important; }   /* PREPARED FOR: 마리오 글꼴 · @이름 13px */
   .who .wl, .who .at { flex: none; font: 600 14px/1 var(--font-exo); letter-spacing: .07em; color: #ff9ec8; white-space: nowrap; }
   .who .wn { min-width: 0; font: 700 15px/1.4 var(--font-exo); color: #fff; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
@@ -426,8 +426,9 @@
   .cTh img { aspect-ratio: 4 / 3 !important; }
   .cH.big .cTh img { aspect-ratio: auto !important; }
   .cTt { margin: 0; font: 400 20px/1.2 var(--font-title); word-break: keep-all; overflow-wrap: anywhere; }
-  .cCp { display: none; margin: 6px 0 0; font: 400 15px/1.3 var(--font-body); letter-spacing: .04em; color: var(--c3); }   /* 제목 밑 직책은 뺌 (제목줄에 있음) */
-  .cSt { margin: 6px 0 0; white-space: pre-line; font: 600 15px/1.35 var(--font-body); color: rgba(255, 236, 245, .72); }
+  .cCp { margin: 7px 0 0; font: 400 16px/1.3 var(--font-body); letter-spacing: .05em; color: color-mix(in srgb, var(--c3) 85%, #fff); }   /* 직책 · 테마 색 */
+  .cKw { margin-top: 12px; flex-wrap: wrap; } .cKw .kw { font-size: 12px; background: color-mix(in srgb, var(--c3) 15%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c3) 38%, transparent); color: color-mix(in srgb, var(--c3) 55%, #fff); }   /* 제목 밑 직책은 뺌 (제목줄에 있음) */
+  .cSt { margin: 4px 0 0; white-space: pre-line; font: 600 15px/1.35 var(--font-body); color: rgba(255, 236, 245, .72); }
   .cLb { margin: 0 0 10px; font: 600 11px/1 var(--font-body); letter-spacing: .18em; color: rgba(255, 214, 233, .6); }
   .cBox { margin-top: 20px; padding: 16px 18px 14px; border-radius: 14px; background: color-mix(in srgb, var(--c) 10%, rgba(12, 2, 11, .45)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
     font: 500 15px/1.7 var(--font-body); color: #ffeaf5; word-break: keep-all; overflow-wrap: anywhere; }
@@ -464,7 +465,7 @@
   .mdl .cBox .xl.on .dtI { padding-bottom: 12px; }
   .mdl .cBox .dtIn { padding: 10px; border-radius: 12px; background: rgba(10, 1, 9, .42); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); }
   .mdl .cBox .dtIn .dtImg { width: min(100%, 290px); margin-bottom: 10px; } .mdl .cBox .dtIn .dtImg.big { width: 100%; } .mdl .cBox .dtIn .dtL { padding: 0 4px 2px; }
-  .mdl .mTop .no { flex: none; }
+  .mdl .mTop .no { flex: none; position: relative; top: 1.7px; }   /* 왼쪽 막대와 글자 가운데 높이 맞춤 */
   .tKw { flex: 1 1 0; min-width: 0; display: flex; gap: 5px; overflow: hidden; -webkit-mask: linear-gradient(90deg, #000 85%, transparent); mask: linear-gradient(90deg, #000 85%, transparent); }   /* 제목줄 태그 · 넘치면 끝이 흐려짐 */
   .tKw .kw { font-size: 12.5px; padding: 3px 8px 2px; }
   @media (max-width: 519px) { .mdl .mTi { flex-wrap: wrap; row-gap: 5px; } .mdl .mTi::before { align-self: stretch; height: auto; } .tKw { flex-basis: 100%; order: 3; margin-left: 13px; } .mdl .mTop { height: 64px; } }
@@ -625,7 +626,7 @@
     </div></div></div>
     <header class="hd">
       <h1 class="bt"><em>JIHANG</em> PORTFOLIO</h1>
-      <div class="who" id="who" hidden><span class="wl">PREPARED FOR</span><span class="wn" id="whoN"></span></div>
+      <div class="who" id="who" hidden><span class="wl">PREPARED FOR @</span><span class="wn" id="whoN"></span></div>
     </header>
     <div class="roadW"><div class="road" id="road"></div></div>
     <footer class="bot">
@@ -801,7 +802,7 @@
       (k.length ? '<span class="rcK">' + k.map(function (x) { return '<span class="kw">' + esc(x) + "</span>"; }).join("") + "</span>" : "") + "</span>" + ICON_OUT + "</button></li>";
   }
   var LINE = '<div class="lw" aria-hidden="true"><i class="lx"><i class="dl"><i class="ck"><i class="cm"></i></i></i><i class="df"><i class="cm"></i></i></i><i class="ln"></i><i class="cw"><i class="cm"></i></i></div><i class="le" aria-hidden="true"><em></em></i>';   // 왼쪽 흐르는 점선 · 선 · 흰 빛 · 오른쪽 빗금
-  function whoHtml() { return '<span class="at"><i class="atM">@</i><b class="atN">' + esc(String(data.user).replace(/^\s*@/, "")) + "</b></span>"; }   // 시트엔 이름만 · @ 는 여기서 붙임
+  function whoHtml() { return '<span class="at">' + esc(String(data.user).replace(/^\s*@/, "")) + "</span>"; }   // 시트엔 이름만 · @ 는 FOR 뒤에 붙어 있음   // 시트엔 이름만 · @ 는 여기서 붙임
   function whoShow() {                                                     // 처음 한 번: 샤라랑 미끄러지며 등장
     var w = $("who"); if (!data.user) return;
     w.classList.add("in");
@@ -954,7 +955,7 @@
     $("mCnt").textContent = "";
     $("mT").textContent = w.cap || "";
     var body = w.body && w.body.trim() ? w.body : w.sum, kw = kwHtml(w), subs = (w.subs || []).filter(function (x) { return x && (x.body || x.img); });
-    $("mTk").innerHTML = kw;
+    $("mTk").innerHTML = "";
     var tl = 0 && subs.length ? '<section class="cTl"><p class="cLb">타임라인</p><ol>' + subs.map(function (x, k) {
       var L = String(x.body || "").replace(/\r/g, "").trim().split("\n"), d = (L.shift() || "").trim(), t = L.join("\n").trim(), id = "tp" + k;
       return '<li class="ti">' + (d ? '<b class="td">' + esc(d) + "</b>" : "") + (t ? '<p class="tx">' + para(t) + "</p>" : "") +
@@ -962,11 +963,11 @@
           '<div class="dtP" id="' + id + '"><div class="dtI"><figure class="dtImg"><img alt="" loading="lazy" src="' + esc(x.img) + '">' + ZM + "</figure></div></div>" : "") + "</li>";
     }).join("") + "</ol></section>" : "";
     var h = '<header class="cH">' + (w.img ? '<figure class="mImg cTh" id="mImg"><img alt="" src="' + esc(w.img) + '">' + ZM + "</figure>" : "") +
-      '<div class="cHt"><h2 class="cTt chunky">' + titleHtml(w.title) + "</h2>" + (w.cap ? '<p class="cCp">' + esc(w.cap) + "</p>" : "") + '<p class="cSt">' + esc(stepOf(w, i)) + "</p>" + "</div></header>" +
+      '<div class="cHt"><h2 class="cTt chunky">' + titleHtml(w.title) + "</h2>" + (w.cap ? '<p class="cCp">' + esc(w.cap) + "</p>" : "") + '<p class="cSt">' + esc(stepOf(w, i)) + "</p>" + (kw ? '<div class="mKw cKw">' + kw + "</div>" : "") + "</div></header>" +
       (body || subs.length ? '<section class="cBox"><div class="mLs">' + bodyHtml(body || "", subs) + "</div></section>" : "") +
       (!body && !subs.length ? '<p class="cNone">아직 설명이 없어요</p>' : "") +
       "";
-    $("mFt").innerHTML = data.user ? '<p class="cFor"><span>FOR</span> ' + whoHtml() + "</p>" : "";
+    $("mFt").innerHTML = data.user ? '<p class="cFor"><span>FOR @</span>' + whoHtml() + "</p>" : "";
     $("mIn").innerHTML = h; $("mIn").scrollTop = 0;
     Array.prototype.forEach.call($("mIn").querySelectorAll(".dtImg img"), function (im) { im.onerror = function () { im.parentNode.remove(); moreChk(); }; });
     Array.prototype.forEach.call($("mIn").querySelectorAll("img"), function (im) { if (!im.complete) im.addEventListener("load", moreChk); });
