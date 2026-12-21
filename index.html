@@ -33,7 +33,9 @@
   @font-face { font-family: 'S-CoreDream'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-7ExtraBold.woff') format('woff'); font-weight: 800 900; font-display: swap; size-adjust: 93%; }
   @font-face { font-family: 'BrightSungmoSmileLasik'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611101345@bsmsmilelasik-regular/bsmsmilelasik-regular/BSMSmileLasik-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
   @font-face { font-family: 'Exo 2'; src: url('https://cdn.jsdelivr.net/npm/@fontsource-variable/exo-2@5.3.1/files/exo-2-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-  @font-face { font-family: 'Exo Num'; src: url('https://cdn.jsdelivr.net/npm/@fontsource-variable/exo-2@5.3.1/files/exo-2-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+30-39; }   /* 같은 파일 · 본문 글꼴 속 숫자만 Exo 2 */
+  /* Super Mario Maker 2 by Quinn Davis · CC BY-NC-SA 3.0 (fonts/license.txt) · 숫자는 어디서나, 창 안에서는 영문까지 */
+  @font-face { font-family: 'Exo Num'; src: url('fonts/super-mario-maker-2.woff2') format('woff2'), url('fonts/super-mario-maker-2.otf') format('opentype'); font-display: swap; unicode-range: U+30-39; size-adjust: 88%; }
+  @font-face { font-family: 'SMM2'; src: url('fonts/super-mario-maker-2.woff2') format('woff2'), url('fonts/super-mario-maker-2.otf') format('opentype'); font-display: swap; unicode-range: U+20-7E, U+A0-FF; size-adjust: 88%; }   /* 같은 파일 · 본문 글꼴 속 숫자만 Exo 2 */
 
   /* =============================================================
      JIHANG PORTFOLIO — 한 화면 · 좌우로 넘기는 로드맵
@@ -228,7 +230,7 @@
   .kw { flex: none; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 4px 7px 3px; border-radius: 7px; background: rgba(30, 4, 26, .32);
     font: 600 11.5px/1.25 var(--font-body); letter-spacing: -.1px; color: rgba(255, 255, 255, .95); }
   small.par { font-size: .6em; letter-spacing: 0; }
-  .en { font-family: 'Exo 2', sans-serif; font-weight: 800; letter-spacing: .01em; }   /* 제목 속 영어 */
+  .en { position: relative; top: .07em; }   /* 제목 속 영어: 제목 글꼴 그대로 · 조금 아래로 내려 한글과 줄 맞춤 */   /* 제목 속 영어 */
   .wk .t { display: block; font-size: 21px; line-height: 1.22; word-break: keep-all; overflow-wrap: anywhere; }
   /* 돋보기: 상자 없이 카드 면에 파낸 모양 — 아래 모서리 밝은 선(.a) · 깊은 안쪽(.b) · 바닥면(.d) */
   .wk .go { position: absolute; right: 3px; top: 50%; width: 29px; height: 29px; margin-top: -15px; }
@@ -236,7 +238,8 @@
   .go .a { stroke: rgba(255, 255, 255, .5); stroke-width: 3.5; } .go .b { stroke: var(--c2); stroke: color-mix(in srgb, var(--c2) 72%, #14020f); stroke-width: 3.5; } .go .d { stroke: var(--c2); stroke-width: 2; }
 
   /* ---------- 아래: [받는 사람] · [작은 지도] · [로고] ---------- */
-  .bot { flex: none; display: flex; align-items: center; justify-content: center; padding: 8px 24px calc(20px + env(safe-area-inset-bottom)); }
+  .bot .cr { font: 400 10px/1.4 'Exo 2', var(--font-body); letter-spacing: .02em; color: rgba(226, 185, 211, .32); text-align: center; } .bot .cr a { color: inherit; }
+  .bot { flex: none; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; padding: 8px 24px calc(20px + env(safe-area-inset-bottom)); }
   /* 로고: 튀지 않게 바탕에 스민 옅은 분홍 한 색 */
   .bot .lg { display: block; width: 60px; aspect-ratio: 488 / 326; background: rgba(226, 185, 211, .38);
     -webkit-mask: url(img/logo.svg) center / contain no-repeat; mask: url(img/logo.svg) center / contain no-repeat; transition: background .4s; }
@@ -276,7 +279,7 @@
   .row + .row { margin-top: 26px; }
   @keyframes rowIn { from { opacity: 0; transform: translateY(14px); } }
   .tl.calm .row { animation: none; }
-  .rd { grid-column: 2; grid-row: 1; align-self: center; text-align: left; font: 400 12px/1.45 'Bungee', var(--font-body); letter-spacing: .04em; color: var(--c3); word-break: keep-all; white-space: pre-line; }
+  .rd { grid-column: 2; grid-row: 1; align-self: center; text-align: left; font: 400 13px/1.5 'SMM2', var(--font-body); letter-spacing: .02em; color: var(--c3); word-break: keep-all; white-space: pre-line; }
   .rd span { display: block; } .rd span::first-line { color: #fff; }   /* STEP 칸에서 줄바꿈(Alt+Enter)하면 두 줄 · 첫 줄은 흰색 */
   .rp { grid-column: 1; grid-row: 1; align-self: center; }
   .rc { grid-column: 2; grid-row: 2; }   /* STEP */
@@ -302,7 +305,7 @@
   .rcG { position: absolute; right: 14px; bottom: 14px; width: 22px; height: 22px; opacity: .45; transition: opacity .2s, transform .25s; }   /* 열기 표시 (오른쪽 아래 ↗) */
   .rc:hover .rcG { opacity: 1; transform: translate(2px, -2px); }
   .tl.sk .rc { pointer-events: none; } .tl.sk .rcI, .tl.sk .rcT .t, .tl.sk .rcK, .tl.sk .rd span { background: linear-gradient(90deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .11), rgba(255, 255, 255, .05)) 0 0 / 200% 100%; animation: skSh 1.4s linear infinite; color: transparent; border-radius: 6px; }
-  .tl.sk .rcI { border-radius: 0; } .tl.sk .rd span { display: inline-block; width: 92px; }
+  .tl.sk .rcI { border-radius: 0; } .tl.sk .rd span { display: block; width: 150px; height: 13px; margin: 2px 0; border-radius: 4px; } .tl.sk .rd .s2 { width: 72px; margin-top: 6px; }
   @keyframes skSh { to { background-position: -200% 0; } }
   @media (max-width: 759px) {   /* 휴대폰: [점 · 선 | 날짜 + 카드] */
     .tl { --dc: 0px; padding: 22px 16px 30px; }
@@ -386,8 +389,10 @@
   .mMore svg { width: 18px; height: 18px; }
   @keyframes moreBob { 50% { transform: translateY(3px); } }
   /* ---------- 창 (C): 머리 [작은 그림 | 제목 · 영문 이름 · 날짜] → 주요 업무 상자 → 타임라인 → 키워드 | for @이름 ---------- */
-  .mTop .cnt { font-family: 'Bungee', var(--font-body); }
-  .mTop .no { font: 600 13px/1.3 'Exo 2', var(--font-body); letter-spacing: .06em; color: rgba(255, 230, 242, .8); }
+  .mTop .cnt { display: none; }
+  .mdl .mTi { display: flex; } .mdl .mTi::before { height: 17px; }
+  .mdl { --font-body: 'SMM2', 'S-CoreDream', 'Apple SD Gothic Neo', sans-serif; --font-exo: var(--font-body); }
+  .mTop .no { font: 400 13px/1.3 var(--font-body); letter-spacing: .06em; color: rgba(255, 230, 242, .8); }
   .mIn { display: block; }
   .cH { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 16px; align-items: center; }
   .cH.big { grid-template-columns: 1fr; }
@@ -396,7 +401,7 @@
   .cTh img { aspect-ratio: 4 / 3 !important; }
   .cH.big .cTh img { aspect-ratio: auto !important; }
   .cTt { margin: 0; font: 400 26px/1.2 var(--font-title); word-break: keep-all; overflow-wrap: anywhere; }
-  .cCp { margin: 6px 0 0; font: 700 13px/1.3 'Exo 2', var(--font-body); letter-spacing: .04em; color: var(--c3); }
+  .cCp { margin: 6px 0 0; font: 400 13px/1.3 var(--font-body); letter-spacing: .04em; color: var(--c3); }
   .cSt { margin: 4px 0 0; white-space: pre-line; font: 600 13px/1.3 var(--font-body); color: rgba(255, 236, 245, .72); }
   .cLb { margin: 0 0 10px; font: 600 11px/1 var(--font-body); letter-spacing: .18em; color: rgba(255, 214, 233, .6); }
   .cBox { margin-top: 20px; padding: 16px 18px 14px; border-radius: 14px; background: color-mix(in srgb, var(--c) 10%, rgba(12, 2, 11, .45)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
@@ -418,24 +423,19 @@
   .ti.on .tph { background: var(--c3); color: #2b0a26; box-shadow: none; }
   .ti .dtI { padding: 0; } .ti.on .dtP { grid-template-rows: 1fr; } .ti.on .dtI { opacity: 1; transform: none; padding: 10px 0 2px; transition-delay: .06s; }
   .cNone { margin: 22px 0 0; color: var(--sub); }
-  /* ---------- 주요 업무 = 타임라인 모양 (세로선 + 점 · 처음과 끝은 빈 고리) · 세부(1a·1b) 있는 줄은 눌러서 펼침 ---------- */
+  /* ---------- 주요 업무: 빗금 줄 · 세부(1a·1b) 있는 줄은 눌러서 펼침 → 유튜브 답글처럼 빗금에서 내려와 꺾이는 선이 내용으로 이어짐 ---------- */
   .mdl .cBox { background: none; box-shadow: none; padding: 0 2px; margin-top: 22px; }
-  .mdl .cBox .mLs { position: relative; padding-left: 26px; }
-  .mdl .cBox .mLs::before { content: ''; position: absolute; left: 6px; top: 10px; bottom: 12px; width: 2px; border-radius: 1px; background: color-mix(in srgb, var(--c3) 45%, transparent); }
-  .mdl .cBox .li { padding-left: 0; }
-  .mdl .cBox .li + .li, .mdl .cBox .xl + .li, .mdl .cBox .li + .xl, .mdl .cBox .xl + .xl { margin-top: 12px; }
-  .mdl .cBox .li::before { left: -26px; top: calc(.85em - 5px); width: 10px; height: 10px; border-radius: 50%; transform: none; background: var(--c3); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 30%, #2a0d28); }
-  .mdl .cBox .mLs > .li:first-child::before, .mdl .cBox .mLs > .xl:first-child > .xb::before, .mdl .cBox .mLs > .li:last-child::before, .mdl .cBox .mLs > .xl:last-child > .xb::before { background: #2a0d28; box-shadow: inset 0 0 0 2.5px var(--c3), 0 0 0 3px color-mix(in srgb, var(--c) 30%, #2a0d28); }
-  .mdl .cBox .xl { margin: 0 -10px 0 -10px; }
-  .mdl .cBox .xb { padding: 4px 8px 4px 10px; }
-  .mdl .cBox .xb::before { left: -16px; top: calc(4px + .85em - 5px); }
+  .mdl .cBox .li + .li, .mdl .cBox .xl + .li, .mdl .cBox .li + .xl, .mdl .cBox .xl + .xl { margin-top: 8px; }
   .mdl .cBox .xl::after { display: none; }
-  .mdl .cBox .dtI { padding-left: 10px; padding-right: 10px; }
-  .mdl .cBox .xl.on { background: color-mix(in srgb, var(--c) 20%, #1e071b); }
-  .mdl .cBox .xl.on .xb::before { background: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 45%, #2a0d28), 0 0 10px var(--c3); }
+  .mdl .cBox .xl.on { background: color-mix(in srgb, var(--c) 16%, #1e071b); }
+  .mdl .cBox .dtI { position: relative; padding-left: 40px; }
+  .mdl .cBox .dtI::before { content: ''; position: absolute; left: 13px; top: -6px; bottom: 26px; width: 1.5px; border-radius: 1px; background: color-mix(in srgb, var(--c3) 55%, transparent); }   /* 빗금 아래로 내려오는 선 */
+  .mdl .cBox .dtI::after { content: ''; position: absolute; left: 13px; bottom: 14px; width: 17px; height: 13px; border: 1.5px solid color-mix(in srgb, var(--c3) 55%, transparent); border-top: 0; border-right: 0; border-bottom-left-radius: 11px; }   /* 끝에서 오른쪽으로 꺾임 */
+  .mdl .cBox .dtL { position: relative; }
+  .mdl .cBox .dtImg { margin-bottom: 10px; }
   .cFt { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; padding: 14px 0 calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255, 255, 255, .08); }
   .cFt .mKw { flex-wrap: wrap; }
-  .cFor { flex: none; margin: 0; font: 600 12px/1 'Exo 2', var(--font-body); color: rgba(255, 214, 233, .7); }
+  .cFor { flex: none; margin: 0; font: 400 12px/1 var(--font-body); color: rgba(255, 214, 233, .7); }
   .cFor .at { font-family: 'S-CoreDream', sans-serif; color: #ff9ec8; }
   @media (max-width: 519px) { .cH { grid-template-columns: 1fr; gap: 12px; } .cTh img { aspect-ratio: 2.3 / 1 !important; } .cTt { font-size: 22px; } .cFt { flex-wrap: wrap; } }
   .mdl button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
@@ -515,7 +515,7 @@
     background: linear-gradient(180deg, #ec6ba5, #cc3a7c); color: #fff; font: 800 .8em/1 var(--font-body); letter-spacing: 0; box-shadow: 0 1.5px 0 #861c4f; }
   /* ---------- PC(마우스): 화면 크기에 맞춰 크게 (소식 사이트와 같은 배율 1.15 ~ 1.6배) ---------- */
   html.pc main { zoom: var(--pcz, 1.15); min-height: calc(100vh / var(--pcz, 1.15)); min-height: calc(100dvh / var(--pcz, 1.15)); }
-  @media (min-width: 900px) { html.pc .mbg { padding-right: clamp(60px, 19vw, 430px); } html.pc .mdl { width: 500px; } }   /* PC 창: 고정 폭 · 오른쪽에서 안쪽으로 */
+  @media (min-width: 900px) { html.pc .mbg { padding-right: clamp(60px, 19vw, 430px); } html.pc .mdl { width: 560px; } }   /* PC 창: 고정 폭 · 오른쪽에서 안쪽으로 */
   html.pc .mdl { --mz: var(--pcs, 1.2); zoom: var(--pcs, 1.2); max-width: calc((100vw - 120px) / var(--pcs, 1.2)); height: min(664px, calc((100vh - 20px) / var(--pcs, 1.2))); height: min(664px, calc((100dvh - 20px) / var(--pcs, 1.2))); }
   html.pc #gate > * { zoom: var(--pcz, 1.15); }
 
@@ -585,6 +585,7 @@
     <div class="roadW"><div class="road" id="road"></div></div>
     <footer class="bot">
       <span class="lg" role="img" aria-label="딕스Dix"></span>
+      <small class="cr">Font: <a href="https://fontstruct.com/fontstructions/show/1637848" target="_blank" rel="noopener">Super Mario Maker 2</a> by Quinn Davis · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a></small>
     </footer>
   </main>
 
@@ -785,7 +786,7 @@
   // ---------- 스켈레톤: 처음 불러오는 동안 · 진짜 카드와 같은 cardHtml 로 빈 카드 3장 (카드 디자인을 바꾸면 저절로 따라감) ----------
   function skeleton() {
     var blank = { title: "\u00a0", kw: ["\u00a0"], step: "\u00a0", color: "#7a4673" }, h = '<ol class="tl sk" aria-hidden="true" inert>';
-    for (var i = 0; i < 3; i++) h += cardHtml(blank, i);
+    for (var i = 0; i < 3; i++) h += cardHtml(blank, i).replace(/<span class="rd">[\s\S]*?<\/span><\/span>/, '<span class="rd"><span></span><span class="s2"></span></span>');
     $("road").innerHTML = h + "</ol>";
   }
 
@@ -891,7 +892,7 @@
   function fillModal(w) {
     var ws = list(), i = ws.indexOf(w);
     $("mdl").setAttribute("style", colorsOf(w, i));
-    $("mCnt").textContent = two(i + 1) + " / " + two(ws.length);
+    $("mCnt").textContent = "";
     $("mT").textContent = w.cap || "";
     var body = w.body && w.body.trim() ? w.body : w.sum, kw = kwHtml(w), subs = (w.subs || []).filter(function (x) { return x && (x.body || x.img); });
     var tl = 0 && subs.length ? '<section class="cTl"><p class="cLb">타임라인</p><ol>' + subs.map(function (x, k) {
