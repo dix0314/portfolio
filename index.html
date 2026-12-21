@@ -125,6 +125,7 @@
   @keyframes whoIn { from { clip-path: inset(-10px 100% -10px 0); transform: translateX(-34px); } to { clip-path: inset(-10px -10px -10px 0); transform: none; } }
   .who::before, .who::after { content: ''; flex: none; width: 44px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 158, 200, .75)); }
   .who::after { transform: scaleX(-1); }
+  .who .at { font-size: 13px !important; } .who .wl { font-family: 'SMM2', var(--font-exo) !important; }   /* PREPARED FOR: 마리오 글꼴 · @이름 13px */
   .who .wl, .who .at { flex: none; font: 600 14px/1 var(--font-exo); letter-spacing: .07em; color: #ff9ec8; white-space: nowrap; }
   .who .wn { min-width: 0; font: 700 15px/1.4 var(--font-exo); color: #fff; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .who .at { font-family: 'S-CoreDream', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0; }   /* @ 와 뒤 이름: 에스코어드림 */
@@ -239,7 +240,7 @@
   .go .a { stroke: rgba(255, 255, 255, .5); stroke-width: 3.5; } .go .b { stroke: var(--c2); stroke: color-mix(in srgb, var(--c2) 72%, #14020f); stroke-width: 3.5; } .go .d { stroke: var(--c2); stroke-width: 2; }
 
   /* ---------- 아래: [받는 사람] · [작은 지도] · [로고] ---------- */
-  .bot .cr { font: 400 10px/1.4 'Exo 2', var(--font-body); letter-spacing: .02em; color: rgba(226, 185, 211, .32); text-align: center; } .bot .cr a { color: inherit; }
+  .bot .cr { font: 400 8px/1.45 'Exo 2', var(--font-body); letter-spacing: .02em; color: rgba(226, 185, 211, .32); text-align: center; } .bot .cr a { color: inherit; }
   .bot { flex: none; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; padding: 8px 24px calc(20px + env(safe-area-inset-bottom)); }
   /* 로고: 튀지 않게 바탕에 스민 옅은 분홍 한 색 */
   .bot .lg { display: block; width: 60px; aspect-ratio: 488 / 326; background: rgba(226, 185, 211, .38);
@@ -282,6 +283,7 @@
   .rp { animation: rpFl var(--D, 5s) linear var(--dl, 99s) infinite; }   /* 빛이 지나갈 때 점도 반짝 */
   @keyframes rpFl { 0%, 100% { transform: none; } 3% { transform: scale(1.35); background: #fff; box-shadow: 0 0 0 4px var(--bg), 0 0 18px 4px var(--c3); } 10% { transform: none; } }
   .tl.sk::before { animation: none; }
+  .tl.sk .rcK { display: none; }
   .ld { position: absolute; left: 50%; top: 50%; display: flex; gap: 7px; transform: translate(-50%, -50%); }   /* 불러오는 중 · · · */
   .ld i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 214, 233, .55); animation: ldB 1.1s ease-in-out infinite; }
   .ld i:nth-child(2) { animation-delay: .15s; } .ld i:nth-child(3) { animation-delay: .3s; }
@@ -314,9 +316,10 @@
   .rcI::after { content: ''; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, rgba(20, 6, 20, .35)); }
   .rcB { display: block; padding: 13px 16px 14px; }
   .rcT { display: flex; align-items: baseline; gap: 10px; }
-  .rcT .t { flex: 1; min-width: 0; font: 400 21px/1.25 var(--font-title); word-break: keep-all; overflow-wrap: anywhere; }
-  .rcT .cp { flex: none; font: 400 10px/1 'Bungee', var(--font-body); letter-spacing: .1em; color: var(--c3); white-space: nowrap; }
+  .rcT .t { flex: 1; min-width: 0; font: 400 19px/1.25 var(--font-title); word-break: keep-all; overflow-wrap: anywhere; }
+  .rcT .cp { flex: none; font: 400 12px/1 'Bungee', var(--font-body); letter-spacing: .1em; color: var(--c3); white-space: nowrap; }
   .rcK { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; padding-right: 34px; }
+  .rcK .kw { font-size: 11px; }
   .rcK .kw, .tKw .kw { background: color-mix(in srgb, var(--c3) 15%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c3) 38%, transparent); color: color-mix(in srgb, var(--c3) 55%, #fff); }
   .rcG { position: absolute; right: 14px; bottom: 14px; width: 22px; height: 22px; opacity: .45; transition: opacity .2s, transform .25s; }   /* 열기 표시 (오른쪽 아래 ↗) */
   .rc:hover .rcG { opacity: 1; transform: scale(1.12); }
@@ -417,9 +420,9 @@
   .cTh { margin: 0; border-radius: 12px; }
   .cTh img { aspect-ratio: 4 / 3 !important; }
   .cH.big .cTh img { aspect-ratio: auto !important; }
-  .cTt { margin: 0; font: 400 26px/1.2 var(--font-title); word-break: keep-all; overflow-wrap: anywhere; }
-  .cCp { margin: 6px 0 0; font: 400 13px/1.3 var(--font-body); letter-spacing: .04em; color: var(--c3); }
-  .cSt { margin: 4px 0 0; white-space: pre-line; font: 600 13px/1.3 var(--font-body); color: rgba(255, 236, 245, .72); }
+  .cTt { margin: 0; font: 400 20px/1.2 var(--font-title); word-break: keep-all; overflow-wrap: anywhere; }
+  .cCp { display: none; margin: 6px 0 0; font: 400 15px/1.3 var(--font-body); letter-spacing: .04em; color: var(--c3); }   /* 제목 밑 직책은 뺌 (제목줄에 있음) */
+  .cSt { margin: 6px 0 0; white-space: pre-line; font: 600 15px/1.35 var(--font-body); color: rgba(255, 236, 245, .72); }
   .cLb { margin: 0 0 10px; font: 600 11px/1 var(--font-body); letter-spacing: .18em; color: rgba(255, 214, 233, .6); }
   .cBox { margin-top: 20px; padding: 16px 18px 14px; border-radius: 14px; background: color-mix(in srgb, var(--c) 10%, rgba(12, 2, 11, .45)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
     font: 500 15px/1.7 var(--font-body); color: #ffeaf5; word-break: keep-all; overflow-wrap: anywhere; }
@@ -446,9 +449,10 @@
   .mdl .cBox .mLs > .li { padding-top: 6px; padding-bottom: 6px; } .mdl .cBox .mLs > .li::before { top: calc(6px + .85em - 7px); }   /* 펼치는 줄과 같은 높이 → 줄 간격이 모두 같음 */
   .mdl .cBox .tree { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; fill: none; stroke: color-mix(in srgb, var(--c3) 55%, transparent); stroke-width: 1.6; stroke-linecap: round; }
   .mdl .cBox .li + .li, .mdl .cBox .xl + .li, .mdl .cBox .li + .xl, .mdl .cBox .xl + .xl { margin-top: 6px; }
-  .mdl .cBox .xl::after { display: none; }
-  .mdl .cBox .xl.on > .xb { padding-top: 12px; } .mdl .cBox .xl.on > .xb::before { top: calc(12px + .85em - 7px); }
-  .mdl .cBox .xl.on { background: color-mix(in srgb, var(--c) 20%, #1e071b); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c3) 30%, transparent); }
+  .mdl .cBox .xl { isolation: isolate; }
+  .mdl .cBox .xl::after { content: ''; display: block; position: absolute; z-index: -1; inset: -7px 0 0; width: auto; height: auto; border-radius: 12px; background: color-mix(in srgb, var(--c) 20%, #1e071b); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c3) 30%, transparent); opacity: 0; transition: opacity .15s; pointer-events: none; }   /* 펼친 바탕 · 줄 위치는 그대로 */
+  .mdl .cBox .xl.on::after { opacity: 1; }
+  .mdl .cBox .xl.on { background: none; box-shadow: none; }
   .mdl .cBox .dtI { padding-left: 27px; }
   .mdl .cBox .xl.on .dtI { padding-bottom: 12px; }
   .mdl .cBox .dtIn { padding: 10px; border-radius: 12px; background: rgba(10, 1, 9, .42); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); }
@@ -464,7 +468,7 @@
   .mdl:has(.cFt:not(:empty)) .mMore { bottom: 40px; }
   .mIn > :last-child { margin-bottom: 26px; }
   .cFor { flex: none; margin: 0; font: 600 12px/1 'S-CoreDream', sans-serif; letter-spacing: .04em; color: rgba(255, 214, 233, .5); }
-  .cFor .at { font-family: inherit; color: inherit; }
+  .cFor .at { font-family: inherit; color: inherit; } .cFor > span { font-family: 'SMM2', sans-serif; font-weight: 400; }   /* for 만 마리오 글꼴 */
   @media (max-width: 519px) { .cH { grid-template-columns: 1fr; gap: 12px; } .cTh img { aspect-ratio: 2.3 / 1 !important; } .cTt { font-size: 22px; } }
   .mdl button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   .mIn { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: auto; overscroll-behavior: contain; padding: 20px 26px 0; scrollbar-width: none; }
@@ -533,7 +537,7 @@
   .dtImg { position: relative; margin: 0 0 12px; border-radius: 9px; overflow: hidden; background: #1f0a1d; }
   .dtImg::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .22); pointer-events: none; }   /* 바깥 카드 · 창 이미지와 같은 틀 */
   .dtImg img { display: block; width: 100%; }
-  .dtL { margin: 0; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; font-size: .94em; color: rgba(255, 240, 247, .9); }
+  .dtL { margin: 0; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; font-size: .9em; color: rgba(255, 240, 247, .9); }
   .mBody .gp, .cBox .gp { display: block; height: 8px; }
   .mBody.none { color: rgba(255, 234, 245, .45); text-align: center; }
   .mBody a, .cBox a { color: #ffd0e6; font-weight: 700; word-break: break-all; }
@@ -991,13 +995,17 @@
     });
     return h;
   }
-  function reveal(d) {                                                      // 펼쳐지는 동안 함께 스크롤해서 상자 전체가 보이게 (상자가 창보다 크면 위쪽부터)
-    var q = $("mIn"), o = q.getBoundingClientRect(), r = d.getBoundingClientRect(), in_ = d.querySelector(".dtI");
-    var top = q.scrollTop + r.top - o.top;
-    if (r.top - o.top < q.clientHeight * .38) return;                     // 이미 위쪽에 있으면 그대로 · 아니면 그 줄 머리가 위쪽에 오게 (내용을 처음부터 읽게)
-    var goal = Math.max(q.scrollTop, top - 18);
-    var from = q.scrollTop, t0 = 0, D = 420; if (goal - from < 2) return;
-    requestAnimationFrame(function go(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); q.scrollTop = from + (goal - from) * e; if (k < 1) requestAnimationFrame(go); else moreChk(); });
+  function reveal(d) {                                                      // 펼친 뒤 다 보이면 그대로 · 아래로 넘치면 그 줄 머리가 창 위쪽에 오게
+    var q = $("mIn"), o = q.getBoundingClientRect(), r = d.getBoundingClientRect(), z = o.height / (q.offsetHeight || 1) || 1;
+    var hd = d.querySelector(".xb"), inn = d.querySelector(".dtIn");
+    var rel = (r.top - o.top) / z, full = (hd ? hd.offsetHeight : r.height / z) + (inn ? inn.offsetHeight + 18 : 0);
+    var see = q.clientHeight - ($("mdl").classList.contains("more") || q.scrollHeight > q.clientHeight ? 70 : 10);
+    if (rel >= 0 && rel + full <= see) return;                              // 이미 다 보임 → 스크롤 안 함
+    var goal = q.scrollTop + rel - 14, t0 = 0, D = 380, from;
+    setTimeout(function () {                                                // 펼쳐진 뒤(높이가 다 생긴 뒤) 움직여야 중간에 걸리지 않음
+      from = q.scrollTop;
+      requestAnimationFrame(function go(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); q.scrollTop = from + (goal - from) * e; if (k < 1) requestAnimationFrame(go); else moreChk(); });
+    }, 200);
   }
   var ZM = '<span class="zm" aria-hidden="true"><svg class="a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg><svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10h-6V4M4 14h6v6M14 10l6-6M10 14l-6 6"/></svg></span>';
   function tree() {                                                          // 주요 업무 왼쪽 줄기 + 줄마다 둥근 갈래
