@@ -126,7 +126,9 @@
   .who::before, .who::after { content: ''; flex: none; width: 44px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 158, 200, .75)); }
   .who::after { transform: scaleX(-1); }
   html { font-synthesis: none; }   /* 마리오 글꼴 굵게 흉내 안 냄 */
-  .atM { font-family: 'SMM2', sans-serif; font-style: normal; font-weight: 400; font-size: 1.22em; line-height: 0; margin-right: .06em; }   /* @ 만 마리오 */
+  .atM { font-family: 'SMM2', sans-serif; font-style: normal; font-weight: 400; font-size: 1.22em; line-height: 1; margin-right: .08em; } .atN { font-weight: inherit; }
+  .at { display: inline-flex; align-items: baseline; }
+  .who .at { position: relative; top: -2.5px; }   /* PREPARED FOR 와 글자 가운데 높이 맞춤 */   /* @ 만 마리오 */
   .who .at { font-size: 13px !important; font-family: 'S-CoreDream', sans-serif !important; } .who .wl { font-family: 'SMM2', var(--font-exo) !important; }   /* PREPARED FOR: 마리오 글꼴 · @이름 13px */
   .who .wl, .who .at { flex: none; font: 600 14px/1 var(--font-exo); letter-spacing: .07em; color: #ff9ec8; white-space: nowrap; }
   .who .wn { min-width: 0; font: 700 15px/1.4 var(--font-exo); color: #fff; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
@@ -415,7 +417,7 @@
   .mTop .cnt { display: none; }
   .mdl .mTi { display: flex; } .mdl .mTi::before { height: 17px; }
   .mdl { --font-body: 'SMM2', 'S-CoreDream', 'Apple SD Gothic Neo', sans-serif; --font-exo: var(--font-body); }
-  .mTop .no { font: 400 15px/1.3 var(--font-body); letter-spacing: .05em; color: rgba(255, 230, 242, .85); }
+  .mTop .no { font: 400 15px/1.3 var(--font-body); letter-spacing: .05em; color: color-mix(in srgb, var(--c3) 75%, #fff); }   /* 제목줄 직책: 테마 색 */
   .mIn { display: block; }
   .cH { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 16px; align-items: start; } .cHt { padding-top: 4px; }
   .cH.big { grid-template-columns: 1fr; }
@@ -799,7 +801,7 @@
       (k.length ? '<span class="rcK">' + k.map(function (x) { return '<span class="kw">' + esc(x) + "</span>"; }).join("") + "</span>" : "") + "</span>" + ICON_OUT + "</button></li>";
   }
   var LINE = '<div class="lw" aria-hidden="true"><i class="lx"><i class="dl"><i class="ck"><i class="cm"></i></i></i><i class="df"><i class="cm"></i></i></i><i class="ln"></i><i class="cw"><i class="cm"></i></i></div><i class="le" aria-hidden="true"><em></em></i>';   // 왼쪽 흐르는 점선 · 선 · 흰 빛 · 오른쪽 빗금
-  function whoHtml() { return esc(data.user).replace(/@(.*)$/, '<span class="at"><i class="atM">@</i>$1</span>'); }
+  function whoHtml() { return '<span class="at"><i class="atM">@</i><b class="atN">' + esc(String(data.user).replace(/^\s*@/, "")) + "</b></span>"; }   // 시트엔 이름만 · @ 는 여기서 붙임
   function whoShow() {                                                     // 처음 한 번: 샤라랑 미끄러지며 등장
     var w = $("who"); if (!data.user) return;
     w.classList.add("in");
