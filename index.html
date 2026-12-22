@@ -123,6 +123,13 @@
   @keyframes whoIn { from { clip-path: inset(-10px 100% -10px 0); transform: translateX(-34px); } to { clip-path: inset(-10px -10px -10px 0); transform: none; } }
   .who::before, .who::after { content: ''; flex: none; width: 44px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 158, 200, .75)); }
   .who::after { transform: scaleX(-1); }
+  /* 모든 모서리: 비스듬히 깎고 끝만 살짝 둥글게 · 0 = 곧게 깎음, 1 = 보통 둥근 모서리 (아직 모르는 브라우저에서는 둥근 모서리로 보임) */
+  @supports (corner-shape: bevel) {
+    *, *::before, *::after { corner-shape: superellipse(.22); }
+    html .band .bc, html .band .bc * { corner-shape: round; }                                                   /* 맨 위 둥근 로고는 그대로 */
+    html .rp, html .row:first-child .rp::after, html .mBt button, html .mBt button::before, html .ti::before, html .ld i { border-radius: 34%; }   /* 동그란 점 · 버튼 → 팔각 */
+    html .rcB .rcG { border-radius: 7px; } html .kw { border-radius: 5px; } html .zm { border-radius: 6px; } html .dtC i:first-child { border-radius: 2.5px; }   /* 작은 네모는 조금만 깎음 */
+  }
   html { font-synthesis: none; }   /* 마리오 글꼴 굵게 흉내 안 냄 */
   .at { display: inline-flex; align-items: baseline; }
   .who::before { margin-right: 10px; } .who::after { margin-left: 10px; }
@@ -201,21 +208,22 @@
   .rcI .nop { position: absolute; left: 50%; top: 50%; width: 22%; transform: translate(-50%, -50%); opacity: .5; }
   .rcI .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; opacity: 0; transition: opacity .4s, transform .5s cubic-bezier(.2, .8, .2, 1); }
   .rcI .ph.on { opacity: 1; }
-  .rcI::after { content: ''; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, rgba(20, 6, 20, .35)); }
-  /* 아래 글자 칸 = 유리: 위 그림이 뒤집혀 뿌옇게 비치고(.rf) 테마 색을 한 겹 덮음 */
+  .rcI::after { content: ''; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, rgba(20, 6, 20, .16)); }
+  /* 아래 글자 칸 = 거울: 위 그림이 그대로 뒤집혀 비치고(.rf) 테마 색을 한 겹 덮음 */
   .rcB { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: 14px; padding: 14px 16px 15px; overflow: hidden; }
   .rcB > * { position: relative; z-index: 1; }
-  .rcB .rf { position: absolute; z-index: 0; left: -4%; top: -16px; width: 108%; aspect-ratio: 4 / 1; object-fit: cover; object-position: 50% 38%; transform: scaleY(-1); filter: blur(11px) saturate(1.15); opacity: 0; transition: opacity .4s; }
+  .rcB .rf { position: absolute; z-index: 0; left: 0; top: -2px; width: 100%; aspect-ratio: 4 / 1; object-fit: cover; object-position: 50% 38%; transform: scaleY(-1); filter: blur(1.6px); opacity: 0; transition: opacity .4s; }
   .rcB .rf.on { opacity: 1; }
-  .rcB::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, rgba(20, 6, 20, .38), transparent 62%), linear-gradient(color-mix(in srgb, color-mix(in srgb, var(--c) 34%, #1b0c1d) 58%, transparent), color-mix(in srgb, color-mix(in srgb, var(--c) 26%, #1b0c1d) 74%, transparent)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22); }
+  .rcB::before { content: ''; position: absolute; z-index: 1; inset: 0; --d: color-mix(in srgb, var(--c) 24%, #1b0c1d); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), inset 0 2px 5px rgba(255, 255, 255, .08);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--d) 62%, transparent), transparent 58%), linear-gradient(color-mix(in srgb, var(--d) 42%, transparent), color-mix(in srgb, var(--d) 90%, transparent)); }   /* 거울: 맞닿은 곳은 또렷하고 아래로 갈수록 어두워짐 */
   .rcT { display: contents; } .rcT > *, .rcK { position: relative; z-index: 2; }
   .rcT .t { grid-column: 1; grid-row: 1; min-width: 0; font: 400 19px/1.25 var(--font-title); word-break: keep-all; overflow-wrap: anywhere; }
-  .rcT .cp { grid-column: 2; grid-row: 1 / 3; font: 400 12.5px/1 'Bungee', var(--font-body); letter-spacing: .08em; color: color-mix(in srgb, var(--c3) 35%, #fff); white-space: nowrap; text-shadow: 0 1px 3px rgba(10, 2, 10, .5); }
+  .rcT .cp { grid-column: 2; grid-row: 1 / 3; font: 400 12.5px/1 'Bungee', var(--font-body); letter-spacing: .08em; color: var(--c3); white-space: nowrap; text-shadow: 0 1px 3px rgba(10, 2, 10, .5); }
   .rcK { grid-column: 1; grid-row: 2; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
-  .rcK .kw { font-size: 11px; border-radius: 99px; padding: 4px 9px 3px; }
+  .rcK .kw { font-size: 11px; }
   .tKw .kw { background: color-mix(in srgb, var(--c3) 15%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c3) 38%, transparent); color: color-mix(in srgb, var(--c3) 55%, #fff); }
-  .rcK .kw { background: rgba(255, 255, 255, .15); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); color: #fff; }
-  .rcB .rcG { grid-column: 3; grid-row: 1 / 3; z-index: 2; box-sizing: border-box; width: 36px; height: 36px; padding: 9px; border-radius: 50%; background: rgba(255, 255, 255, .2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .38); color: #fff; transition: background .2s, transform .25s; }   /* 열기 표시 (유리 동그라미 돋보기) */
+  .rcK .kw { background: color-mix(in srgb, color-mix(in srgb, var(--c3) 20%, color-mix(in srgb, var(--c) 22%, #1b0c1d)) 88%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c3) 42%, transparent); color: color-mix(in srgb, var(--c3) 55%, #fff); }   /* 태그: 테마 색 (비치는 그림 위에서도 읽히게 바탕은 거의 불투명) */
+  .rcB .rcG { grid-column: 3; grid-row: 1 / 3; z-index: 2; box-sizing: border-box; width: 36px; height: 36px; padding: 9px; border-radius: 10px; background: rgba(255, 255, 255, .2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .38); color: #fff; transition: background .2s, transform .25s; }   /* 열기 표시 (유리 네모 돋보기) */
   .rc:hover .rcG { background: color-mix(in srgb, var(--c3) 55%, transparent); transform: scale(1.08); }
   .tl.sk .rc { pointer-events: none; } .tl.sk .rcG { opacity: .3; } .tl.sk .rcI, .tl.sk .rcT .t, .tl.sk .rcK, .tl.sk .rd span { background: linear-gradient(90deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .11), rgba(255, 255, 255, .05)) 0 0 / 200% 100%; animation: skSh 1.4s linear infinite; color: transparent; border-radius: 6px; }
   .tl.sk .rcI { border-radius: 0; } .tl.sk .rd span { display: block; width: 150px; height: 13px; margin: 2px 0; border-radius: 4px; } .tl.sk .rd .s2 { width: 72px; margin-top: 6px; }
@@ -663,7 +671,7 @@
     t.style.setProperty("--T", T + "px"); t.style.setProperty("--H", H); t.style.setProperty("--D", D + "s");
     Array.prototype.forEach.call(ps, function (p) { var k = (cy(p) - T + 45) / (H + 90); p.style.setProperty("--dl", (k * .8 * D - .12).toFixed(3) + "s"); });
   }
-  var SITE_VER = "v28";                                                    // ← 고칠 때마다 1씩 올림 (어느 버전이 떠 있는지 바로 보임)
+  var SITE_VER = "v29";                                                    // ← 고칠 때마다 1씩 올림 (어느 버전이 떠 있는지 바로 보임)
   $("ver").textContent = SITE_VER;
   function render() {
     var ws = data.works || [], road = $("road");
@@ -771,13 +779,13 @@
     }, 200);
   }
   var ZM = '<span class="zm" aria-hidden="true"><svg class="a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg><svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10h-6V4M4 14h6v6M14 10l6-6M10 14l-6 6"/></svg></span>';
-  function tree() {                                                          // 주요 업무 왼쪽 줄기 + 줄마다 둥근 갈래
+  function tree() {                                                          // 주요 업무 왼쪽 줄기 + 줄마다 비스듬히 꺾이는 갈래
     var L = $("mIn").querySelector(".cBox .mLs"); if (!L) return;
-    var g = L.querySelector(".tree"), o = L.getBoundingClientRect(), z = o.width / (L.offsetWidth || 1) || 1, d = "", last = -1, first = -1e9, R = 9, X = 6;
+    var g = L.querySelector(".tree"), o = L.getBoundingClientRect(), z = o.width / (L.offsetWidth || 1) || 1, d = "", last = -1, first = -1e9, R = 6, X = 6;
     Array.prototype.forEach.call(L.children, function (e) {
       var t = e.classList.contains("xl") ? e.querySelector(".xb") : e; if (!t.classList || !t.classList.contains("li") || t.classList.contains("h")) return;
       var b = t.getBoundingClientRect(), y = (b.top - o.top) / z + parseFloat(getComputedStyle(t).paddingTop) + 12.5, x = (b.left - o.left) / z + (t.classList.contains("xb") ? 1 : -9);
-      if (first < -9e8) first = y; d += "M" + X + " " + (y - R) + "Q" + X + " " + y + " " + (X + R) + " " + y + "H" + x; last = y;
+      if (first < -9e8) first = y; d += "M" + X + " " + (y - R) + "L" + (X + R) + " " + y + "H" + x; last = y;
     });
     if (last < 0) { if (g) g.remove(); return; }
     var th = $("mIn").querySelector(".cTh"), y0 = first - 16;
