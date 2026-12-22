@@ -144,6 +144,10 @@
 
   /* ---------- 아래: [받는 사람] · [작은 지도] · [로고] ---------- */
   .bot .cr { font: 400 8px/1.45 'Exo 2', var(--font-body); letter-spacing: .02em; color: rgba(226, 185, 211, .32); text-align: center; } .bot .cr a { color: inherit; }
+  .crB { position: relative; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: rgba(226, 185, 211, .6); text-decoration: underline; text-underline-offset: 2px; }
+  .crB::before { content: ''; position: absolute; inset: -12px -14px; }   /* 누르는 자리는 더 넓게 */
+  .crB:hover, .crB[aria-expanded="true"] { color: #ffd0e6; } .crB:focus-visible { outline: 1.5px solid #fff; outline-offset: 3px; border-radius: 2px; }
+  .bot .crT { display: block; margin-top: 7px; font-size: 10px; color: rgba(240, 210, 228, .8); }   /* 누르면 나오는 폰트 출처 (CC BY-NC-SA 표시 의무 · 지우지 말 것) */
   .bot { flex: none; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; padding: 8px 24px calc(20px + env(safe-area-inset-bottom)); }
   /* 로고: 튀지 않게 바탕에 스민 옅은 분홍 한 색 */
   .bot .lg { display: block; width: 60px; aspect-ratio: 488 / 326; background: rgba(226, 185, 211, .38);
@@ -334,7 +338,7 @@
   .mdl .cBox .tree { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; fill: none; stroke: color-mix(in srgb, var(--c3) 55%, transparent); stroke-width: 1.6; stroke-linecap: round; }
   .mdl .cBox .li + .li, .mdl .cBox .xl + .li, .mdl .cBox .li + .xl, .mdl .cBox .xl + .xl { margin-top: 6px; }
   .mdl .cBox .xl { isolation: isolate; }
-  .mdl .cBox .xl::after { content: ''; display: block; position: absolute; z-index: -1; inset: -7px 0 0 6px; width: auto; height: auto; border-radius: 12px; background: color-mix(in srgb, var(--c) 20%, #1e071b); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c3) 30%, transparent); opacity: 0; transition: opacity .15s; pointer-events: none; }   /* 펼친 바탕 · 줄 위치는 그대로 */
+  .mdl .cBox .xl::after { content: ''; display: block; position: absolute; z-index: -1; inset: -7px 0 0 4px; width: auto; height: auto; border-radius: 12px; background: color-mix(in srgb, var(--c) 20%, #1e071b); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c3) 30%, transparent); opacity: 0; transition: opacity .15s; pointer-events: none; }   /* 펼친 바탕 · 줄 위치는 그대로 */
   .mdl .cBox .xl.on::after { opacity: 1; }
   .mdl .cBox .xl.on { background: none; box-shadow: none; }
   .mdl .cBox .dtI { padding-left: 27px; }
@@ -368,7 +372,6 @@
   .zm svg { width: 14px; height: 14px; } .mImg:hover .zm, .dtImg:hover .zm { opacity: 1; background: rgba(30, 6, 26, .75); }
   .big .zm .a { display: none; } .zm .b { display: none; } .big .zm .b { display: block; }
   .mKw { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
-  .mKw .kw { background: rgba(255, 158, 200, .14); box-shadow: inset 0 0 0 1px rgba(255, 158, 200, .28); color: #ffd0e6; }
   /* 줄마다 앞에 작은 빗금 (로드맵 끝 · 맨 위 띠와 같은 모양) · 줄이 넘쳐 내려가도 글자끼리 줄 맞춤 · <부제> 줄은 표시 없음 */
   .cBox .li { position: relative; display: block; padding-left: 17px; }
   .cBox .li + .li { margin-top: 5px; }
@@ -381,11 +384,11 @@
   .cBox .xb { width: 100%; display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 27px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: inherit; }
   .cBox .xb::before { left: 12px; top: calc(6px + .85em - 7px); }
   .xt { flex: 1; min-width: 0; }
-  .xb { transition: background .08s, box-shadow .08s; }
-  .xb:hover { background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c3) 30%, transparent); }   /* 마우스: 상자 색만 살짝 */
-  .xb:focus-visible { outline: 2px solid var(--c3); outline-offset: -2px; }
+  .cBox .xb::after { content: ''; position: absolute; z-index: -1; inset: 0 0 0 4px; border-radius: 12px; pointer-events: none; transition: background .08s, box-shadow .08s; }   /* 마우스를 올렸을 때의 상자 · 펼친 상자와 같은 자리에서 시작 → 왼쪽 갈래 선과 겹치지 않음 */
+  .cBox .xb:hover::after { background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c3) 30%, transparent); }
+  .mdl .cBox .xb:focus-visible { outline: none; } .cBox .xb:focus-visible::after { outline: 2px solid #fff; }
   .xl.on { background: color-mix(in srgb, var(--c) 30%, #2a0a27); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c3) 42%, transparent), 0 8px 22px rgba(12, 2, 11, .3); }   /* 열린 상자: 카드 색을 옅게 섞은 바탕 */
-  .xl.on .xb:hover { background: none; box-shadow: none; }
+  .cBox .xl.on .xb:hover::after { background: none; box-shadow: none; }
   .xl.on .xb { color: #fff; font-weight: 700; } .xl.on .xb::before { background: #fff; box-shadow: 0 0 8px var(--c3); }
   .xl::after { content: ''; position: absolute; left: 13.5px; top: 34px; bottom: 16px; width: 1.5px; border-radius: 1px; background: linear-gradient(var(--c3), transparent); opacity: 0; transition: opacity .3s; }   /* 펼친 동안: 표시에서 아래로 이어지는 가는 선 */
   .xl.on::after { opacity: .6; }
@@ -479,7 +482,8 @@
     <div class="roadW"><div class="road" id="road"></div></div>
     <footer class="bot">
       <span class="lg" role="img" aria-label="딕스Dix"></span>
-      <small class="cr">Font: <a href="https://fontstruct.com/fontstructions/show/1637848" target="_blank" rel="noopener">Super Mario Maker 2</a> by Quinn Davis · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a><br>© 2026 JIHANG (딕스Dix). All rights reserved.</small>
+      <small class="cr">© 2026 JIHANG (딕스Dix) · <button type="button" class="crB" id="crB" aria-expanded="false" aria-controls="crT">Credits</button>
+        <span class="crT" id="crT" hidden>Font: <a href="https://fontstruct.com/fontstructions/show/1637848" target="_blank" rel="noopener">Super Mario Maker 2</a> by Quinn Davis · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a></span></small>
     </footer>
   </main>
 
@@ -770,7 +774,7 @@
     var g = L.querySelector(".tree"), o = L.getBoundingClientRect(), z = o.width / (L.offsetWidth || 1) || 1, d = "", last = -1, first = -1e9, R = 9, X = 6;
     Array.prototype.forEach.call(L.children, function (e) {
       var t = e.classList.contains("xl") ? e.querySelector(".xb") : e; if (!t.classList || !t.classList.contains("li") || t.classList.contains("h")) return;
-      var b = t.getBoundingClientRect(), y = (b.top - o.top) / z + parseFloat(getComputedStyle(t).paddingTop) + 12.5, x = (b.left - o.left) / z + (t.classList.contains("xb") ? (e.classList.contains("on") ? 3 : 3) : -7);
+      var b = t.getBoundingClientRect(), y = (b.top - o.top) / z + parseFloat(getComputedStyle(t).paddingTop) + 12.5, x = (b.left - o.left) / z + (t.classList.contains("xb") ? 1 : -9);
       if (first < -9e8) first = y; d += "M" + X + " " + (y - R) + "Q" + X + " " + y + " " + (X + R) + " " + y + "H" + x; last = y;
     });
     if (last < 0) { if (g) g.remove(); return; }
@@ -839,6 +843,10 @@
   $("mIn").addEventListener("scroll", moreChk, { passive: true });
   window.addEventListener("resize", function () { if (cur != null) moreChk(); });
   $("mMore").onclick = function () { var q = $("mIn"); q.scrollBy({ top: q.clientHeight * .7, behavior: "smooth" }); };
+  $("crB").onclick = function () {                                        // 바닥 Credits: 폰트 출처 펼치기 · 접기
+    var t = $("crT"); t.hidden = !t.hidden; this.setAttribute("aria-expanded", String(!t.hidden));
+    if (!t.hidden) t.closest(".bot").scrollIntoView({ block: "nearest" });
+  };
   $("mX").onclick = function () { closeModal(); };
   $("mPrev").onclick = function () { step(-1); };
   $("mNext").onclick = function () { step(1); };
