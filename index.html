@@ -190,7 +190,9 @@
   @keyframes rpPing { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
   /* 카드 (시안 5): 위 그림 띠 · 아래 제목 | 영문 이름 · 키워드 */
   .rc { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 16px; overflow: hidden; text-align: left; color: #fff; font: inherit; cursor: pointer;
-    background: color-mix(in srgb, var(--c) 16%, #1b0c1d); box-shadow: 0 10px 26px rgba(6, 1, 6, .35); transform: translateZ(0); transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s; }
+    background: color-mix(in srgb, color-mix(in srgb, var(--c) 22%, #1b0c1d) 50%, transparent);   /* 유리: 뒤 조명이 뿌옇게 비침 (스크롤이 무거우면 아래 backdrop-filter 줄만 지우기) */
+    -webkit-backdrop-filter: blur(7px) saturate(1.3); backdrop-filter: blur(7px) saturate(1.3);
+    box-shadow: 0 10px 26px rgba(6, 1, 6, .35); transform: translateZ(0); transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s; }
   .rc::after { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c3) 30%, transparent); pointer-events: none; transition: box-shadow .45s; }
   .rc:hover { transform: translateY(-5px); box-shadow: 0 18px 36px rgba(6, 1, 6, .5), 0 0 22px color-mix(in srgb, var(--c) 22%, transparent); }
   .rc:hover::after { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c3) 75%, transparent); }
@@ -200,7 +202,7 @@
   .rcI .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; opacity: 0; transition: opacity .4s, transform .5s cubic-bezier(.2, .8, .2, 1); }
   .rcI .ph.on { opacity: 1; }
   .rcI::after { content: ''; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, rgba(20, 6, 20, .35)); }
-  .rcB { display: block; padding: 13px 16px 14px; }
+  .rcB { display: block; padding: 13px 16px 14px; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--c3) 32%, transparent), inset 0 14px 22px -16px color-mix(in srgb, var(--c3) 45%, transparent); }   /* 유리 윗모서리에 비치는 얇은 빛 */
   .rcT { display: flex; align-items: baseline; gap: 10px; }
   .rcT .t { flex: 1; min-width: 0; font: 400 19px/1.25 var(--font-title); word-break: keep-all; overflow-wrap: anywhere; }
   .rcT .cp { flex: none; font: 400 12px/1 'Bungee', var(--font-body); letter-spacing: .1em; color: var(--c3); white-space: nowrap; }
@@ -297,7 +299,7 @@
   .mTop .cnt { display: none; }
   .mdl .mTi { display: flex; } .mdl .mTi::before { height: 17px; }
   .mdl { --font-body: 'SMM2', 'S-CoreDream', 'Apple SD Gothic Neo', sans-serif; --font-exo: var(--font-body); }
-  .mTop .no { font: 400 15px/1.3 var(--font-body); letter-spacing: .05em; color: color-mix(in srgb, var(--c3) 75%, #fff); }   /* 제목줄 순서 (WORK 1 OF 3): 테마 색 */
+  .mTop .no { font: 400 15px/1.3 var(--font-body); letter-spacing: .05em; color: color-mix(in srgb, var(--c3) 75%, #fff); }   /* 제목줄 순서 (EXPERIENCE 1 OF 3): 테마 색 */
   .mIn { display: block; }
   .cH { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 16px; align-items: start; } .cHt { padding-top: 4px; }
   .cH.big { grid-template-columns: 1fr; }
@@ -380,7 +382,7 @@
   .cBox .li.h { padding-left: 0; } .cBox .li.h::before { display: none; }
   .mLs:empty { display: none; }
   /* ---------- 펼치는 줄: 세부 내용이 있는 본문 줄은 누를 수 있고 (⌄) · 누르면 바로 아래로 그림 틀 + 글이 열림 ---------- */
-  .xl { position: relative; margin: 2px -10px 0; border-radius: 10px; transition: background .12s, box-shadow .12s; }
+  .xl { position: relative; margin: 0 -10px; border-radius: 10px; transition: background .12s, box-shadow .12s; }
   .xl + .li, .li + .xl, .xl + .xl { margin-top: 5px; }
   .cBox .xb { width: 100%; display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 27px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: inherit; }
   .cBox .xb::before { left: 12px; top: calc(6px + .85em - 7px); }
@@ -707,7 +709,7 @@
     var ws = list(), i = ws.indexOf(w);
     $("mdl").setAttribute("style", colorsOf(w, i));
     $("mCnt").textContent = "";
-    $("mT").textContent = "WORK " + (i + 1) + " OF " + ws.length;            // 직책은 본문에 있으니 제목줄엔 순서만
+    $("mT").textContent = "EXPERIENCE " + (i + 1) + " OF " + ws.length;            // 직책은 본문에 있으니 제목줄엔 순서만
     var body = w.body && w.body.trim() ? w.body : w.sum, kw = kwHtml(w), subs = (w.subs || []).filter(function (x) { return x && (x.body || x.img); });
     $("mTk").innerHTML = "";
     var tl = 0 && subs.length ? '<section class="cTl"><p class="cLb">타임라인</p><ol>' + subs.map(function (x, k) {
