@@ -163,15 +163,15 @@
   .chr { display: block; margin: 0 auto 10px; height: auto; -webkit-user-drag: none; user-select: none; }
   /* ---------- 세로 타임라인 목록: [날짜 | 점 · 세로선 | 카드] · 모든 줄 같은 크기 ---------- */
   .tl { position: relative; width: 100%; max-width: 680px; margin: 0 auto; padding: 34px 28px 40px; list-style: none; }
-  .tl { --lx: 41.5px; }
-  .tl::before { content: ''; position: absolute; left: var(--lx); top: var(--T, 50px); bottom: 20px; width: 3px; border-radius: 2px;
+  .tl { --lx: 42px; }
+  .tl::before { content: ''; position: absolute; left: var(--lx); top: var(--T, 50px); bottom: 20px; width: 2px; border-radius: 2px;
     background: linear-gradient(transparent, rgba(255, 236, 245, .95) 50%, transparent) 0 -90px / 100% 90px no-repeat, linear-gradient(rgba(255, 158, 200, .42), rgba(255, 158, 200, .22));
     animation: tlRun var(--D, 5s) linear infinite;
     -webkit-mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - 60px) no-repeat, repeating-linear-gradient(#000 0 3px, transparent 3px 8px) 0 100% / 100% 60px no-repeat;
     mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - 60px) no-repeat, repeating-linear-gradient(#000 0 3px, transparent 3px 8px) 0 100% / 100% 60px no-repeat; }   /* 세로선 · 끝은 점선 · 빛이 위에서 끝 점선까지 미끄러져 내려감 */
   @keyframes tlRun { 0% { background-position: 0 -90px, 0 0; } 80%, 100% { background-position: 0 calc(var(--H, 600) * 1px), 0 0; } }
   .rp { animation: rpFl var(--D, 5s) linear var(--dl, 99s) infinite; }   /* 빛이 지나갈 때 점도 반짝 */
-  @keyframes rpFl { 0%, 100% { transform: none; } 3% { transform: scale(1.35); background: #fff; box-shadow: 0 0 0 4px var(--bg), 0 0 18px 4px var(--c3); } 10% { transform: none; } }
+  @keyframes rpFl { 0%, 100% { transform: none; } 3% { transform: scale(1.18); background: #fff; box-shadow: 0 0 0 3px var(--bg), 0 0 14px 2px var(--c3); } 10% { transform: none; } }
   .tl.sk::before { animation: none; }
   .tl.sk .rcT .t { flex: none; width: 46%; height: 22px; border-radius: 6px; } .tl.sk .rcT .cp { display: none; }
   .tl.sk .rcK { width: 30%; height: 20px; margin-top: 10px; padding: 0; border-radius: 6px; } .tl.sk .rcK .kw { display: none; }
@@ -190,7 +190,7 @@
   .rd span { display: block; } .rd span::first-line { color: #fff; font-size: 16px; }   /* STEP 칸에서 줄바꿈(Alt+Enter)하면 두 줄 · 첫 줄은 흰색 */
   .rp { grid-column: 1; grid-row: 1; align-self: start; margin-top: 4.5px; }
   .rc { grid-column: 2; grid-row: 2; }   /* STEP */
-  .rp { justify-self: center; position: relative; z-index: 1; width: 14px; height: 14px; border-radius: 50%; background: var(--c3); box-shadow: 0 0 0 4px var(--bg), 0 0 12px color-mix(in srgb, var(--c3) 60%, transparent); }
+  .rp { justify-self: center; position: relative; z-index: 1; width: 14px; height: 14px; border-radius: 50%; background: var(--c3); box-shadow: 0 0 0 3px var(--bg), 0 0 12px color-mix(in srgb, var(--c3) 60%, transparent); }
   .row:first-child .rp::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--c3); animation: rpPing 2.2s ease-out infinite; }   /* 맨 위(최근) 점만 은은하게 퍼짐 */
   @keyframes rpPing { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
   /* 카드 (시안 5): 위 그림 띠 · 아래 제목 | 영문 이름 · 키워드 */
@@ -209,7 +209,7 @@
   /* 아래 글자 칸 = 거울: 위 그림이 그대로 뒤집혀 비치고(.rf) 테마 색을 한 겹 덮음 */
   .rcB { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: 14px; padding: 14px 16px 15px; overflow: hidden; }
   .rcB > * { position: relative; z-index: 1; }
-  .rcB .rf { position: absolute; z-index: 0; left: 0; top: -4px; width: 100%; aspect-ratio: 4 / 1; object-fit: cover; object-position: 50% 38%; transform: scaleY(-1); filter: blur(3.6px); opacity: 0; transition: opacity .4s; }
+  .rcB .rf { position: absolute; z-index: 0; left: 0; top: -4px; width: 100%; aspect-ratio: 4 / 1; object-fit: cover; object-position: 50% 38%; transform: scaleY(-1); filter: blur(3px); opacity: 0; transition: opacity .4s; }
   .rcB .rf.on { opacity: 1; }
   .rcB::before { content: ''; position: absolute; z-index: 1; inset: 0; --d: color-mix(in srgb, var(--c) 24%, #1b0c1d); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), inset 0 2px 5px rgba(255, 255, 255, .08);
     background: linear-gradient(90deg, color-mix(in srgb, var(--d) 62%, transparent), transparent 58%), linear-gradient(color-mix(in srgb, var(--d) 42%, transparent), color-mix(in srgb, var(--d) 90%, transparent)); }   /* 거울: 맞닿은 곳은 또렷하고 아래로 갈수록 어두워짐 */
@@ -228,7 +228,7 @@
   @keyframes skSh { to { background-position: -200% 0; } }
   @media (max-width: 759px) {   /* 휴대폰: [점 · 선 | 날짜 + 카드] */
     .tl { padding: 22px 16px 30px; }
-    .tl { --lx: 25.5px; } .tl::before { top: 44px; }
+    .tl { --lx: 26px; } .tl::before { top: 44px; }
     .row { grid-template-columns: 22px minmax(0, 1fr); column-gap: 12px; row-gap: 7px; } .row + .row { margin-top: 20px; }
     .rd { font-size: 11px; } .rd span::first-line { font-size: 14px; }
     .rp { width: 12px; height: 12px; margin-top: 4px; }
@@ -256,7 +256,7 @@
   .mdl { --c: #d9558f; --c2: #8a2f5c; --c3: #f3a9c9; position: relative; width: 100%; max-width: 580px; height: min(680px, calc(100vh - 44px)); height: min(680px, calc(100dvh - 44px));   /* 모든 항목 같은 높이 */ display: flex; flex-direction: column; overflow: hidden;
     border-radius: 14px 14px 0 0; --mb: color-mix(in srgb, var(--c) 11%, #1d0819); background: linear-gradient(180deg, color-mix(in srgb, var(--c) 17%, #1f0a1c), var(--mb) 60%); box-shadow: 0 0 0 4px rgba(22, 4, 20, .7), 0 -10px 60px rgba(8, 1, 7, .75);
     transform: translateY(102%); transition: transform .34s cubic-bezier(.5, 0, .8, .4); outline: none; }
-  .mdl::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; border: 2.5px solid var(--c3); border-bottom: 0; pointer-events: none; }   /* 외곽선: 카드 테두리와 같은 색 */
+  .mdl::after { content: ''; position: absolute; inset: 0; z-index: 6; border-radius: inherit; border: 2.5px solid var(--c3); border-bottom: 0; pointer-events: none; }   /* 외곽선: 카드 테두리와 같은 색 */
   .mbg.open .mdl { transform: none; transition: transform .62s cubic-bezier(.2, .9, .25, 1); }
   @media (min-width: 720px) and (min-height: 560px) {
     .mbg { justify-content: flex-end; padding: 0 clamp(48px, 12vw, 260px) 0 24px; }
@@ -453,28 +453,28 @@
     .rcB { clip-path: shape(from 0px 0px, hline to 100%, vline to calc(100% - var(--s) - var(--t)), curve to calc(100% - 0px - .707*var(--t)) calc(100% - var(--s) + .707*var(--t)) with 100% calc(100% - var(--s)), line to calc(100% - var(--s) + .707*var(--t)) calc(100% - 0px - .707*var(--t)), curve to calc(100% - var(--s) - var(--t)) 100% with calc(100% - var(--s)) 100%, hline to calc(var(--s) + var(--t)), curve to calc(var(--s) - .707*var(--t)) calc(100% - 0px - .707*var(--t)) with calc(var(--s)) 100%, line to calc(0px + .707*var(--t)) calc(100% - var(--s) + .707*var(--t)), curve to 0px calc(100% - var(--s) - var(--t)) with 0px calc(100% - var(--s)), close); }
     .rc::after, .kw::after, .rcG::after, .mImg::after, .dtImg::after, .mMore button::after, .mdl::after, .mdl .cBox .xl::before, .band .bc::after {
       content: ''; position: absolute; inset: 0; border: 0; border-radius: 0; box-shadow: none; background: var(--rg); pointer-events: none; clip-path: shape(evenodd from calc(var(--s) + var(--t)) 0px, hline to calc(100% - var(--s) - var(--t)), curve to calc(100% - var(--s) + .707*var(--t)) calc(0px + .707*var(--t)) with calc(100% - var(--s)) 0px, line to calc(100% - 0px - .707*var(--t)) calc(var(--s) - .707*var(--t)), curve to 100% calc(var(--s) + var(--t)) with 100% calc(var(--s)), vline to calc(100% - var(--s) - var(--t)), curve to calc(100% - 0px - .707*var(--t)) calc(100% - var(--s) + .707*var(--t)) with 100% calc(100% - var(--s)), line to calc(100% - var(--s) + .707*var(--t)) calc(100% - 0px - .707*var(--t)), curve to calc(100% - var(--s) - var(--t)) 100% with calc(100% - var(--s)) 100%, hline to calc(var(--s) + var(--t)), curve to calc(var(--s) - .707*var(--t)) calc(100% - 0px - .707*var(--t)) with calc(var(--s)) 100%, line to calc(0px + .707*var(--t)) calc(100% - var(--s) + .707*var(--t)), curve to 0px calc(100% - var(--s) - var(--t)) with 0px calc(100% - var(--s)), vline to calc(var(--s) + var(--t)), curve to calc(0px + .707*var(--t)) calc(var(--s) - .707*var(--t)) with 0px calc(var(--s)), line to calc(var(--s) - .707*var(--t)) calc(0px + .707*var(--t)), curve to calc(var(--s) + var(--t)) 0px with calc(var(--s)) 0px, close, move to calc((var(--s) + .414*var(--w)) + var(--t)) var(--w), hline to calc(100% - (var(--s) + .414*var(--w)) - var(--t)), curve to calc(100% - (var(--s) + .414*var(--w)) + .707*var(--t)) calc(var(--w) + .707*var(--t)) with calc(100% - (var(--s) + .414*var(--w))) var(--w), line to calc(100% - var(--w) - .707*var(--t)) calc((var(--s) + .414*var(--w)) - .707*var(--t)), curve to calc(100% - var(--w)) calc((var(--s) + .414*var(--w)) + var(--t)) with calc(100% - var(--w)) calc((var(--s) + .414*var(--w))), vline to calc(100% - (var(--s) + .414*var(--w)) - var(--t)), curve to calc(100% - var(--w) - .707*var(--t)) calc(100% - (var(--s) + .414*var(--w)) + .707*var(--t)) with calc(100% - var(--w)) calc(100% - (var(--s) + .414*var(--w))), line to calc(100% - (var(--s) + .414*var(--w)) + .707*var(--t)) calc(100% - var(--w) - .707*var(--t)), curve to calc(100% - (var(--s) + .414*var(--w)) - var(--t)) calc(100% - var(--w)) with calc(100% - (var(--s) + .414*var(--w))) calc(100% - var(--w)), hline to calc((var(--s) + .414*var(--w)) + var(--t)), curve to calc((var(--s) + .414*var(--w)) - .707*var(--t)) calc(100% - var(--w) - .707*var(--t)) with calc((var(--s) + .414*var(--w))) calc(100% - var(--w)), line to calc(var(--w) + .707*var(--t)) calc(100% - (var(--s) + .414*var(--w)) + .707*var(--t)), curve to var(--w) calc(100% - (var(--s) + .414*var(--w)) - var(--t)) with var(--w) calc(100% - (var(--s) + .414*var(--w))), vline to calc((var(--s) + .414*var(--w)) + var(--t)), curve to calc(var(--w) + .707*var(--t)) calc((var(--s) + .414*var(--w)) - .707*var(--t)) with var(--w) calc((var(--s) + .414*var(--w))), line to calc((var(--s) + .414*var(--w)) - .707*var(--t)) calc(var(--w) + .707*var(--t)), curve to calc((var(--s) + .414*var(--w)) + var(--t)) var(--w) with calc((var(--s) + .414*var(--w))) var(--w), close); }
-    .rc { --s: 16px; --t: 5px; --w: 1px; --rg: color-mix(in srgb, var(--c3) 34%, transparent); overflow: visible; background: none; border-radius: 22px; }
+    .rc { --s: 16px; --t: 2.5px; --w: 1px; --rg: color-mix(in srgb, var(--c3) 34%, transparent); overflow: visible; background: none; border-radius: 22px; }
     .rc::after { transition: background .45s; }
     .rc:hover::after { --w: 1.5px; --rg: color-mix(in srgb, var(--c3) 80%, transparent); box-shadow: none; }
     .rc:focus-visible { outline: none; } .rc:focus-visible::after { inset: -5px; --s: 19px; --w: 2px; --rg: #fff; }
     .rcB { background: color-mix(in srgb, var(--c) 24%, #1b0c1d); }
-    .kw { position: relative; --s: 5px; --t: 1.6px; --w: 1px; --rg: color-mix(in srgb, var(--c3) 42%, transparent); }
-    .rcB .rcG { --s: 7px; --t: 2.6px; --w: 1.8px; --rg: rgba(255, 255, 255, .28); border-radius: 0; box-shadow: none; }
-    .ver { --s: 4px; --t: 1.4px; } .tl.sk .rcT .t, .tl.sk .rcK { --s: 5px; --t: 1.6px; }
-    .mdl { --s: 17px; --t: 5px; } .mdl::after { bottom: -30px; --w: 2.5px; --rg: var(--c3); }
-    .mImg, .dtImg { --s: 12px; --t: 4px; --w: 3px; --rg: rgba(255, 255, 255, .24); } .dtImg { --s: 10px; --t: 3.4px; }
-    .zm { --s: 6px; --t: 2px; } .mMore button { position: relative; --s: 9px; --t: 3px; --w: 1.5px; --rg: color-mix(in srgb, var(--c3) 45%, transparent); }
-    #gate button { --s: 13px; --t: 4px; box-shadow: inset 0 -4px 0 rgba(160, 80, 0, .45); }
-    .mdl .cBox .dtIn { --s: 10px; --t: 3.4px; }
-    .mdl .cBox .xl::after, .cBox .xb::after, .mdl .cBox .xl::before { --s: 11px; --t: 3.6px; --w: 1px; --rg: color-mix(in srgb, var(--c3) 32%, transparent); }
+    .kw { position: relative; --s: 5px; --t: 0.8px; --w: 1px; --rg: color-mix(in srgb, var(--c3) 42%, transparent); }
+    .rcB .rcG { --s: 7px; --t: 1.3px; --w: 1.8px; --rg: rgba(255, 255, 255, .28); border-radius: 0; box-shadow: none; }
+    .ver { --s: 4px; --t: 0.7px; } .tl.sk .rcT .t, .tl.sk .rcK { --s: 5px; --t: 0.8px; }
+    .mdl { --s: 17px; --t: 2.5px; } .mdl::after { z-index: 6; bottom: -30px; --w: 2.5px; --rg: var(--c3); }
+    .mImg, .dtImg { --s: 12px; --t: 2px; --w: 3px; --rg: rgba(255, 255, 255, .24); } .dtImg { --s: 10px; --t: 1.7px; }
+    .zm { --s: 6px; --t: 1px; } .mMore button { position: relative; --s: 9px; --t: 1.5px; --w: 1.5px; --rg: color-mix(in srgb, var(--c3) 45%, transparent); }
+    #gate button { --s: 13px; --t: 2px; box-shadow: inset 0 -4px 0 rgba(160, 80, 0, .45); }
+    .mdl .cBox .dtIn { --s: 10px; --t: 1.7px; }
+    .mdl .cBox .xl::after, .cBox .xb::after, .mdl .cBox .xl::before { --s: 11px; --t: 1.8px; --w: 1px; --rg: color-mix(in srgb, var(--c3) 32%, transparent); }
     .cBox .xb:hover::after { box-shadow: none; }
     .mdl .cBox .xl::before { inset: -3px 0 -3px 4px; opacity: 0; transition: opacity .1s; } .mdl .cBox .xl.on::before { inset: -3px 0 0 4px; }
     .mdl .cBox .xl:has(> .xb:hover)::before, .mdl .cBox .xl.on::before, .mdl .cBox .xl:has(> .xb:focus-visible)::before { opacity: 1; }
     .cBox .xb:focus-visible::after { outline: none; } .mdl .cBox .xl:has(> .xb:focus-visible)::before { --w: 1.6px; --rg: rgba(255, 255, 255, .85); }
     /* 맨 위 로고: 흰 판 + 분홍 테두리 */
     .band .bc { position: relative; border-radius: 0; background: none; box-shadow: none; filter: drop-shadow(0 0 1px rgba(240, 122, 171, .9)) drop-shadow(0 3px 5px rgba(150, 40, 100, .28)); }
-    .band .bc::before { content: ''; position: absolute; inset: -5px; background: #fff; --s: 16px; --t: 5px; }
-    .band .bc::after { inset: -1.5px; --s: 14px; --t: 4.4px; --w: 2px; --rg: #f07aab; }
+    .band .bc::before { content: ''; position: absolute; inset: -5px; background: #fff; --s: 16px; --t: 2.5px; }
+    .band .bc::after { inset: -1.5px; --s: 14px; --t: 2.2px; --w: 2px; --rg: #f07aab; }
     .band .bLogo { position: relative; z-index: 1; }
   }
   /* 모바일: 글자를 전반적으로 조금 작게 · 맡은 일 아래 줄에 태그 */
@@ -702,7 +702,7 @@
     t.style.setProperty("--T", T + "px"); t.style.setProperty("--H", H); t.style.setProperty("--D", D + "s");
     Array.prototype.forEach.call(ps, function (p) { var k = (cy(p) - T + 45) / (H + 90); p.style.setProperty("--dl", (k * .8 * D - .12).toFixed(3) + "s"); });
   }
-  var SITE_VER = "v30";                                                    // ← 고칠 때마다 1씩 올림 (어느 버전이 떠 있는지 바로 보임)
+  var SITE_VER = "v31";                                                    // ← 고칠 때마다 1씩 올림 (어느 버전이 떠 있는지 바로 보임)
   $("ver").textContent = SITE_VER;
   function render() {
     var ws = data.works || [], road = $("road");
