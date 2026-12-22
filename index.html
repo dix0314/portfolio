@@ -66,7 +66,7 @@
 
   /* ---------- 맨 위 띠 (소식 사이트와 같은 그림 · 로고 · 시계 자리만 비움) ---------- */
   .bandWrap { position: relative; flex: none; width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 12px; }
-  .ver { position: absolute; z-index: 6; top: calc(6px + env(safe-area-inset-top)); right: 20px; padding: 2px 7px; border-radius: 6px; background: rgba(20, 3, 18, .55); font: 600 10px/1.4 'Exo 2', sans-serif; letter-spacing: .04em; color: rgba(255, 230, 242, .8); pointer-events: none; }   /* 버전 · 올린 날짜 */
+  .ver { position: absolute; z-index: 6; top: calc(6px + env(safe-area-inset-top)); right: 20px; padding: 2px 7px; border-radius: 6px; background: rgba(20, 3, 18, .55); font: 600 10px/1.4 'Exo 2', sans-serif; letter-spacing: .04em; color: rgba(255, 230, 242, .8); pointer-events: none; }   /* 버전 */
   #bandBox { position: relative; isolation: isolate; min-height: calc(70px + env(safe-area-inset-top)); }
   .band { position: relative; margin: 0 -12px; height: calc(70px + env(safe-area-inset-top)); box-sizing: border-box; display: flex; align-items: stretch; overflow: hidden;
     background: repeating-linear-gradient(-45deg, rgba(214, 92, 152, .14) 0 1.5px, transparent 1.5px 8px), #fbeef6;
@@ -143,11 +143,11 @@
   .en { position: relative; top: .07em; }   /* 제목 속 영어: 제목 글꼴 그대로 · 조금 아래로 내려 한글과 줄 맞춤 */   /* 제목 속 영어 */
 
   /* ---------- 아래: [받는 사람] · [작은 지도] · [로고] ---------- */
-  .bot .cr { font: 400 8px/1.45 'Exo 2', var(--font-body); letter-spacing: .02em; color: rgba(226, 185, 211, .32); text-align: center; } .bot .cr a { color: inherit; }
+  .bot .cr { font: 400 9px/1.6 'SMM2', var(--font-body); letter-spacing: .05em; color: rgba(226, 185, 211, .32); text-align: center; } .bot .cr a { color: inherit; white-space: nowrap; }
   .crB { position: relative; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: rgba(226, 185, 211, .6); text-decoration: underline; text-underline-offset: 2px; }
   .crB::before { content: ''; position: absolute; inset: -12px -14px; }   /* 누르는 자리는 더 넓게 */
   .crB:hover, .crB[aria-expanded="true"] { color: #ffd0e6; } .crB:focus-visible { outline: 1.5px solid #fff; outline-offset: 3px; border-radius: 2px; }
-  .bot .crT { display: block; margin-top: 7px; font-size: 10px; color: rgba(240, 210, 228, .8); }   /* 누르면 나오는 폰트 출처 (CC BY-NC-SA 표시 의무 · 지우지 말 것) */
+  .bot .crT { display: block; margin-top: 7px; font-size: 11px; color: rgba(240, 210, 228, .8); }   /* 누르면 나오는 폰트 출처 (CC BY-NC-SA 표시 의무 · 지우지 말 것) */
   .bot { flex: none; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; padding: 8px 24px calc(20px + env(safe-area-inset-bottom)); }
   /* 로고: 튀지 않게 바탕에 스민 옅은 분홍 한 색 */
   .bot .lg { display: block; width: 60px; aspect-ratio: 488 / 326; background: rgba(226, 185, 211, .38);
@@ -209,7 +209,7 @@
   .rcK { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; padding-right: 34px; }
   .rcK .kw { font-size: 11px; }
   .rcK .kw, .tKw .kw { background: color-mix(in srgb, var(--c3) 15%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c3) 38%, transparent); color: color-mix(in srgb, var(--c3) 55%, #fff); }
-  .rcG { position: absolute; right: 14px; bottom: 14px; width: 22px; height: 22px; color: color-mix(in srgb, var(--c) 70%, #0e030c); filter: drop-shadow(0 1px 0 color-mix(in srgb, var(--c3) 40%, transparent)) drop-shadow(0 -1px 0 rgba(0, 0, 0, .6)); transition: color .2s, transform .25s; }   /* 열기 표시 · 카드에 파인 듯한 돋보기 */   /* 열기 표시 (오른쪽 아래 ↗) */
+  .rcG { position: absolute; right: 14px; bottom: 14px; width: 22px; height: 22px; color: color-mix(in srgb, var(--c) 70%, #0e030c); filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .45)); transition: color .2s, transform .25s; }   /* 열기 표시 (돋보기) · 그림자는 아래로 옅게만: 진하면 가장자리가 잘려 보임 */
   .rc:hover .rcG { color: var(--c3); transform: scale(1.12); }
   .tl.sk .rc { pointer-events: none; } .tl.sk .rcI, .tl.sk .rcT .t, .tl.sk .rcK, .tl.sk .rd span { background: linear-gradient(90deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .11), rgba(255, 255, 255, .05)) 0 0 / 200% 100%; animation: skSh 1.4s linear infinite; color: transparent; border-radius: 6px; }
   .tl.sk .rcI { border-radius: 0; } .tl.sk .rd span { display: block; width: 150px; height: 13px; margin: 2px 0; border-radius: 4px; } .tl.sk .rd .s2 { width: 72px; margin-top: 6px; }
@@ -392,7 +392,7 @@
   .mdl .cBox .xb:focus-visible { outline: none; } .cBox .xb:focus-visible::after { outline: 2px solid #fff; }
   .xl.on { background: color-mix(in srgb, var(--c) 30%, #2a0a27); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c3) 42%, transparent), 0 8px 22px rgba(12, 2, 11, .3); }   /* 열린 상자: 카드 색을 옅게 섞은 바탕 */
   .cBox .xl.on .xb:hover::after { background: none; box-shadow: none; }
-  .xl.on .xb { color: #fff; font-weight: 700; } .xl.on .xb::before { background: #fff; box-shadow: 0 0 8px var(--c3); }
+  .xl.on .xb { color: #fff; } .xl.on .xb::before { background: #fff; box-shadow: 0 0 8px var(--c3); }
   .xl::after { content: ''; position: absolute; left: 13.5px; top: 34px; bottom: 16px; width: 1.5px; border-radius: 1px; background: linear-gradient(var(--c3), transparent); opacity: 0; transition: opacity .3s; }   /* 펼친 동안: 표시에서 아래로 이어지는 가는 선 */
   .xl.on::after { opacity: .6; }
   /* 열기 표시: 글 바로 옆 작은 캡슐 속 점 세 개 (…) → 열리면 분홍으로 채워지며 점이 모여 한 줄(—) */
@@ -414,14 +414,14 @@
   .dtImg img { display: block; width: 100%; }
   .dtL { margin: 0; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; font-size: .9em; color: rgba(255, 240, 247, .9); }
   .cBox .gp { display: block; height: 8px; }
-  .cBox a { color: #ffd0e6; font-weight: 700; word-break: break-all; }
+  .cBox a { color: #ffd0e6; word-break: break-all; }
   mark.hl { font: inherit; color: inherit; padding: 0 0 2px; margin: 0; border-radius: 0; text-shadow: none; background: linear-gradient(#ff9ec4, #ff9ec4) 0 calc(100% - 1px) / 100% 1.5px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   mark.hl > span { color: #ffc96b; -webkit-text-fill-color: transparent; background: linear-gradient(90deg, #ffd36b, #ff9ec4 50%, #ffd36b) 0 0 / 5em 100% repeat-x; -webkit-background-clip: text; background-clip: text; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-  strong.em { font-weight: 600; color: #ffe08f; padding-bottom: 2px; background: linear-gradient(rgba(255, 224, 143, .75), rgba(255, 224, 143, .75)) 0 100% / 100% 1.5px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }   /* <강조>내용> : 부드러운 노랑 + 밑줄 */
-  b.sub { font-weight: 500; font-size: 1.22em; line-height: 1.5; color: #fff; letter-spacing: -.2px; }
+  strong.em { font-weight: inherit; color: #ffe08f; padding-bottom: 2px; background: linear-gradient(rgba(255, 224, 143, .75), rgba(255, 224, 143, .75)) 0 100% / 100% 1.5px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }   /* <강조>내용> : 부드러운 노랑 + 밑줄 */
+  b.sub { font-weight: inherit; font-size: 1.22em; line-height: 1.5; color: #fff; letter-spacing: -.2px; }
   .dim { position: relative; top: -2.5px; font-size: calc(1em - 1.3px); color: rgba(255, 234, 245, .4); }
   .num { display: inline-flex; align-items: center; justify-content: center; min-width: 1.45em; height: 1.45em; padding: .09em .22em 0; margin: 0 .12em; border-radius: .38em; vertical-align: .14em;
-    background: linear-gradient(180deg, #ec6ba5, #cc3a7c); color: #fff; font: 800 .8em/1 var(--font-body); letter-spacing: 0; box-shadow: 0 1.5px 0 #861c4f; }
+    background: linear-gradient(180deg, #ec6ba5, #cc3a7c); color: #fff; font: 500 .8em/1 var(--font-body); letter-spacing: 0; box-shadow: 0 1.5px 0 #861c4f; }
   /* ---------- PC(마우스): 화면 크기에 맞춰 크게 (소식 사이트와 같은 배율 1.15 ~ 1.6배) ---------- */
   html.pc main { zoom: var(--pcz, 1.15); min-height: calc(100vh / var(--pcz, 1.15)); min-height: calc(100dvh / var(--pcz, 1.15)); }
   @media (min-width: 900px) { html.pc .mbg { padding-right: clamp(60px, 19vw, 430px); } html.pc .mdl { width: 560px; } }   /* PC 창: 고정 폭 · 오른쪽에서 안쪽으로 */
@@ -485,8 +485,8 @@
     <div class="roadW"><div class="road" id="road"></div></div>
     <footer class="bot">
       <span class="lg" role="img" aria-label="딕스Dix"></span>
-      <small class="cr">© 2026 JIHANG (딕스Dix) · <button type="button" class="crB" id="crB" aria-expanded="false" aria-controls="crT">Credits</button>
-        <span class="crT" id="crT" hidden>Font: <a href="https://fontstruct.com/fontstructions/show/1637848" target="_blank" rel="noopener">Super Mario Maker 2</a> by Quinn Davis · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a></span></small>
+      <small class="cr">© 2026 JIHANG · <button type="button" class="crB" id="crB" aria-expanded="false" aria-controls="crT">CREDITS</button>
+        <span class="crT" id="crT" hidden>FONT: <a href="https://fontstruct.com/fontstructions/show/1637848" target="_blank" rel="noopener">SUPER MARIO MAKER 2</a> BY QUINN DAVIS · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a></span></small>
     </footer>
   </main>
 
@@ -661,10 +661,8 @@
     t.style.setProperty("--T", T + "px"); t.style.setProperty("--H", H); t.style.setProperty("--D", D + "s");
     Array.prototype.forEach.call(ps, function (p) { var k = (cy(p) - T + 45) / (H + 90); p.style.setProperty("--dl", (k * .8 * D - .12).toFixed(3) + "s"); });
   }
-  var SITE_VER = "v25";                                                    // ← 올릴 때마다 숫자를 바꾸면 어느 버전이 떠 있는지 바로 보임
-  (function () { var d = new Date(document.lastModified); if (Math.abs(Date.now() - d) < 60000) d = NaN;   // 서버가 수정 시각을 안 주면 브라우저가 지금 시각을 대신 줌 → 틀린 날짜 대신 버전만
-    var p = function (n) { return (n < 10 ? "0" : "") + n; };
-    $("ver").textContent = SITE_VER + (isNaN(d) ? "" : " · " + String(d.getFullYear()).slice(2) + "." + p(d.getMonth() + 1) + "." + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes())); })();
+  var SITE_VER = "v26";                                                    // ← 고칠 때마다 1씩 올림 (어느 버전이 떠 있는지 바로 보임)
+  $("ver").textContent = SITE_VER;
   function render() {
     var ws = data.works || [], road = $("road");
     var sig = JSON.stringify([data.user, ws]);
