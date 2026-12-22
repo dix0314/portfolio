@@ -36,6 +36,7 @@
   /* Super Mario Maker 2 by Quinn Davis · CC BY-NC-SA 3.0 (fonts/license.txt) · 숫자는 어디서나, 창 안에서는 영문까지 */
   @font-face { font-family: 'Exo Num'; src: url('fonts/super-mario-maker-2.woff2') format('woff2'), url('fonts/super-mario-maker-2.otf') format('opentype'); font-display: swap; unicode-range: U+30-39; size-adjust: 88%; ascent-override: 82%; descent-override: 20%; line-gap-override: 0%; }
   @font-face { font-family: 'SMM2'; src: url('fonts/super-mario-maker-2.woff2') format('woff2'), url('fonts/super-mario-maker-2.otf') format('opentype'); font-display: swap; unicode-range: U+20-7E, U+A0-FF; size-adjust: 88%; ascent-override: 82%; descent-override: 20%; line-gap-override: 0%; }   /* 같은 파일 · 본문 글꼴 속 숫자만 Exo 2 */
+  @font-face { font-family: 'SMM2 Body'; src: url('fonts/super-mario-maker-2.woff2') format('woff2'), url('fonts/super-mario-maker-2.otf') format('opentype'); font-display: swap; unicode-range: U+20-7E, U+A0-FF; size-adjust: 95%; ascent-override: 76%; descent-override: 18.5%; line-gap-override: 0%; }   /* 같은 파일 · 상세 창 본문용: 한글 옆에서 작아 보이지 않게 살짝 크게 (크기는 size-adjust) */
 
   /* =============================================================
      JIHANG PORTFOLIO — 세로 타임라인
@@ -299,6 +300,7 @@
   .mTop .cnt { display: none; }
   .mdl .mTi { display: flex; } .mdl .mTi::before { height: 17px; }
   .mdl { --font-body: 'SMM2', 'S-CoreDream', 'Apple SD Gothic Neo', sans-serif; --font-exo: var(--font-body); }
+  .cBox { --font-body: 'SMM2 Body', 'S-CoreDream', 'Apple SD Gothic Neo', sans-serif; }   /* 본문의 영문 · 숫자 */
   .mTop .no { font: 400 15px/1.3 var(--font-body); letter-spacing: .05em; color: color-mix(in srgb, var(--c3) 75%, #fff); }   /* 제목줄 순서 (EXPERIENCE 1 OF 3): 테마 색 */
   .mIn { display: block; }
   .cH { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 16px; align-items: start; } .cHt { padding-top: 4px; }
@@ -375,11 +377,10 @@
   .zm svg { width: 14px; height: 14px; } .mImg:hover .zm, .dtImg:hover .zm { opacity: 1; background: rgba(30, 6, 26, .75); }
   .big .zm .a { display: none; } .zm .b { display: none; } .big .zm .b { display: block; }
   .mKw { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
-  /* 줄마다 앞에 작은 빗금 (로드맵 끝 · 맨 위 띠와 같은 모양) · 줄이 넘쳐 내려가도 글자끼리 줄 맞춤 · <부제> 줄은 표시 없음 */
+  /* 줄마다 앞에 작은 빗금 (로드맵 끝 · 맨 위 띠와 같은 모양) · 줄이 넘쳐 내려가도 글자끼리 줄 맞춤 */
   .cBox .li { position: relative; display: block; padding-left: 17px; }
   .cBox .li + .li { margin-top: 5px; }
   .cBox .li::before { content: ''; position: absolute; left: 2px; top: calc(.85em - 7px); width: 4px; height: 12px; border-radius: 1px; background: var(--c3); transform: skewX(-22deg); }
-  .cBox .li.h { padding-left: 0; } .cBox .li.h::before { display: none; }
   .mLs:empty { display: none; }
   /* ---------- 펼치는 줄: 세부 내용이 있는 본문 줄은 누를 수 있고 (⌄) · 누르면 바로 아래로 그림 틀 + 글이 열림 ---------- */
   .xl { position: relative; margin: 0 -10px; border-radius: 10px; transition: background .12s, box-shadow .12s; }
@@ -418,10 +419,7 @@
   mark.hl { font: inherit; color: inherit; padding: 0 0 2px; margin: 0; border-radius: 0; text-shadow: none; background: linear-gradient(#ff9ec4, #ff9ec4) 0 calc(100% - 1px) / 100% 1.5px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   mark.hl > span { color: #ffc96b; -webkit-text-fill-color: transparent; background: linear-gradient(90deg, #ffd36b, #ff9ec4 50%, #ffd36b) 0 0 / 5em 100% repeat-x; -webkit-background-clip: text; background-clip: text; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   strong.em { font-weight: inherit; color: #ffe08f; padding-bottom: 2px; background: linear-gradient(rgba(255, 224, 143, .75), rgba(255, 224, 143, .75)) 0 100% / 100% 1.5px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }   /* <강조>내용> : 부드러운 노랑 + 밑줄 */
-  b.sub { font-weight: inherit; font-size: 1.22em; line-height: 1.5; color: #fff; letter-spacing: -.2px; }
   .dim { position: relative; top: -2.5px; font-size: calc(1em - 1.3px); color: rgba(255, 234, 245, .4); }
-  .num { display: inline-flex; align-items: center; justify-content: center; min-width: 1.45em; height: 1.45em; padding: .09em .22em 0; margin: 0 .12em; border-radius: .38em; vertical-align: .14em;
-    background: linear-gradient(180deg, #ec6ba5, #cc3a7c); color: #fff; font: 500 .8em/1 var(--font-body); letter-spacing: 0; box-shadow: 0 1.5px 0 #861c4f; }
   /* ---------- PC(마우스): 화면 크기에 맞춰 크게 (소식 사이트와 같은 배율 1.15 ~ 1.6배) ---------- */
   html.pc main { zoom: var(--pcz, 1.15); min-height: calc(100vh / var(--pcz, 1.15)); min-height: calc(100dvh / var(--pcz, 1.15)); }
   @media (min-width: 900px) { html.pc .mbg { padding-right: clamp(60px, 19vw, 430px); } html.pc .mdl { width: 560px; } }   /* PC 창: 고정 폭 · 오른쪽에서 안쪽으로 */
@@ -606,10 +604,9 @@
   }
 
   // ---------- 글자 효과 · 링크 (소식 사이트와 같은 규칙) ----------
-  var FX_TAG = { "마커": ['<mark class="hl"><span>', "</span></mark>"], "부제": ['<b class="sub">', "</b>"], "흐림": ['<span class="dim">', "</span>"], "강조": ['<strong class="em">', "</strong>"] };
+  var FX_TAG = { "마커": ['<mark class="hl"><span>', "</span></mark>"], "흐림": ['<span class="dim">', "</span>"], "강조": ['<strong class="em">', "</strong>"] };
   function marks(h) {
-    h = h.replace(/&lt;넘버(\d{1,3})&gt;/g, '<span class="num">$1</span>');
-    var parts = [], open = [], re = /&lt;(마커|부제|흐림|강조)&gt;|&gt;/g, last = 0, m;
+    var parts = [], open = [], re = /&lt;(마커|흐림|강조)&gt;|&gt;/g, last = 0, m;
     while ((m = re.exec(h))) {
       if (m[1]) { parts.push(h.slice(last, m.index)); open.push({ k: m[1], i: parts.length }); parts.push(m[0]); }
       else if (!open.length || /[\s=-]/.test(h.charAt(m.index - 1))) continue;
@@ -661,7 +658,7 @@
     t.style.setProperty("--T", T + "px"); t.style.setProperty("--H", H); t.style.setProperty("--D", D + "s");
     Array.prototype.forEach.call(ps, function (p) { var k = (cy(p) - T + 45) / (H + 90); p.style.setProperty("--dl", (k * .8 * D - .12).toFixed(3) + "s"); });
   }
-  var SITE_VER = "v26";                                                    // ← 고칠 때마다 1씩 올림 (어느 버전이 떠 있는지 바로 보임)
+  var SITE_VER = "v27";                                                    // ← 고칠 때마다 1씩 올림 (어느 버전이 떠 있는지 바로 보임)
   $("ver").textContent = SITE_VER;
   function render() {
     var ws = data.works || [], road = $("road");
@@ -745,15 +742,14 @@
     var k = 0, used = [], h = String(body || "").replace(/\r/g, "").replace(/^\n+|\n+$/g, "").split("\n").map(function (l) {
       if (!body) return "";
       if (!l.trim()) return '<span class="gp"></span>';
-      var head = /^\s*<부제>/.test(l), t = linkify(l.replace(/^\s*[-–—•·*]\s*/, "").trim());
-      if (head) return '<span class="li h">' + t + "</span>";
+      var t = linkify(l.replace(/^\s*[-–—•·*]\s*/, "").trim());
       var x = subAt(subs, k++); if (!x) return '<span class="li">' + t + "</span>";
       used.push(x); return openRow(t, x, "xl" + k);
     }).join("");
     subs.forEach(function (x, i) {                                         // 맞는 줄이 없는 세부 줄: 첫 줄을 제목으로 맨 아래에
       if (used.indexOf(x) >= 0) return;
       var L = String(x.body || "").split("\n"), t = (L.shift() || "").trim() || "세부 " + (i + 1);
-      h += openRow(linkify(t.replace(/^\s*<부제>/, "")), { img: x.img, body: L.join("\n").trim() }, "xe" + i);
+      h += openRow(linkify(t), { img: x.img, body: L.join("\n").trim() }, "xe" + i);
     });
     return h;
   }
