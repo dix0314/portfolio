@@ -494,7 +494,7 @@
   }
   /* 컴퓨터에서 '애니메이션 효과'를 꺼 둔 경우: 먼저 모두 끄고, 아래에 적은 것만 다시 켬 (순서 바꾸지 말 것) */
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; transition-delay: 0s !important; }   /* 0s 여야 함: .01ms 로 두면 여백 · 간격까지 한두 프레임 늦게 바뀌어 화면이 두 번 튐 */
     .mdl { transition: transform .34s cubic-bezier(.5, 0, .8, .4) !important; } .mbg.open .mdl { transition: transform .62s cubic-bezier(.2, .9, .25, 1) !important; } .mbg::before { transition: opacity .3s !important; }   /* 창이 아래에서 올라오고 내려가는 움직임 */
     .who.in { animation: whoIn 1s cubic-bezier(.3, .6, .2, 1) both !important; }
     .tilt i { animation: tiltIn 1.5s .15s ease-out both !important; }
@@ -713,7 +713,7 @@
     t.style.setProperty("--T", T + "px"); t.style.setProperty("--H", H); t.style.setProperty("--D", D + "s");
     Array.prototype.forEach.call(ps, function (p) { var k = (cy(p) - T + 45) / (H + 90); p.style.setProperty("--dl", (k * .8 * D - .12).toFixed(3) + "s"); });
   }
-  var SITE_VER = "v39";                                                    // ← 고칠 때마다 1씩 올림 (어느 버전이 떠 있는지 바로 보임)
+  var SITE_VER = "v40";                                                    // ← 고칠 때마다 1씩 올림 (어느 버전이 떠 있는지 바로 보임)
   $("ver").textContent = SITE_VER;
   function render() {
     var ws = data.works || [], road = $("road");
@@ -891,7 +891,7 @@
     if (im && im.naturalHeight) f.style.setProperty("--ar", (im.naturalWidth / im.naturalHeight).toFixed(4));
     f.classList.toggle("big", big); if (hd) hd.classList.toggle("big", big);
     tree(); moreChk();
-    if (!f.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!f.animate) return;                                                // 윈도우 애니메이션이 꺼져 있어도 이 움직임은 살림 (창 열기와 같은 기준)
     var f1 = R(f), mb = parseFloat(getComputedStyle(f).marginBottom) || 0, o = { duration: 340, easing: "cubic-bezier(.4, 0, .2, 1)", fill: "both" };
     var a = { width: f0.width / z + "px", height: f0.height / z + "px" }, b = { width: f1.width / z + "px", height: f1.height / z + "px" };
     if (hd) {                                                              // 위 그림: 차지하는 자리는 새 크기로 고정해 두고 그림만 커짐 · 글은 옛 자리에서 새 자리로
