@@ -390,6 +390,9 @@
   .mImg img { display: block; width: 100%; height: auto; max-height: calc(44vh / var(--mz, 1)); object-fit: contain; }
   .mImg img:not(.bl), .dtImg img { position: relative; aspect-ratio: 2.3 / 1; height: auto; max-height: none; object-fit: cover; object-position: 50% 38%; }   /* 평소: 창 너비 그대로 낮은 띠 */
   .mImg.big img:not(.bl), .dtImg.big img { aspect-ratio: auto; max-height: calc(58vh / var(--mz, 1)); object-fit: contain; }   /* 누르면 전체 그림 */
+  .mImg.big, .dtImg.big { max-width: calc(58vh / var(--mz, 1) * var(--ar, 99)); }   /* 세로로 긴 그림은 폭을 줄여 양옆 빈칸 없이 */
+  .mImg.mv img:not(.bl), .cH .cTh.mv img:not(.bl), .dtImg.mv img { width: 100%; height: 100%; max-height: none; aspect-ratio: auto !important; object-fit: cover; }   /* 커지고 작아지는 동안 */
+  #mIn { overflow-anchor: none; }
   .mImg, .dtImg { cursor: zoom-in; } .mImg.big, .dtImg.big { cursor: zoom-out; }
   .zm { position: absolute; z-index: 1; right: 9px; bottom: 9px; width: 26px; height: 26px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: rgba(30, 6, 26, .55); color: #fff; opacity: .8; transition: opacity .2s, background .2s; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); pointer-events: none; }
   .zm svg { width: 14px; height: 14px; } .mImg:hover .zm, .dtImg:hover .zm { opacity: 1; background: rgba(30, 6, 26, .75); }
@@ -710,7 +713,7 @@
     t.style.setProperty("--T", T + "px"); t.style.setProperty("--H", H); t.style.setProperty("--D", D + "s");
     Array.prototype.forEach.call(ps, function (p) { var k = (cy(p) - T + 45) / (H + 90); p.style.setProperty("--dl", (k * .8 * D - .12).toFixed(3) + "s"); });
   }
-  var SITE_VER = "v38";                                                    // ← 고칠 때마다 1씩 올림 (어느 버전이 떠 있는지 바로 보임)
+  var SITE_VER = "v39";                                                    // ← 고칠 때마다 1씩 올림 (어느 버전이 떠 있는지 바로 보임)
   $("ver").textContent = SITE_VER;
   function render() {
     var ws = data.works || [], road = $("road");
@@ -879,9 +882,31 @@
     if (!mine) return closeModal("pop");                                   // 사람이 누른 뒤로 가기
     if (!(e.state && e.state.pf != null)) try { history.pushState({ pf: cur }, ""); pushed = true; } catch (x) {}   // 닫자마자 다른 카드를 연 경우: 늦게 온 신호가 새 창을 닫지 않게
   });
+  // 그림 크게 ↔ 작게: 바뀌기 전후 자리를 재서 그 사이를 한 번에 이어 줌 (바로 바꾸면 그림 · 글 · 연결선이 따로 튐)
+  function zoomPic(f) {
+    var hd = f.closest(".cH"), im = f.querySelector("img:not(.bl)"), box = $("mIn"), z = box.getBoundingClientRect().width / (box.offsetWidth || 1) || 1, big = !f.classList.contains("big");
+    var mv = hd ? [hd.querySelector(".cHt"), box.querySelector(".cBox")].filter(Boolean) : [];
+    var R = function (e) { return e.getBoundingClientRect(); }, f0 = R(f), m0 = mv.map(R);
+    [f].concat(mv).forEach(function (e) { if (e._zm) { e._zm.cancel(); e._zm = null; } });
+    if (im && im.naturalHeight) f.style.setProperty("--ar", (im.naturalWidth / im.naturalHeight).toFixed(4));
+    f.classList.toggle("big", big); if (hd) hd.classList.toggle("big", big);
+    tree(); moreChk();
+    if (!f.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var f1 = R(f), mb = parseFloat(getComputedStyle(f).marginBottom) || 0, o = { duration: 340, easing: "cubic-bezier(.4, 0, .2, 1)", fill: "both" };
+    var a = { width: f0.width / z + "px", height: f0.height / z + "px" }, b = { width: f1.width / z + "px", height: f1.height / z + "px" };
+    if (hd) {                                                              // 위 그림: 차지하는 자리는 새 크기로 고정해 두고 그림만 커짐 · 글은 옛 자리에서 새 자리로
+      a.marginBottom = mb + (f1.height - f0.height) / z + "px"; b.marginBottom = mb + "px";
+      a.transform = "translate(" + (f0.left - f1.left) / z + "px, " + (f0.top - f1.top) / z + "px)"; b.transform = "none";
+    }
+    f.classList.add("mv"); var an = f._zm = f.animate([a, b], o);
+    if (!hd) tree();                 // 항목 안쪽 그림: 작은 상태에서 시작하는 자리로 연결선도 다시 맞춤
+    an.onfinish = function () { if (f._zm !== an) return; f._zm = null; f.classList.remove("mv"); an.cancel(); mv.forEach(function (e) { if (e._zm) { e._zm.cancel(); e._zm = null; } }); tree(); moreChk(); };   // 끝난 모습을 붙잡아 둔 채로 한꺼번에 놓아 줌 → 끝에서 깜빡이지 않음
+    mv.forEach(function (e, i) { var n = R(e); e._zm = e.animate([{ transform: "translate(" + (m0[i].left - n.left) / z + "px, " + (m0[i].top - n.top) / z + "px)" }, { transform: "none" }], o);
+      if (!i && Math.abs(m0[0].left - n.left) > 8) e.animate([{ opacity: 1 }, { opacity: 0, offset: .2 }, { opacity: 0, offset: .55 }, { opacity: 1 }], o.duration); });   // 옆 ↔ 아래로 옮겨 갈 때 글이 그림 위를 가로지르지 않게 잠깐 숨김
+  }
   $("mIn").addEventListener("click", function (e) {                       // 그림 누르면 전체 보기 ↔ 띠
     var f = e.target.closest(".mImg, .dtImg"); if (!f) return;
-    f.classList.toggle("big"); var hd = f.closest(".cH"); if (hd) hd.classList.toggle("big", f.classList.contains("big")); treeSoon();
+    zoomPic(f);
   });
   $("mIn").addEventListener("click", function (e) {                       // 세부 메뉴 펼치기 · 접기
     var b = e.target.closest(".xb, .tph"); if (!b) return;
