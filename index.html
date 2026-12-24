@@ -199,15 +199,16 @@
   .rcI .nop { position: absolute; left: 50%; top: 50%; width: 22%; transform: translate(-50%, -50%); opacity: .5; }
   .rcI .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; opacity: 0; transition: opacity .4s, transform .5s cubic-bezier(.2, .8, .2, 1); }
   .rcI .ph.on { opacity: 1; }
-  .rcI::after { content: ''; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, rgba(20, 6, 20, .16)); }
+  .rcI::after { content: ''; position: absolute; inset: auto 0 0; height: 46%; --d: color-mix(in srgb, var(--c) 24%, #1b0c1d);
+    background: linear-gradient(transparent, color-mix(in srgb, var(--d) 30%, transparent) 45%, color-mix(in srgb, var(--d) 86%, transparent)); }   /* 그림 아래쪽이 테마 색으로 어두워지며 글자 칸으로 스며듦 (맨 아래 86% = 글자 칸 맨 위 86% → 경계가 안 보임) */
   /* 아래 글자 칸 = 거울: 위 그림이 그대로 뒤집혀 비치고(.rf) 테마 색을 한 겹 덮음 */
   .rcB { position: relative; margin-top: -.6px; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: 14px; padding: 11px 16px 12px; overflow: hidden; }
   .rcB > * { position: relative; z-index: 1; }
-  .rcB .rf { position: absolute; z-index: 0; left: 0; top: 0; width: 100%; aspect-ratio: 4 / 1; object-fit: cover; object-position: 50% 38%; transform: scaleY(-1); opacity: 0; transition: opacity .4s; }   /* 경계선을 축으로 정확히 뒤집힘 */
+  .rcB .rf { position: absolute; z-index: 0; left: 0; top: -.6px; width: 100%; aspect-ratio: 4 / 1; object-fit: cover; object-position: 50% 38%; transform: scaleY(-1); opacity: 0; transition: opacity .4s; }   /* 경계선을 축으로 정확히 뒤집힘 */
   .rcB .rb { filter: blur(3px); -webkit-mask: linear-gradient(to top, transparent 2px, #000 16px); mask: linear-gradient(to top, transparent 2px, #000 16px); }   /* 그 위에 겹친 흐린 판: 닿은 곳은 또렷하고 멀어질수록 흐려짐 */
   .rcB .rf.on { opacity: 1; }
   .rcB::before { content: ''; position: absolute; z-index: 1; inset: 0; --d: color-mix(in srgb, var(--c) 24%, #1b0c1d); 
-    background: linear-gradient(90deg, color-mix(in srgb, var(--d) 62%, transparent), transparent 58%), linear-gradient(color-mix(in srgb, var(--d) 42%, transparent), color-mix(in srgb, var(--d) 90%, transparent)); }   /* 거울: 맞닿은 곳은 또렷하고 아래로 갈수록 어두워짐 */
+    background: radial-gradient(62% 60% at 14% 62%, color-mix(in srgb, var(--d) 62%, transparent), transparent), linear-gradient(color-mix(in srgb, var(--d) 86%, transparent), color-mix(in srgb, var(--d) 66%, transparent) 45%, color-mix(in srgb, var(--d) 92%, transparent)); }   /* 경계에서는 어둡고, 가운데에서 비친 그림이 은은하게 드러남 */
   .rcT { display: contents; } .rcT > *, .rcK { position: relative; z-index: 2; }
   .rcT .t { grid-column: 1; grid-row: 1; min-width: 0; font: 400 19px/1.25 var(--font-title); word-break: keep-all; overflow-wrap: anywhere; }
   .rcT .cp { grid-column: 2; grid-row: 1 / 3; font: 400 12.5px/1 'Bungee', var(--font-body); letter-spacing: .08em; color: var(--c3); white-space: nowrap; text-shadow: 0 1px 3px rgba(10, 2, 10, .5); }
@@ -709,7 +710,7 @@
     t.style.setProperty("--T", T + "px"); t.style.setProperty("--H", H); t.style.setProperty("--D", D + "s");
     Array.prototype.forEach.call(ps, function (p) { var k = (cy(p) - T + 45) / (H + 90); p.style.setProperty("--dl", (k * .8 * D - .12).toFixed(3) + "s"); });
   }
-  var SITE_VER = "v36";                                                    // ← 고칠 때마다 1씩 올림 (어느 버전이 떠 있는지 바로 보임)
+  var SITE_VER = "v38";                                                    // ← 고칠 때마다 1씩 올림 (어느 버전이 떠 있는지 바로 보임)
   $("ver").textContent = SITE_VER;
   function render() {
     var ws = data.works || [], road = $("road");
@@ -828,7 +829,7 @@
     if (last < 0) { if (g) g.remove(); return; }
     var th = $("mIn").querySelector(".cTh"), y0 = first - 16;
     var tx = $("mIn").querySelector(".cHt");
-    if (th && !(tx && tx.getBoundingClientRect().top >= th.getBoundingClientRect().bottom - 1)) y0 = Math.min(y0, (th.getBoundingClientRect().bottom - o.top) / z - .5 - Math.max(0, 12 - (X - (th.getBoundingClientRect().left - o.left) / z)));   // 그림 모서리가 12px 깎여 있으니 그만큼 위로 올려 딱 붙임   // 그림이 글 옆에 있을 때만 (휴대폰처럼 위아래로 쌓이면 X)   // 위 그림과 이어지게
+    if (th && !(tx && tx.getBoundingClientRect().top >= th.getBoundingClientRect().bottom - 1)) y0 = Math.min(y0, (th.getBoundingClientRect().bottom - o.top) / z + .9 - Math.max(0, 12 - (X - (th.getBoundingClientRect().left - o.left) / z)));   // 그림 모서리가 12px 깎여 있으니 그만큼 위로 올림 · +.9 = 둥근 선 끝이 그림 안으로 파고들지 않게   // 그림이 글 옆에 있을 때만 (휴대폰처럼 위아래로 쌓이면 X)   // 위 그림과 이어지게
     d = "M" + X + " " + y0 + "V" + (last - R - 2) + d;
     if (!g) { g = document.createElementNS("http://www.w3.org/2000/svg", "svg"); g.setAttribute("class", "tree"); g.setAttribute("aria-hidden", "true"); g.innerHTML = "<path/>"; L.insertBefore(g, L.firstChild); }
     g.setAttribute("width", L.offsetWidth); g.setAttribute("height", L.offsetHeight); g.firstChild.setAttribute("d", d);
