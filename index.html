@@ -222,11 +222,12 @@
   .tl.sk .rc { pointer-events: none; } .tl.sk .rcG { opacity: .3; } .tl.sk .rcI, .tl.sk .rcT .t, .tl.sk .rcK, .tl.sk .rd span { background: linear-gradient(90deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .11), rgba(255, 255, 255, .05)) 0 0 / 200% 100%; animation: skSh 1.4s linear infinite; color: transparent; border-radius: 6px; }
   .tl.sk .rcI { border-radius: 0; } .tl.sk .rd span { display: block; width: 150px; height: 13px; margin: 2px 0; border-radius: 4px; } .tl.sk .rd .s2 { width: 72px; margin-top: 6px; }
   @keyframes skSh { to { background-position: -200% 0; } }
-  @media (min-width: 760px) {   /* PC: 카드 크기 고정 (500 x 216) · 제목이 두 줄이 될 만큼 길 때만 아래로 늘어남 */
-    .tl { max-width: 602px; }
-    .rc { display: flex; flex-direction: column; aspect-ratio: 500 / 216; }
+  @media (min-width: 760px) {   /* PC: 카드 크기 고정 (600 x 264) · 제목이 두 줄이 될 만큼 길 때만 아래로 늘어남 */
+    .tl { max-width: 702px; }
+    .rc { display: flex; flex-direction: column; aspect-ratio: 600 / 264; }
     .rcI { flex: none; } .rcI, .rcB .rf { aspect-ratio: 3.52 / 1; }
     .rcB { flex: 1 0 auto; align-content: center; }
+    .rcT .cp { grid-column: 1; grid-row: 2; margin-top: 6px; } .rcK { grid-row: 3; margin-top: 8px; } .rcB .rcG { grid-row: 1 / 4; }   /* 영문 이름은 제목 아래 (휴대폰과 같은 순서) */
   }
   @media (max-width: 759px) {   /* 휴대폰: [점 · 선 | 날짜 + 카드] */
     .tl { padding: 22px 16px 30px; }
@@ -714,7 +715,7 @@
     t.style.setProperty("--T", T + "px"); t.style.setProperty("--H", H); t.style.setProperty("--D", D + "s");
     Array.prototype.forEach.call(ps, function (p) { var k = (cy(p) - T + 45) / (H + 90); p.style.setProperty("--dl", (k * .8 * D - .12).toFixed(3) + "s"); });
   }
-  var SITE_VER = "v45";                                                    // ← 고칠 때마다 1씩 올림 (어느 버전이 떠 있는지 바로 보임)
+  var SITE_VER = "v46";                                                    // ← 고칠 때마다 1씩 올림 (어느 버전이 떠 있는지 바로 보임)
   $("ver").textContent = SITE_VER;
   function render() {
     var ws = data.works || [], road = $("road");
