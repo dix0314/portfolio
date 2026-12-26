@@ -192,7 +192,7 @@
   .rc { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 16px; overflow: hidden; text-align: left; color: #fff; font: inherit; cursor: pointer;
     background: color-mix(in srgb, var(--c) 24%, #1b0c1d);
     box-shadow: 0 6px 18px rgba(6, 1, 6, .35); transform: translateZ(0); transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s; }
-  .rc::after { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--c3) 80%, transparent); pointer-events: none; }
+  .rc::after { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c3) 80%, transparent); pointer-events: none; }
   .rc:hover { transform: translateY(-5px); box-shadow: 0 18px 36px rgba(6, 1, 6, .5), 0 0 22px color-mix(in srgb, var(--c) 22%, transparent); }
   .rc:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   .rcI { position: relative; display: block; aspect-ratio: 4 / 1; overflow: hidden; background: radial-gradient(120% 120% at 30% 20%, var(--c), var(--c2)); }
@@ -386,7 +386,7 @@
   .mIn::-webkit-scrollbar { display: none; }   /* 스크롤 바는 숨기고, 아래에 더 있으면 .mMore 로 알려 줌 */
   /* 이미지 (가로 가득) → 맡은 일 | 키워드 한 줄 → 설명 */
   .mImg { position: relative; margin: 0 0 14px; border-radius: 11px; overflow: hidden; background: #1f0a1d; }
-  .mImg::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 5px rgba(255, 255, 255, .22); pointer-events: none; }   /* 메인 카드 이미지와 같은 반투명 선 */
+  .mImg::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .22); pointer-events: none; }   /* 메인 카드 이미지와 같은 반투명 선 */
   .mImg img { display: block; width: 100%; height: auto; max-height: calc(44vh / var(--mz, 1)); object-fit: contain; }
   .mImg img:not(.bl), .dtImg img { position: relative; aspect-ratio: 2.3 / 1; height: auto; max-height: none; object-fit: cover; object-position: 50% 38%; }   /* 평소: 창 너비 그대로 낮은 띠 */
   .mImg.big img:not(.bl), .dtImg.big img { aspect-ratio: auto; max-height: calc(58vh / var(--mz, 1)); object-fit: contain; }   /* 누르면 전체 그림 */
@@ -432,7 +432,7 @@
   .xl.on .dtI { padding-top: 4px; padding-bottom: 14px; opacity: 1; transform: none; transition-delay: .06s; }
   
   .dtImg { position: relative; margin: 0 0 12px; border-radius: 9px; overflow: hidden; background: #1f0a1d; }
-  .dtImg::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 5px rgba(255, 255, 255, .22); pointer-events: none; }   /* 바깥 카드 · 창 이미지와 같은 틀 */
+  .dtImg::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .22); pointer-events: none; }   /* 바깥 카드 · 창 이미지와 같은 틀 */
   .dtImg img { display: block; width: 100%; }
   .dtL { margin: 0; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; font-size: .9em; color: rgba(255, 240, 247, .9); }
   .cBox .gp { display: block; height: 8px; }
@@ -464,15 +464,15 @@
     @media (min-width: 640px) { .band, .bnsh i { --s: 18px; --t: 2.5px; clip-path: shape(from 0px 0px, hline to 100%, vline to calc(100% - var(--s) - var(--t)), curve to calc(100% - 0px - .707*var(--t)) calc(100% - var(--s) + .707*var(--t)) with 100% calc(100% - var(--s)), line to calc(100% - var(--s) + .707*var(--t)) calc(100% - 0px - .707*var(--t)), curve to calc(100% - var(--s) - var(--t)) 100% with calc(100% - var(--s)) 100%, hline to calc(var(--s) + var(--t)), curve to calc(var(--s) - .707*var(--t)) calc(100% - 0px - .707*var(--t)) with calc(var(--s)) 100%, line to calc(0px + .707*var(--t)) calc(100% - var(--s) + .707*var(--t)), curve to 0px calc(100% - var(--s) - var(--t)) with 0px calc(100% - var(--s)), close); } }
     .rc::after, .kw::after, .rcG::after, .mImg::before, .dtImg::before, .mImg::after, .dtImg::after, .mMore button::after, .mdl::after, .mdl .cBox .xl::before, .band .bc::after {
       content: ''; position: absolute; inset: 0; border: 0; border-radius: 0; box-shadow: none; background: var(--rg); pointer-events: none; clip-path: shape(evenodd from calc(var(--s) + var(--t)) 0px, hline to calc(100% - var(--s) - var(--t)), curve to calc(100% - var(--s) + .707*var(--t)) calc(0px + .707*var(--t)) with calc(100% - var(--s)) 0px, line to calc(100% - 0px - .707*var(--t)) calc(var(--s) - .707*var(--t)), curve to 100% calc(var(--s) + var(--t)) with 100% calc(var(--s)), vline to calc(100% - var(--s) - var(--t)), curve to calc(100% - 0px - .707*var(--t)) calc(100% - var(--s) + .707*var(--t)) with 100% calc(100% - var(--s)), line to calc(100% - var(--s) + .707*var(--t)) calc(100% - 0px - .707*var(--t)), curve to calc(100% - var(--s) - var(--t)) 100% with calc(100% - var(--s)) 100%, hline to calc(var(--s) + var(--t)), curve to calc(var(--s) - .707*var(--t)) calc(100% - 0px - .707*var(--t)) with calc(var(--s)) 100%, line to calc(0px + .707*var(--t)) calc(100% - var(--s) + .707*var(--t)), curve to 0px calc(100% - var(--s) - var(--t)) with 0px calc(100% - var(--s)), vline to calc(var(--s) + var(--t)), curve to calc(0px + .707*var(--t)) calc(var(--s) - .707*var(--t)) with 0px calc(var(--s)), line to calc(var(--s) - .707*var(--t)) calc(0px + .707*var(--t)), curve to calc(var(--s) + var(--t)) 0px with calc(var(--s)) 0px, close, move to calc((var(--s) + .414*var(--w)) + var(--t)) var(--w), hline to calc(100% - (var(--s) + .414*var(--w)) - var(--t)), curve to calc(100% - (var(--s) + .414*var(--w)) + .707*var(--t)) calc(var(--w) + .707*var(--t)) with calc(100% - (var(--s) + .414*var(--w))) var(--w), line to calc(100% - var(--w) - .707*var(--t)) calc((var(--s) + .414*var(--w)) - .707*var(--t)), curve to calc(100% - var(--w)) calc((var(--s) + .414*var(--w)) + var(--t)) with calc(100% - var(--w)) calc((var(--s) + .414*var(--w))), vline to calc(100% - (var(--s) + .414*var(--w)) - var(--t)), curve to calc(100% - var(--w) - .707*var(--t)) calc(100% - (var(--s) + .414*var(--w)) + .707*var(--t)) with calc(100% - var(--w)) calc(100% - (var(--s) + .414*var(--w))), line to calc(100% - (var(--s) + .414*var(--w)) + .707*var(--t)) calc(100% - var(--w) - .707*var(--t)), curve to calc(100% - (var(--s) + .414*var(--w)) - var(--t)) calc(100% - var(--w)) with calc(100% - (var(--s) + .414*var(--w))) calc(100% - var(--w)), hline to calc((var(--s) + .414*var(--w)) + var(--t)), curve to calc((var(--s) + .414*var(--w)) - .707*var(--t)) calc(100% - var(--w) - .707*var(--t)) with calc((var(--s) + .414*var(--w))) calc(100% - var(--w)), line to calc(var(--w) + .707*var(--t)) calc(100% - (var(--s) + .414*var(--w)) + .707*var(--t)), curve to var(--w) calc(100% - (var(--s) + .414*var(--w)) - var(--t)) with var(--w) calc(100% - (var(--s) + .414*var(--w))), vline to calc((var(--s) + .414*var(--w)) + var(--t)), curve to calc(var(--w) + .707*var(--t)) calc((var(--s) + .414*var(--w)) - .707*var(--t)) with var(--w) calc((var(--s) + .414*var(--w))), line to calc((var(--s) + .414*var(--w)) - .707*var(--t)) calc(var(--w) + .707*var(--t)), curve to calc((var(--s) + .414*var(--w)) + var(--t)) var(--w) with calc((var(--s) + .414*var(--w))) var(--w), close); }
-    .rc { --s: 16px; --t: 2.5px; --w: 3px; --rg: color-mix(in srgb, var(--c3) 80%, transparent); overflow: visible; background: none; border-radius: 22px; }
+    .rc { --s: 16px; --t: 2.5px; --w: 2px; --rg: color-mix(in srgb, var(--c3) 80%, transparent); overflow: visible; background: none; border-radius: 22px; }
     .rc:focus-visible { outline: none; } .rc:focus-visible::after { inset: -5px; --s: 19px; --w: 2px; --rg: #fff; }
     .rcB { background: color-mix(in srgb, var(--c) 24%, #1b0c1d); }
     .kw { position: relative; --s: 5px; --t: 0.8px; --w: 1px; --rg: color-mix(in srgb, var(--c3) 42%, transparent); }
     .rcB .rcG { --s: 7px; --t: 1.3px; --w: 1.8px; --rg: rgba(255, 255, 255, .28); border-radius: 0; box-shadow: none; }
     .ver { --s: 4px; --t: 0.7px; } .tl.sk .rcT .t, .tl.sk .rcK { --s: 5px; --t: 0.8px; }
     .mdl { --s: 17px; --t: 2.5px; } .mdl::after { z-index: 6; bottom: -30px; --w: 2.5px; --rg: var(--c3); }
-    .mImg, .dtImg { --s: 12px; --t: 2px; --w: 5px; --rg: rgba(255, 255, 255, .24); } .dtImg { --s: 10px; --t: 1.7px; }
-    .mImg::before, .dtImg::before { inset: 6.5px; z-index: 1; --s: 8.2px; --t: 1.4px; --w: 1px; --rg: rgba(255, 255, 255, .3); } .dtImg::before { --s: 6.2px; }   /* 두꺼운 반투명 선 안쪽의 얇은 선 (밝기 30%) */
+    .mImg, .dtImg { --s: 12px; --t: 2px; --w: 4px; --rg: rgba(255, 255, 255, .24); } .dtImg { --s: 10px; --t: 1.7px; }
+    .mImg::before, .dtImg::before { inset: 5.5px; z-index: 1; --s: 8.8px; --t: 1.4px; --w: 1px; --rg: rgba(255, 255, 255, .2); } .dtImg::before { --s: 6.8px; }   /* 두꺼운 반투명 선 안쪽의 얇은 선 (밝기 20%) */
     .zm { --s: 6px; --t: 1px; } .mMore button { position: relative; --s: 9px; --t: 1.5px; --w: 1.5px; --rg: color-mix(in srgb, var(--c3) 45%, transparent); }
     #gate button { --s: 13px; --t: 2px; box-shadow: inset 0 -4px 0 rgba(160, 80, 0, .45); }
     .mdl .cBox .dtIn { --s: 10px; --t: 1.7px; }
@@ -714,7 +714,7 @@
     t.style.setProperty("--T", T + "px"); t.style.setProperty("--H", H); t.style.setProperty("--D", D + "s");
     Array.prototype.forEach.call(ps, function (p) { var k = (cy(p) - T + 45) / (H + 90); p.style.setProperty("--dl", (k * .8 * D - .12).toFixed(3) + "s"); });
   }
-  var SITE_VER = "v43";                                                    // ← 고칠 때마다 1씩 올림 (어느 버전이 떠 있는지 바로 보임)
+  var SITE_VER = "v45";                                                    // ← 고칠 때마다 1씩 올림 (어느 버전이 떠 있는지 바로 보임)
   $("ver").textContent = SITE_VER;
   function render() {
     var ws = data.works || [], road = $("road");
@@ -770,7 +770,7 @@
           '<div class="dtP" id="' + id + '"><div class="dtI"><figure class="dtImg"><img alt="" loading="lazy" src="' + esc(x.img) + '">' + ZM + "</figure></div></div>" : "") + "</li>";
     }).join("") + "</ol></section>" : "";
     var h = '<header class="cH">' + (w.img ? '<figure class="mImg cTh" id="mImg"><img alt="" src="' + esc(w.img) + '">' + ZM + "</figure>" : "") +
-      '<div class="cHt"><h2 class="cTt chunky" id="mH">' + titleHtml(w.title) + "</h2>" + (w.cap ? '<p class="cCp">' + esc(w.cap) + "</p>" : "") + '<p class="cSt">' + stepOf(w, i).replace(/([~\-–])\n/, "$1 ").split("\n").map(function (l) { return "<span>" + esc(l) + "</span>"; }).join("") + "</p>" + (kw ? '<div class="mKw cKw">' + kw + "</div>" : "") + "</div></header>" +
+      '<div class="cHt"><h2 class="cTt chunky" id="mH">' + titleHtml(w.title) + "</h2>" + (w.cap ? '<p class="cCp">' + esc(w.cap) + "</p>" : "") + '<p class="cSt">' + stepOf(w, i).replace(/([~\-–])\n(?=\d|현재|지금|now|present)/i, "$1 ").split("\n").map(function (l) { return "<span>" + esc(l) + "</span>"; }).join("") + "</p>" + (kw ? '<div class="mKw cKw">' + kw + "</div>" : "") + "</div></header>" +
       (body || subs.length ? '<section class="cBox"><div class="mLs">' + bodyHtml(body || "", subs) + "</div></section>" : "") +
       (!body && !subs.length ? '<p class="cNone">아직 설명이 없어요</p>' : "") +
       "";
